@@ -45,5 +45,5 @@ foreach ($t in $targets) {
 
 foreach ($path in $contents.Keys) {
     [System.IO.File]::WriteAllText($path, $contents[$path], $utf8)
-    Write-Host "Updated $([System.IO.Path]::GetRelativePath($root, $path)) -> $Version"
+#     Write-Host "Updated $([System.IO.Path]::GetRelativePath($root, $path)) -> $Version"
 }
