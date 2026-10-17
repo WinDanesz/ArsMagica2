@@ -93,6 +93,8 @@ public class ArsMagica {
     @EventHandler
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(instance);
+        // Forge skips static handlers when registering an instance, so onConfigChanged needs the class registered too.
+        MinecraftForge.EVENT_BUS.register(ArsMagica.class);
         proxy.init();
         AnimationAPI.init();
         CommonProxy.initOreDict();

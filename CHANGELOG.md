@@ -62,3 +62,4 @@ Add /am respec command returning spent occulus points and unlearning skills
 - fix: Prevent null player or world references during client tick. Fixes #36
 - fix: Protect guardian loot from fire
 - fix: Render crystal markers with blockstate models
+- fix: Changes made in the in-game config screen (mana cap, base mana, and every other setting) now apply immediately instead of only after restarting the game
