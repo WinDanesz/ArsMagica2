@@ -13,15 +13,15 @@ Nature affinity causes you to move slightly slower due to your roots, starting a
 
 Casting these components shifts you towards Nature affinity.
 
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_entangle.png" alt="Entangle"/> [Entangle](/spellcrafting/components-defense#entangle)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_grow.png" alt="Grow"/> [Grow](/spellcrafting/components-utility#grow)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_growth.png" alt="Growth"/> [Growth](/spellcrafting/components-offense#growth)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_harvest_plants.png" alt="Harvest"/> [Harvest](/spellcrafting/components-utility#harvest)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_plant.png" alt="Plant"/> [Plant](/spellcrafting/components-utility#plant)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_poison.png" alt="Poison"/> [Poison](/spellcrafting/components-offense#poison)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_regeneration.png" alt="Regeneration"/> [Regeneration](/spellcrafting/components-defense#regeneration)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/> [Thunderstorm](/spellcrafting/components-offense#thunderstorm)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_wizards_autumn.png" alt="Wizard's Autumn"/> [Wizard's Autumn](/spellcrafting/components-utility#wizards-autumn)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_entangle.png" alt="Entangle"/> [Entangle](/spellcrafting/components-defense#entangle)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_grow.png" alt="Grow"/> [Grow](/spellcrafting/components-utility#grow)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_growth.png" alt="Growth"/> [Growth](/spellcrafting/components-offense#growth)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_harvest_plants.png" alt="Harvest"/> [Harvest](/spellcrafting/components-utility#harvest)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_plant.png" alt="Plant"/> [Plant](/spellcrafting/components-utility#plant)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_poison.png" alt="Poison"/> [Poison](/spellcrafting/components-offense#poison)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_regeneration.png" alt="Regeneration"/> [Regeneration](/spellcrafting/components-defense#regeneration)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/> [Thunderstorm](/spellcrafting/components-offense#thunderstorm)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_wizards_autumn.png" alt="Wizard's Autumn"/> [Wizard's Autumn](/spellcrafting/components-utility#wizards-autumn)
 
 ## Affinity Tome: Nature
 

@@ -15,17 +15,17 @@ Once your water affinity reaches 50% depth, you will start to take damage period
 
 Casting these components shifts you towards Water affinity.
 
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_alchemical_infusion.png" alt="Alchemical Infusion"/> [Alchemical Infusion](/spellcrafting/components-utility#alchemical-infusion)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_appropriation.png" alt="Appropriation"/> [Appropriation](/spellcrafting/components-defense#appropriation)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_banish_rain.png" alt="Banish Rain"/> [Banish Rain](/spellcrafting/components-utility#banish-rain)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_create_water.png" alt="Create Water"/> [Create Water](/spellcrafting/components-utility#create-water)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_drown.png" alt="Drown"/> [Drown](/spellcrafting/components-offense#drown)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_extinguish.png" alt="Extinguish"/> [Extinguish](/spellcrafting/components-utility#extinguish)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/> [Knockback](/spellcrafting/components-offense#knockback)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_silence.png" alt="Silence"/> [Silence](/spellcrafting/components-offense#silence)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_swift_swim.png" alt="Swift Swim"/> [Swift Swim](/spellcrafting/components-defense#swift-swim)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_water_breathing.png" alt="Water Breathing"/> [Water Breathing](/spellcrafting/components-utility#water-breathing)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_watery_grave.png" alt="Watery Grave"/> [Watery Grave](/spellcrafting/components-offense#watery-grave)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_alchemical_infusion.png" alt="Alchemical Infusion"/> [Alchemical Infusion](/spellcrafting/components-utility#alchemical-infusion)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_appropriation.png" alt="Appropriation"/> [Appropriation](/spellcrafting/components-defense#appropriation)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_banish_rain.png" alt="Banish Rain"/> [Banish Rain](/spellcrafting/components-utility#banish-rain)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_create_water.png" alt="Create Water"/> [Create Water](/spellcrafting/components-utility#create-water)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_drown.png" alt="Drown"/> [Drown](/spellcrafting/components-offense#drown)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_extinguish.png" alt="Extinguish"/> [Extinguish](/spellcrafting/components-utility#extinguish)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/> [Knockback](/spellcrafting/components-offense#knockback)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_silence.png" alt="Silence"/> [Silence](/spellcrafting/components-offense#silence)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_swift_swim.png" alt="Swift Swim"/> [Swift Swim](/spellcrafting/components-defense#swift-swim)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_water_breathing.png" alt="Water Breathing"/> [Water Breathing](/spellcrafting/components-utility#water-breathing)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_watery_grave.png" alt="Watery Grave"/> [Watery Grave](/spellcrafting/components-offense#watery-grave)
 
 ## Affinity Tome: Water
 

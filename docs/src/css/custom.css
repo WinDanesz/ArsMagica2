@@ -258,6 +258,87 @@ article img.am-entry-icon.am-spell-icon {
   image-rendering: pixelated;
 }
 
+/* Spell part and talent icons in tables and lists: native 64px. */
+article img.am-icon-sm.am-spell-icon {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  max-width: none;
+}
+
+/* Occulus skill tree maps: icons at their in-game positions over the tree's starfield. */
+.am-tree-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+  border: 2px solid var(--am-border);
+  box-shadow: inset 2px 2px 0 var(--am-bevel-light), inset -2px -2px 0 var(--am-bevel-dark);
+  background: #05040c;
+}
+
+.am-tree {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background-size: cover;
+  background-position: center;
+}
+
+.am-tree-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: miter;
+  opacity: 0.85;
+}
+
+.am-tree-lines path {
+  vector-effect: non-scaling-stroke;
+}
+
+.am-node {
+  position: absolute;
+  width: var(--am-node-size);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  text-align: center;
+  color: #fff;
+  outline: 2px solid transparent;
+  transition: transform 0.12s ease, outline-color 0.12s ease, filter 0.12s ease;
+}
+
+.am-node img {
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+}
+
+.am-node:hover,
+.am-node:focus-visible {
+  transform: scale(1.12);
+  z-index: 2;
+  filter: drop-shadow(0 0 6px var(--am-node-glow, #fff));
+  outline-color: var(--am-node-glow, #fff);
+}
+
+.am-node-blue { --am-node-glow: #5b8cff; }
+.am-node-green { --am-node-glow: #4fd16a; }
+.am-node-red { --am-node-glow: #ff5a5a; }
+.am-node-silver { --am-node-glow: #e0e0e0; }
+
+/* Skills that only exist with an optional mod installed. */
+.am-node-gated {
+  outline: 2px dashed rgba(255, 255, 255, 0.55);
+  outline-offset: 2px;
+}
+
 /* Facts table under an entry heading. */
 article table.am-facts {
   display: table;

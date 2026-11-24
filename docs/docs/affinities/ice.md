@@ -15,11 +15,11 @@ Past 60% depth, standing uninjured for 15 seconds calls forth **Rimeguard**: a c
 
 Casting these components shifts you towards Ice affinity.
 
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_blizzard.png" alt="Blizzard"/> [Blizzard](/spellcrafting/components-offense#blizzard)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_freeze.png" alt="Freeze"/> [Freeze](/spellcrafting/components-offense#freeze)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_frost_damage.png" alt="Frost Damage"/> [Frost Damage](/spellcrafting/components-offense#frost-damage)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_ice_statue.png" alt="Ice Statue"/> [Ice Statue](/spellcrafting/components-offense#ice-statue)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_slow.png" alt="Slow"/> [Slow](/spellcrafting/components-defense#slow)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_blizzard.png" alt="Blizzard"/> [Blizzard](/spellcrafting/components-offense#blizzard)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_freeze.png" alt="Freeze"/> [Freeze](/spellcrafting/components-offense#freeze)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_frost_damage.png" alt="Frost Damage"/> [Frost Damage](/spellcrafting/components-offense#frost-damage)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_ice_statue.png" alt="Ice Statue"/> [Ice Statue](/spellcrafting/components-offense#ice-statue)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_slow.png" alt="Slow"/> [Slow](/spellcrafting/components-defense#slow)
 
 ## Affinity Tome: Ice
 

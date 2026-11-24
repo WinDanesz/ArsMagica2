@@ -17,14 +17,14 @@ At 90% depth, mages who find themselves near death in combat will instinctively 
 
 Casting these components shifts you towards Air affinity.
 
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_accelerate.png" alt="Accelerate"/> [Accelerate](/spellcrafting/components-defense#accelerate)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_drought.png" alt="Drought"/> [Drought](/spellcrafting/components-utility#drought)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_flight.png" alt="Flight"/> [Flight](/spellcrafting/components-defense#flight)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_fling.png" alt="Fling"/> [Fling](/spellcrafting/components-offense#fling)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/> [Knockback](/spellcrafting/components-offense#knockback)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_leap.png" alt="Leap"/> [Leap](/spellcrafting/components-defense#leap)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_levitate.png" alt="Levitate"/> [Levitate](/spellcrafting/components-defense#levitate)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_slowfall.png" alt="Slowfall"/> [Slowfall](/spellcrafting/components-defense#slowfall)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_accelerate.png" alt="Accelerate"/> [Accelerate](/spellcrafting/components-defense#accelerate)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_drought.png" alt="Drought"/> [Drought](/spellcrafting/components-utility#drought)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_flight.png" alt="Flight"/> [Flight](/spellcrafting/components-defense#flight)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_fling.png" alt="Fling"/> [Fling](/spellcrafting/components-offense#fling)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/> [Knockback](/spellcrafting/components-offense#knockback)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_leap.png" alt="Leap"/> [Leap](/spellcrafting/components-defense#leap)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_levitate.png" alt="Levitate"/> [Levitate](/spellcrafting/components-defense#levitate)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_slowfall.png" alt="Slowfall"/> [Slowfall](/spellcrafting/components-defense#slowfall)
 
 ## Affinity Tome: Air
 

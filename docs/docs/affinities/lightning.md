@@ -15,11 +15,11 @@ Between 50% and 80% depth, your unstable affinity may accidentally detonate near
 
 Casting these components shifts you towards Lightning affinity.
 
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_fury.png" alt="Fury"/> [Fury](/spellcrafting/components-offense#fury)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_haste.png" alt="Haste"/> [Haste](/spellcrafting/components-defense#haste)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_lightning_damage.png" alt="Lightning Damage"/> [Lightning Damage](/spellcrafting/components-offense#lightning-damage)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/> [Mana Link](/spellcrafting/components-defense#mana-link)
-- <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/> [Thunderstorm](/spellcrafting/components-offense#thunderstorm)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_fury.png" alt="Fury"/> [Fury](/spellcrafting/components-offense#fury)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_haste.png" alt="Haste"/> [Haste](/spellcrafting/components-defense#haste)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_lightning_damage.png" alt="Lightning Damage"/> [Lightning Damage](/spellcrafting/components-offense#lightning-damage)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/> [Mana Link](/spellcrafting/components-defense#mana-link)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/> [Thunderstorm](/spellcrafting/components-offense#thunderstorm)
 
 ## Affinity Tome: Lightning
 

@@ -11,28 +11,28 @@ Some shapes are **principum** shapes: they have no targeting of their own and mu
 
 | | Name | Tier | Tree | Mana | Affinity |
 |---|---|---|---|---|---|
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_binding.png" alt="Binding"/> | [Binding](/spellcrafting/shapes#binding) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_projectile.png" alt="Projectile"/> | [Projectile](/spellcrafting/shapes#projectile) | <span class="am-tag am-tier-blue">Blue</span> | Offense | ×1.25 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_self.png" alt="Self"/> | [Self](/spellcrafting/shapes#self) | <span class="am-tag am-tier-blue">Blue</span> | Defense | ×0.5 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_touch.png" alt="Touch"/> | [Touch](/spellcrafting/shapes#touch) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_aoe.png" alt="AoE"/> | [AoE](/spellcrafting/shapes#aoe) | <span class="am-tag am-tier-green">Green</span> | Offense | ×2 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_channel.png" alt="Channel"/> | [Channel](/spellcrafting/shapes#channel) | <span class="am-tag am-tier-green">Green</span> | Utility | ×1 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_contingency_damage.png" alt="Contingency: Damage"/> | [Contingency: Damage](/spellcrafting/shapes#contingency-damage) | <span class="am-tag am-tier-green">Green</span> | Defense | ×10 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_contingency_fall.png" alt="Contingency: Fall"/> | [Contingency: Fall](/spellcrafting/shapes#contingency-fall) | <span class="am-tag am-tier-green">Green</span> | Defense | ×10 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_contingency_fire.png" alt="Contingency: Fire"/> | [Contingency: Fire](/spellcrafting/shapes#contingency-fire) | <span class="am-tag am-tier-green">Green</span> | Offense | ×10 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_glyph.png" alt="Glyph"/> | [Glyph](/spellcrafting/shapes#glyph) | <span class="am-tag am-tier-green">Green</span> | Defense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_binding.png" alt="Binding"/> | [Binding](/spellcrafting/shapes#binding) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_projectile.png" alt="Projectile"/> | [Projectile](/spellcrafting/shapes#projectile) | <span class="am-tag am-tier-blue">Blue</span> | Offense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_self.png" alt="Self"/> | [Self](/spellcrafting/shapes#self) | <span class="am-tag am-tier-blue">Blue</span> | Defense | ×0.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_touch.png" alt="Touch"/> | [Touch](/spellcrafting/shapes#touch) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_aoe.png" alt="AoE"/> | [AoE](/spellcrafting/shapes#aoe) | <span class="am-tag am-tier-green">Green</span> | Offense | ×2 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_channel.png" alt="Channel"/> | [Channel](/spellcrafting/shapes#channel) | <span class="am-tag am-tier-green">Green</span> | Utility | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_damage.png" alt="Contingency: Damage"/> | [Contingency: Damage](/spellcrafting/shapes#contingency-damage) | <span class="am-tag am-tier-green">Green</span> | Defense | ×10 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_fall.png" alt="Contingency: Fall"/> | [Contingency: Fall](/spellcrafting/shapes#contingency-fall) | <span class="am-tag am-tier-green">Green</span> | Defense | ×10 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_fire.png" alt="Contingency: Fire"/> | [Contingency: Fire](/spellcrafting/shapes#contingency-fire) | <span class="am-tag am-tier-green">Green</span> | Offense | ×10 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_glyph.png" alt="Glyph"/> | [Glyph](/spellcrafting/shapes#glyph) | <span class="am-tag am-tier-green">Green</span> | Defense | ×1.25 |  |
 |  | [Rune](/spellcrafting/shapes#rune) | <span class="am-tag am-tier-green">Green</span> | Defense | ×1.8 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_wall.png" alt="Wall"/> | [Wall](/spellcrafting/shapes#wall) | <span class="am-tag am-tier-green">Green</span> | Defense | ×2.5 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_beam.png" alt="Beam"/> | [Beam](/spellcrafting/shapes#beam) | <span class="am-tag am-tier-red">Red</span> | Offense | ×0.2 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_chain.png" alt="Chain"/> | [Chain](/spellcrafting/shapes#chain) | <span class="am-tag am-tier-red">Red</span> | Utility | ×1.5 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_cone.png" alt="Cone"/> | [Cone](/spellcrafting/shapes#cone) | <span class="am-tag am-tier-red">Red</span> | Offense | ×0.4 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_contingency_death.png" alt="Contingency: Death"/> | [Contingency: Death](/spellcrafting/shapes#contingency-death) | <span class="am-tag am-tier-red">Red</span> | Utility | ×10 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_contingency_health.png" alt="Contingency: Health"/> | [Contingency: Health](/spellcrafting/shapes#contingency-health) | <span class="am-tag am-tier-red">Red</span> | Defense | ×10 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_orbs.png" alt="Orbs"/> | [Orbs](/spellcrafting/shapes#orbs) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.5 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_puddle.png" alt="Puddle"/> | [Puddle](/spellcrafting/shapes#puddle) | <span class="am-tag am-tier-red">Red</span> | Defense | ×3 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/> | [Toggle](/spellcrafting/shapes#toggle) | <span class="am-tag am-tier-red">Red</span> | Utility | ×0.7 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_wave.png" alt="Wave"/> | [Wave](/spellcrafting/shapes#wave) | <span class="am-tag am-tier-red">Red</span> | Offense | ×3 |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/> | [Zone](/spellcrafting/shapes#zone) | <span class="am-tag am-tier-red">Red</span> | Defense | ×4.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_wall.png" alt="Wall"/> | [Wall](/spellcrafting/shapes#wall) | <span class="am-tag am-tier-green">Green</span> | Defense | ×2.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_beam.png" alt="Beam"/> | [Beam](/spellcrafting/shapes#beam) | <span class="am-tag am-tier-red">Red</span> | Offense | ×0.2 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_chain.png" alt="Chain"/> | [Chain](/spellcrafting/shapes#chain) | <span class="am-tag am-tier-red">Red</span> | Utility | ×1.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_cone.png" alt="Cone"/> | [Cone](/spellcrafting/shapes#cone) | <span class="am-tag am-tier-red">Red</span> | Offense | ×0.4 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_death.png" alt="Contingency: Death"/> | [Contingency: Death](/spellcrafting/shapes#contingency-death) | <span class="am-tag am-tier-red">Red</span> | Utility | ×10 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_health.png" alt="Contingency: Health"/> | [Contingency: Health](/spellcrafting/shapes#contingency-health) | <span class="am-tag am-tier-red">Red</span> | Defense | ×10 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_orbs.png" alt="Orbs"/> | [Orbs](/spellcrafting/shapes#orbs) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_puddle.png" alt="Puddle"/> | [Puddle](/spellcrafting/shapes#puddle) | <span class="am-tag am-tier-red">Red</span> | Defense | ×3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/> | [Toggle](/spellcrafting/shapes#toggle) | <span class="am-tag am-tier-red">Red</span> | Utility | ×0.7 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_wave.png" alt="Wave"/> | [Wave](/spellcrafting/shapes#wave) | <span class="am-tag am-tier-red">Red</span> | Offense | ×3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/> | [Zone](/spellcrafting/shapes#zone) | <span class="am-tag am-tier-red">Red</span> | Defense | ×4.5 |  |
 
 ## Binding
 
