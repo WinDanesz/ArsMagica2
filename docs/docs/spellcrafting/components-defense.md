@@ -45,7 +45,7 @@ Each component has a base mana cost, which the spell's shapes multiply, and one 
 
 ## Enlarge
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_enlarge.png" alt="Enlarge"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_enlarge.png" alt="Enlarge"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#shrink">Shrink</a></td></tr><tr><th>Mana cost</th><td>120</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -57,7 +57,7 @@ You can grow to twice your normal size! When this effect is active, you are phys
 
 ## Haste
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_haste.png" alt="Haste"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_haste.png" alt="Haste"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#slowfall">Slowfall</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-lightning">Lightning</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -69,7 +69,7 @@ Wrapping the target's legs in arcane energy, a mage can greatly increase movemen
 
 ## Heal
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_heal.png" alt="Heal"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_heal.png" alt="Heal"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#regeneration">Regeneration</a></td></tr><tr><th>Mana cost</th><td>225</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#healing">Healing</a></td></tr></tbody></table>
 
@@ -81,7 +81,7 @@ By greatly increasing the amount of power put into regenerative effects, a mage 
 
 ## Leap
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_leap.png" alt="Leap"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_leap.png" alt="Leap"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#self">Self</a></td></tr><tr><th>Mana cost</th><td>70</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -93,7 +93,7 @@ Gathering wind around me, I propelled myself into the air. I held the wind close
 
 ## Regeneration
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_regeneration.png" alt="Regeneration"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_regeneration.png" alt="Regeneration"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#self">Self</a></td></tr><tr><th>Mana cost</th><td>540</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span> <span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -105,7 +105,7 @@ I wrapped my arm in a healing light, and watched as every injury, down to the la
 
 ## Shield
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_shield.png" alt="Shield"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_shield.png" alt="Shield"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -117,7 +117,7 @@ You can summon arcane energy to shield yourself. This shield will reduce all dam
 
 ## Shrink
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_shrink.png" alt="Shrink"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_shrink.png" alt="Shrink"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#regeneration">Regeneration</a></td></tr><tr><th>Mana cost</th><td>120</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -129,7 +129,7 @@ You can make yourself tiny! When this effect is active, you are physically small
 
 ## Slow
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_slow.png" alt="Slow"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_slow.png" alt="Slow"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#slowfall">Slowfall</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ice">Ice</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -141,7 +141,7 @@ By applying the equivalent of a magical ball and chain, a mage can greatly slow 
 
 ## Slowfall
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_slowfall.png" alt="Slowfall"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_slowfall.png" alt="Slowfall"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#leap">Leap</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -153,7 +153,7 @@ Become light as a feather, and fall without fear.
 
 ## Swift Swim
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_swift_swim.png" alt="Swift Swim"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_swift_swim.png" alt="Swift Swim"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#haste">Haste</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -165,7 +165,7 @@ By manipulating water currents, you can propel yourself along much more quickly 
 
 ## Accelerate
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_accelerate.png" alt="Accelerate"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_accelerate.png" alt="Accelerate"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#swift-swim">Swift Swim</a></td></tr><tr><th>Mana cost</th><td>6</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -177,7 +177,7 @@ This spell causes targeted blocks to tick faster. Note that it does not make til
 
 ## Dispel
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_dispel.png" alt="Dispel"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_dispel.png" alt="Dispel"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#heal">Heal</a></td></tr><tr><th>Mana cost</th><td>200</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -189,7 +189,7 @@ Creating a localized field of deficit, you can remove a number of effects on you
 
 ## Elemental
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_elemental.png" alt="Elemental"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_elemental.png" alt="Elemental"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#summon">Summon</a></td></tr><tr><th>Mana cost</th><td>400</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -205,7 +205,7 @@ No Crystal Phylactery is needed to craft this spell, but the elemental summoned 
 
 ## Entangle
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_entangle.png" alt="Entangle"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_entangle.png" alt="Entangle"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#repel">Repel</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -217,7 +217,7 @@ At your command, vines can burst from the ground and ensnare your target, holdin
 
 ## Gravity Well
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_gravity_well.png" alt="Gravity Well"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity_well.png" alt="Gravity Well"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#slowfall">Slowfall</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span> <span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -229,7 +229,7 @@ You have learned to create a localized gravity well under your target, greatly i
 
 ## Levitate
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_levitate.png" alt="Levitate"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_levitate.png" alt="Levitate"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#gravity-well">Gravity Well</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -241,7 +241,7 @@ Through practicing air magic, you can now hold yourself suspended in midair. Wit
 
 ## Life Drain
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_life_drain.png" alt="Life Drain"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_life_drain.png" alt="Life Drain"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#life-tap">Life Tap</a></td></tr><tr><th>Mana cost</th><td>300</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -253,7 +253,7 @@ By creating a sinister link with the target's life force, you can siphon it off 
 
 ## Life Tap
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_life_tap.png" alt="Life Tap"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_life_tap.png" alt="Life Tap"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#heal">Heal</a></td></tr><tr><th>Mana cost</th><td>0 (special, see description)</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span> <span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -265,7 +265,7 @@ If a mage is desparate and mana is scarce, he can fuel his spells using his own 
 
 ## Mana Drain
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mana_drain.png" alt="Mana Drain"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_drain.png" alt="Mana Drain"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#life-drain">Life Drain</a></td></tr><tr><th>Mana cost</th><td>20</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -277,7 +277,7 @@ You can create a parasitic bond with the target's aura, draining their mana and 
 
 ## Repel
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_repel.png" alt="Repel"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_repel.png" alt="Repel"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#slow">Slow</a></td></tr><tr><th>Mana cost</th><td>5</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -289,7 +289,7 @@ You can create a singularity in space, which, as long as you maintain it, will r
 
 ## Resistance
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_resistance.png" alt="Resistance"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_resistance.png" alt="Resistance"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Mana cost</th><td>120</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span> <span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -301,7 +301,7 @@ By hardening the target's body against impacts and magic alike, you grant them a
 
 ## Summon
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_summon.png" alt="Summon"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_summon.png" alt="Summon"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#life-tap">Life Tap</a></td></tr><tr><th>Mana cost</th><td>400</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span> <span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -323,7 +323,7 @@ Bosses cannot be trapped in phylacteries in survival/adventure mode.
 
 ## Absorption
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_absorption.png" alt="Absorption"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_absorption.png" alt="Absorption"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#shield">Shield</a></td></tr><tr><th>Mana cost</th><td>100</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -337,7 +337,7 @@ When cast as part of an hourglass ritual with Apple and Gold Nugget reagents, th
 
 ## Appropriation
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_appropriation.png" alt="Appropriation"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_appropriation.png" alt="Appropriation"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#entangle">Entangle</a></td></tr><tr><th>Mana cost</th><td>415</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -349,7 +349,7 @@ You can appropriate one block or entity into your spell. Casting the spell again
 
 ## Chrono Anchor
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_chrono_anchor.png" alt="Chrono Anchor"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_chrono_anchor.png" alt="Chrono Anchor"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#reflect">Reflect</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -361,7 +361,7 @@ You can anchor yourself in time. When the timer runs out, you are transported ba
 
 ## Flight
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_flight.png" alt="Flight"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_flight.png" alt="Flight"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#levitate">Levitate</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -373,7 +373,7 @@ With a word, I rose into the air and mingled with the clouds and sky. I flew eff
 
 ## Grounding
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_grounding.png" alt="Grounding"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_grounding.png" alt="Grounding"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#flight">Flight</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -385,7 +385,7 @@ Gravity itself tightened its grip. The target can no longer fly: creative-mode f
 
 ## Reflect
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_reflect.png" alt="Reflect"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_reflect.png" alt="Reflect"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#shield">Shield</a></td></tr><tr><th>Mana cost</th><td>1440</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -397,7 +397,7 @@ You can change the makeup of your shield so that spells will bounce off instead 
 
 ## Mana Link
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>0 (special, see description)</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-lightning">Lightning</span> <span class="am-tag am-aff-ender">Ender</span> <span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -415,7 +415,7 @@ You can link your own mana to multiple entities, and on the other side, you can 
 
 ## Mana Shield
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mana_shield.png" alt="Mana Shield"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_shield.png" alt="Mana Shield"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>0 (special, see description)</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -427,7 +427,7 @@ Your target becomes shielded by their available mana, causing damage to drain 25
 
 ## Cobweb
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_cobweb_spell.png" alt="Cobweb"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_cobweb_spell.png" alt="Cobweb"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#entangle">Entangle</a></td></tr><tr><th>Requires mod</th><td>Electroblob's Wizardry</td></tr><tr><th>Mana cost</th><td>40</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 

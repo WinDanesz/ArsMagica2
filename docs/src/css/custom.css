@@ -251,6 +251,13 @@ article img.am-entry-icon {
   image-rendering: pixelated;
 }
 
+/* Spell part and talent icons: 64px textures shown at 2x, nearest neighbour. */
+article img.am-entry-icon.am-spell-icon {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+}
+
 /* Facts table under an entry heading. */
 article table.am-facts {
   display: table;

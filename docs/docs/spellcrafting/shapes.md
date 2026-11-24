@@ -36,7 +36,7 @@ Some shapes are **principum** shapes: they have no targeting of their own and mu
 
 ## Binding
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_binding.png" alt="Binding"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_binding.png" alt="Binding"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#light">Light</a></td></tr><tr><th>Mana multiplier</th><td>×1</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -48,7 +48,7 @@ You can create solid objects out of nothing! The binding shape allows you to bin
 
 ## Projectile
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_projectile.png" alt="Projectile"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_projectile.png" alt="Projectile"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Mana multiplier</th><td>×1.25</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, Homing, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a>, <a href="/ArsMagica2/spellcrafting/modifiers#speed">Speed</a>, <a href="/ArsMagica2/spellcrafting/modifiers#bounce">Bounce</a>, <a href="/ArsMagica2/spellcrafting/modifiers#piercing">Piercing</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravitate">Gravitate</a></td></tr></tbody></table>
 
@@ -60,7 +60,7 @@ You are able to focus your will into a concentrated ball, which you can propel f
 
 ## Self
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_self.png" alt="Self"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_self.png" alt="Self"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Mana multiplier</th><td>×0.5</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -72,7 +72,7 @@ One of the simplest forms of magic application is applying the magic to yourself
 
 ## Touch
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_touch.png" alt="Touch"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_touch.png" alt="Touch"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Mana multiplier</th><td>×1</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -84,7 +84,7 @@ Simply wrap your hand in magic, and reach out. Touch is a very short range shape
 
 ## AoE
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_aoe.png" alt="AoE"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_aoe.png" alt="AoE"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#frost-damage">Frost Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#physical-damage">Physical Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#fire-damage">Fire Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#lightning-damage">Lightning Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#magic-damage">Magic Damage</a></td></tr><tr><th>Mana multiplier</th><td>×2</td></tr><tr><th>Type</th><td>Terminus (shapes after it are ignored)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a></td></tr></tbody></table>
 
@@ -96,7 +96,7 @@ After charging your spell, you can shape it into a blast that radiates outwards 
 
 ## Channel
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_channel.png" alt="Channel"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_channel.png" alt="Channel"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#attract">Attract</a>, <a href="/ArsMagica2/spellcrafting/components-utility#telekinesis">Telekinesis</a></td></tr><tr><th>Mana multiplier</th><td>×1</td></tr><tr><th>Type</th><td>Terminus (shapes after it are ignored); Channeled (hold to cast)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -108,7 +108,7 @@ Through intense concentration, a mage can maintain a flow of magic on themselves
 
 ## Contingency: Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_contingency_damage.png" alt="Contingency: Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_damage.png" alt="Contingency: Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/modifiers#healing">Healing</a></td></tr><tr><th>Mana multiplier</th><td>×10</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -124,7 +124,7 @@ You can only have one contingency active at a time.
 
 ## Contingency: Fall
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_contingency_fall.png" alt="Contingency: Fall"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_fall.png" alt="Contingency: Fall"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#gravity-well">Gravity Well</a></td></tr><tr><th>Mana multiplier</th><td>×10</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -140,7 +140,7 @@ You can only have one contingency active at a time.
 
 ## Contingency: Fire
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_contingency_fire.png" alt="Contingency: Fire"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_fire.png" alt="Contingency: Fire"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#ignition">Ignition</a></td></tr><tr><th>Mana multiplier</th><td>×10</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -154,7 +154,7 @@ You can only have one contingency active at a time.
 
 ## Glyph
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_glyph.png" alt="Glyph"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_glyph.png" alt="Glyph"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#rune">Rune</a></td></tr><tr><th>Mana multiplier</th><td>×1.25</td></tr><tr><th>Type</th><td>Principum (needs another shape after it); Terminus (shapes after it are ignored)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -176,7 +176,7 @@ You can create a magically-infused rune on the ground that when triggered can ap
 
 ## Wall
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_wall.png" alt="Wall"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_wall.png" alt="Wall"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#repel">Repel</a></td></tr><tr><th>Mana multiplier</th><td>×2.5</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -188,7 +188,7 @@ You can manifest a wall in front of you. The wall will run perpendicular to your
 
 ## Beam
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_beam.png" alt="Beam"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_beam.png" alt="Beam"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#aoe">AoE</a></td></tr><tr><th>Mana multiplier</th><td>×0.2</td></tr><tr><th>Type</th><td>Channeled (hold to cast)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#range">Range</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -200,7 +200,7 @@ It isn't much of a mental shift to switch from a channeled spell to a beam. The 
 
 ## Chain
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_chain.png" alt="Chain"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_chain.png" alt="Chain"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#grow">Grow</a></td></tr><tr><th>Mana multiplier</th><td>×1.5</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#range">Range</a>, <a href="/ArsMagica2/spellcrafting/modifiers#rune-procs">Rune Procs</a></td></tr></tbody></table>
 
@@ -212,7 +212,7 @@ You can shape your magic into a blast that jumps from one target to the next. Ch
 
 ## Cone
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_cone.png" alt="Cone"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_cone.png" alt="Cone"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr><tr><th>Mana multiplier</th><td>×0.4</td></tr><tr><th>Type</th><td>Channeled (hold to cast)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#range">Range</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -224,7 +224,7 @@ Through careful focus, you can channel your magic into a wide cone in front of y
 
 ## Contingency: Death
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_contingency_death.png" alt="Contingency: Death"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_death.png" alt="Contingency: Death"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#ender-intervention">Ender Intervention</a></td></tr><tr><th>Mana multiplier</th><td>×10</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -238,7 +238,7 @@ You can only have one contingency active at a time.
 
 ## Contingency: Health
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_contingency_health.png" alt="Contingency: Health"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_health.png" alt="Contingency: Health"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#shield">Shield</a></td></tr><tr><th>Mana multiplier</th><td>×10</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -254,7 +254,7 @@ You can only have one contingency active at a time.
 
 ## Orbs
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_orbs.png" alt="Orbs"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_orbs.png" alt="Orbs"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Mana multiplier</th><td>×1.5</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -266,7 +266,7 @@ You can conjure orbiting spheres of magic that circle around you, striking anyth
 
 ## Puddle
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_puddle.png" alt="Puddle"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_puddle.png" alt="Puddle"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Mana multiplier</th><td>×3</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -278,7 +278,7 @@ You have learned to shape your magic into a lingering pool of energy that lies f
 
 ## Toggle
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#channel">Channel</a></td></tr><tr><th>Mana multiplier</th><td>×0.7</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -290,7 +290,7 @@ Rather than applying its effects once and ending, a Toggle spell persists until 
 
 ## Wave
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_wave.png" alt="Wave"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_wave.png" alt="Wave"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#beam">Beam</a>, <a href="/ArsMagica2/spellcrafting/components-offense#fling">Fling</a></td></tr><tr><th>Mana multiplier</th><td>×3</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#speed">Speed</a>, <a href="/ArsMagica2/spellcrafting/modifiers#piercing">Piercing</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 
@@ -302,7 +302,7 @@ Project a wave of magic in front of you that rolls forward, applying its effect 
 
 ## Zone
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#dispel">Dispel</a></td></tr><tr><th>Mana multiplier</th><td>×4.5</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
 

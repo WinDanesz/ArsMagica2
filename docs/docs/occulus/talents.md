@@ -9,7 +9,7 @@ Talents are passive bonuses bought with skill points in the **Talent** tree of t
 
 ## Mana Regen Boost I
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_mana_regen_i.png" alt="Mana Regen Boost I"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_mana_regen_i.png" alt="Mana Regen Boost I"/>
 
 **Tier:** <span class="am-tag am-tier-blue">Blue</span>
 
@@ -17,7 +17,7 @@ You are more attuned with the energy flowing through you. Your magic regenerates
 
 ## Spell Motion
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_spell_motion.png" alt="Spell Motion"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_spell_motion.png" alt="Spell Motion"/>
 
 **Tier:** <span class="am-tag am-tier-green">Green</span> · **Requires:** [Mana Regen Boost II](#mana-regen-boost-ii)
 
@@ -25,7 +25,7 @@ You have realized that agility is key. To that end, you have trained yourself to
 
 ## Mana Regen Boost II
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_mana_regen_ii.png" alt="Mana Regen Boost II"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_mana_regen_ii.png" alt="Mana Regen Boost II"/>
 
 **Tier:** <span class="am-tag am-tier-green">Green</span> · **Requires:** [Mana Regen Boost I](#mana-regen-boost-i)
 
@@ -33,7 +33,7 @@ You are more attuned with the energy flowing through you. Your magic regenerates
 
 ## Mage Posse I
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_mage_posse_i.png" alt="Mage Posse I"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_mage_posse_i.png" alt="Mage Posse I"/>
 
 **Tier:** <span class="am-tag am-tier-green">Green</span> · **Requires:** [Mana Regen Boost II](#mana-regen-boost-ii)
 
@@ -41,7 +41,7 @@ Your talents as a mage have impressed others, and your reputation precedes you. 
 
 ## Affinity Gains Boost
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_affinity_gains.png" alt="Affinity Gains Boost"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_affinity_gains.png" alt="Affinity Gains Boost"/>
 
 **Tier:** <span class="am-tag am-tier-blue">Blue</span> · **Requires:** [Mana Regen Boost I](#mana-regen-boost-i)
 
@@ -49,7 +49,7 @@ You have decided that elemental attunement is more important than arcane knowled
 
 ## Augmented Casting
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_augmented_casting.png" alt="Augmented Casting"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_augmented_casting.png" alt="Augmented Casting"/>
 
 **Tier:** <span class="am-tag am-tier-red">Red</span> · **Requires:** [Spell Motion](#spell-motion)
 
@@ -57,7 +57,7 @@ You have figured out how to put everything you have into a spell cast. All of yo
 
 ## Mana Regen Boost III
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_mana_regen_iii.png" alt="Mana Regen Boost III"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_mana_regen_iii.png" alt="Mana Regen Boost III"/>
 
 **Tier:** <span class="am-tag am-tier-red">Red</span> · **Requires:** [Mana Regen Boost II](#mana-regen-boost-ii)
 
@@ -65,7 +65,7 @@ You are more attuned with the energy flowing through you. Your magic regenerates
 
 ## Mage Posse II
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_mage_posse_ii.png" alt="Mage Posse II"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_mage_posse_ii.png" alt="Mage Posse II"/>
 
 **Tier:** <span class="am-tag am-tier-red">Red</span> · **Requires:** [Mage Posse I](#mage-posse-i)
 
@@ -73,7 +73,7 @@ You have gained the trust of other mages to the point that they feel safe linkin
 
 ## Meditation
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_meditation.png" alt="Meditation"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_meditation.png" alt="Meditation"/>
 
 **Tier:** <span class="am-tag am-tier-red">Red</span> · **Requires:** [Mana Regen Boost II](#mana-regen-boost-ii)
 
@@ -81,7 +81,7 @@ You have learned to draw mana from stillness itself. After standing motionless f
 
 ## Extra Summons
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_extra_summons.png" alt="Extra Summons"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_extra_summons.png" alt="Extra Summons"/>
 
 **Tier:** <span class="am-tag am-tier-red">Red</span> · **Requires:** [Augmented Casting](#augmented-casting)
 
@@ -91,7 +91,7 @@ This talent can be learned several times (up to 12 levels by default, `extra_sum
 
 ## Shield Overload
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/skill_shield_overload.png" alt="Shield Overload"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/skill_shield_overload.png" alt="Shield Overload"/>
 
 **Tier:** <span class="am-tag am-tier-silver">Silver</span>
 

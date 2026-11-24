@@ -34,7 +34,7 @@ Modifiers **change an aspect of a spell**: more damage, longer duration, bigger 
 
 ## Bounce
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_bounce.png" alt="Bounce"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_bounce.png" alt="Bounce"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#projectile">Projectile</a></td></tr><tr><th>Modifies</th><td>Bounce</td></tr></tbody></table>
 
@@ -46,7 +46,7 @@ Causes the projectile spell shape to bounce off surfaces.
 
 ## Colour
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_colour.png" alt="Colour"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_colour.png" alt="Colour"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Talent tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Modifies</th><td>Color</td></tr></tbody></table>
 
@@ -58,7 +58,7 @@ This modifier allows you to change the color of the particles on your spell. Wan
 
 ## Feather Touch
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_feather_touch.png" alt="Feather Touch"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_feather_touch.png" alt="Feather Touch"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#dig">Dig</a></td></tr><tr><th>Modifies</th><td>Silktouch Level</td></tr></tbody></table>
 
@@ -70,7 +70,7 @@ With great power comes broken valuables. You've learned to be more careful when 
 
 ## Gravity
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_gravity.png" alt="Gravity"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity.png" alt="Gravity"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#projectile">Projectile</a></td></tr><tr><th>Modifies</th><td>Gravity</td></tr></tbody></table>
 
@@ -82,7 +82,7 @@ Amplifies the gravity of certain spell shapes. Zones and projectiles will be aff
 
 ## Target Non-Solid Blocks
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_target_non_solid.png" alt="Target Non-Solid Blocks"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_target_non_solid.png" alt="Target Non-Solid Blocks"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#touch">Touch</a></td></tr><tr><th>Modifies</th><td>Target Nonsolid Blocks</td></tr></tbody></table>
 
@@ -94,7 +94,7 @@ Allows the spell to target non-solid blocks (grass, water, lava) rather than pas
 
 ## Gravitate
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_gravitate.png" alt="Gravitate"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_gravitate.png" alt="Gravitate"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#puddle">Puddle</a>, <a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Modifies</th><td>Gravitate</td></tr></tbody></table>
 
@@ -106,7 +106,7 @@ You have learned to weave gravitational attraction into your zone and puddle spe
 
 ## Mining Power
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/modifiers#feather-touch">Feather Touch</a></td></tr><tr><th>Modifies</th><td>Mining Power</td></tr></tbody></table>
 
@@ -118,7 +118,7 @@ You have learned to put more power into your digging spells. This causes them to
 
 ## Rune Procs
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_rune_procs.png" alt="Rune Procs"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_rune_procs.png" alt="Rune Procs"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#rune">Rune</a></td></tr><tr><th>Modifies</th><td>Procs</td></tr></tbody></table>
 
@@ -130,7 +130,7 @@ Increases the number of times a rune can apply its effect before being destroyed
 
 ## Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_damage.png" alt="Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_damage.png" alt="Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#beam">Beam</a></td></tr><tr><th>Modifies</th><td>Damage</td></tr></tbody></table>
 
@@ -142,7 +142,7 @@ Amplifies the damage dealt by spells.
 
 ## Duration
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_duration.png" alt="Duration"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_duration.png" alt="Duration"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#chrono-anchor">Chrono Anchor</a></td></tr><tr><th>Modifies</th><td>Duration</td></tr></tbody></table>
 
@@ -154,7 +154,7 @@ Enhances the duration of all buff/debuff effects, and increases the duration of 
 
 ## Healing
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_healing.png" alt="Healing"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_healing.png" alt="Healing"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#heal">Heal</a></td></tr><tr><th>Modifies</th><td>Healing</td></tr></tbody></table>
 
@@ -166,7 +166,7 @@ Amplifies the healing done by spells, or the damage dealt by healing spells to t
 
 ## Lunar
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_lunar.png" alt="Lunar"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_lunar.png" alt="Lunar"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#true-sight">True Sight</a></td></tr><tr><th>Modifies</th><td>Range, Radius, Damage, Duration, Healing</td></tr></tbody></table>
 
@@ -178,7 +178,7 @@ Powers up your spell at night. The closer to midnight time is (Starting at Dusk)
 
 ## Piercing
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_piercing.png" alt="Piercing"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_piercing.png" alt="Piercing"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#freeze">Freeze</a></td></tr><tr><th>Modifies</th><td>Piercing</td></tr></tbody></table>
 
@@ -190,7 +190,7 @@ Allows the spell to pierce through entities and blocks. 2 pierces are added per 
 
 ## Radius
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_radius.png" alt="Radius"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_radius.png" alt="Radius"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#channel">Channel</a></td></tr><tr><th>Modifies</th><td>Radius</td></tr></tbody></table>
 
@@ -202,7 +202,7 @@ Increases the radius of zone and AoE spell shapes.
 
 ## Range
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_range.png" alt="Range"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_range.png" alt="Range"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#blink">Blink</a></td></tr><tr><th>Modifies</th><td>Range</td></tr></tbody></table>
 
@@ -214,7 +214,7 @@ Increases the range of projectile and beam spells.
 
 ## Solar
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_solar.png" alt="Solar"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_solar.png" alt="Solar"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#blind">Blind</a></td></tr><tr><th>Modifies</th><td>Range, Radius, Damage, Duration, Healing</td></tr></tbody></table>
 
@@ -226,7 +226,7 @@ Powers up your spell during the day. The closer to noon time is (Starting at Daw
 
 ## Speed
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_speed.png" alt="Speed"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_speed.png" alt="Speed"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#accelerate">Accelerate</a>, <a href="/ArsMagica2/spellcrafting/components-defense#flight">Flight</a></td></tr><tr><th>Modifies</th><td>Speed</td></tr></tbody></table>
 
@@ -238,7 +238,7 @@ Enhances the speed altering effects of spells, and the speed of projectiles.
 
 ## Velocity Added
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_velocity_added.png" alt="Velocity Added"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_velocity_added.png" alt="Velocity Added"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#fling">Fling</a></td></tr><tr><th>Modifies</th><td>Velocity Added</td></tr></tbody></table>
 
@@ -250,7 +250,7 @@ Increases the amount of velocity added by spell parts such as **Fling**.
 
 ## Buff Power
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_buff_power.png" alt="Buff Power"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_buff_power.png" alt="Buff Power"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Modifies</th><td>Buff Power</td></tr></tbody></table>
 
@@ -262,7 +262,7 @@ You can put more power into your buffs. Each modifier added increases the level 
 
 ## Dismembering
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_dismembering.png" alt="Dismembering"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_dismembering.png" alt="Dismembering"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Modifies</th><td>Dismembering Level</td></tr></tbody></table>
 
@@ -274,7 +274,7 @@ You've decided that you like souvenirs. So much so, that you have discovered how
 
 ## Prosperity
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_prosperity.png" alt="Prosperity"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_prosperity.png" alt="Prosperity"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Modifies</th><td>Fortune Level</td></tr></tbody></table>
 
@@ -286,7 +286,7 @@ Fortune strikes! You can make your digging spells more likely to drop additional
 
 ## Arcane Blast
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_ebwiz_blast.png" alt="Arcane Blast"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_ebwiz_blast.png" alt="Arcane Blast"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Requires mod</th><td>Electroblob's Wizardry</td></tr><tr><th>Modifies</th><td>Radius</td></tr></tbody></table>
 

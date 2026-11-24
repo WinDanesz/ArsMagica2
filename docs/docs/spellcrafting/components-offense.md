@@ -42,7 +42,7 @@ Each component has a base mana cost, which the spell's shapes multiply, and one 
 
 ## Drown
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_drown.png" alt="Drown"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_drown.png" alt="Drown"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#magic-damage">Magic Damage</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -54,7 +54,7 @@ You can create water directly inside the target's lungs, causing them to take dr
 
 ## Fire Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_fire_damage.png" alt="Fire Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_fire_damage.png" alt="Fire Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#physical-damage">Physical Damage</a></td></tr><tr><th>Mana cost</th><td>120</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -66,7 +66,7 @@ With a word, I released my will and fire erupted from out in front of me, searin
 
 ## Frost Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_frost_damage.png" alt="Frost Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_frost_damage.png" alt="Frost Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#magic-damage">Magic Damage</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ice">Ice</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -78,7 +78,7 @@ Many underestimate the power that frost can wield. The creeping chill can bypass
 
 ## Lightning Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_lightning_damage.png" alt="Lightning Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_lightning_damage.png" alt="Lightning Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#fire-damage">Fire Damage</a></td></tr><tr><th>Mana cost</th><td>180</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-lightning">Lightning</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -90,7 +90,7 @@ I held my hands in front of me, and with a sharp crack a bolt of brilliant white
 
 ## Magic Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_magic_damage.png" alt="Magic Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_magic_damage.png" alt="Magic Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#physical-damage">Physical Damage</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span> <span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -102,7 +102,7 @@ Magical damage differs from physical damage in that it bypasses many kinds of ar
 
 ## Physical Damage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_physical_damage.png" alt="Physical Damage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_physical_damage.png" alt="Physical Damage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#projectile">Projectile</a></td></tr><tr><th>Mana cost</th><td>40</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -114,7 +114,7 @@ Often a young mage will begin his training with simple physical force. More ofte
 
 ## Astral Distortion
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_astral_distortion.png" alt="Astral Distortion"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_astral_distortion.png" alt="Astral Distortion"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#magic-damage">Magic Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#frost-damage">Frost Damage</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -126,7 +126,7 @@ As I tried to step into the void, the warp shimmered and seemed to solidify. I w
 
 ## Blind
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_blind.png" alt="Blind"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_blind.png" alt="Blind"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#fire-damage">Fire Damage</a>, <a href="/ArsMagica2/spellcrafting/components-offense#lightning-damage">Lightning Damage</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -138,7 +138,7 @@ Having a fireball to throw at dark mages is great. Making it so they also can't 
 
 ## Fling
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_fling.png" alt="Fling"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_fling.png" alt="Fling"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#knockback">Knockback</a></td></tr><tr><th>Mana cost</th><td>20</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#velocity-added">Velocity Added</a></td></tr></tbody></table>
 
@@ -150,7 +150,7 @@ Wind whirled around under the creeper and suddenly all at once blew straight up,
 
 ## Forge
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_forge.png" alt="Forge"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_forge.png" alt="Forge"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#ignition">Ignition</a></td></tr><tr><th>Mana cost</th><td>55</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -162,7 +162,7 @@ You have gained fine control over fire and can use it to magically smelt blocks 
 
 ## Freeze
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_freeze.png" alt="Freeze"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_freeze.png" alt="Freeze"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#frost-damage">Frost Damage</a></td></tr><tr><th>Mana cost</th><td>29</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ice">Ice</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -174,7 +174,7 @@ Eira breathed deeply and opened her eyes. The caps of the mountains now glistene
 
 ## Ignition
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_ignition.png" alt="Ignition"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_ignition.png" alt="Ignition"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#fire-damage">Fire Damage</a></td></tr><tr><th>Mana cost</th><td>35</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -186,7 +186,7 @@ Many magi see fire as a damaging, destructive force, and that can be true. But h
 
 ## Knockback
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#magic-damage">Magic Damage</a></td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-air">Air</span> <span class="am-tag am-aff-water">Water</span> <span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#velocity-added">Velocity Added</a></td></tr></tbody></table>
 
@@ -198,7 +198,7 @@ Not many mages want to be in melee range. This allows that situation to be corre
 
 ## Poison
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_poison.png" alt="Poison"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_poison.png" alt="Poison"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#blind">Blind</a></td></tr><tr><th>Mana cost</th><td>70</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -210,7 +210,7 @@ Eia learned early on that not all death is swift. A well-placed toxin can bring 
 
 ## Watery Grave
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_watery_grave.png" alt="Watery Grave"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_watery_grave.png" alt="Watery Grave"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#drown">Drown</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -222,7 +222,7 @@ The water seemed to come alive, wrapping tendrils around the light mage and drag
 
 ## Wither
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_wither.png" alt="Wither"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_wither.png" alt="Wither"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#poison">Poison</a></td></tr><tr><th>Mana cost</th><td>100</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -234,7 +234,7 @@ Some afflictions go beyond mere pain. The wither curse erodes the very essence o
 
 ## Fury
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_fury.png" alt="Fury"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_fury.png" alt="Fury"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#beam">Beam</a>, <a href="/ArsMagica2/spellcrafting/components-offense#thunderstorm">Thunderstorm</a></td></tr><tr><th>Mana cost</th><td>261</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span> <span class="am-tag am-aff-lightning">Lightning</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -246,7 +246,7 @@ You can send yourself into an absolute rage, dealing increased damage, moving ex
 
 ## Silence
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_silence.png" alt="Silence"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_silence.png" alt="Silence"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#astral-distortion">Astral Distortion</a></td></tr><tr><th>Mana cost</th><td>800</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span> <span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr><tr><th>Reagents per cast</th><td><img class="am-icon-sm" src="/ArsMagica2/img/icons/purified_vinteum_dust.png" alt="Purified Vinteum Dust"/>Purified Vinteum Dust</td></tr></tbody></table>
 
@@ -258,7 +258,7 @@ You can silence another entity, preventing all spell casting for a short duratio
 
 ## Thunderstorm
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_storm.png" alt="Thunderstorm"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#lightning-damage">Lightning Damage</a></td></tr><tr><th>Mana cost</th><td>15</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-lightning">Lightning</span> <span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -270,7 +270,7 @@ The clouds darkened, and rain began to fall. The wind howled, and a flash of lig
 
 ## Blizzard
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_blizzard.png" alt="Blizzard"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_blizzard.png" alt="Blizzard"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>1200</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ice">Ice</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a></td></tr></tbody></table>
 
@@ -282,7 +282,7 @@ You have learned to summon a fearsome blizzard, which will slow and damage any e
 
 ## Fire Rain
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_fire_rain.png" alt="Fire Rain"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_fire_rain.png" alt="Fire Rain"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>3000</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a></td></tr></tbody></table>
 
@@ -294,7 +294,7 @@ You have learned to summon a terrible firestorm, which will do large amounts of 
 
 ## Mana Blast
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mana_blast.png" alt="Mana Blast"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_blast.png" alt="Mana Blast"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>0 (special, see description)</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -306,7 +306,7 @@ You found a way to cause your entire mana pool to empty on a target in an offens
 
 ## Starstrike
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_falling_star.png" alt="Starstrike"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_falling_star.png" alt="Starstrike"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>400</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a></td></tr></tbody></table>
 
@@ -318,7 +318,7 @@ You can call down a star from the skies and cause it to strike all entities with
 
 ## Metamorphosis
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_metamorphosis.png" alt="Metamorphosis"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_metamorphosis.png" alt="Metamorphosis"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires mod</th><td>Electroblob's Wizardry</td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -332,7 +332,7 @@ Requires Electroblob's Wizardry to be installed.
 
 ## Ice Statue
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_ice_statue.png" alt="Ice Statue"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_ice_statue.png" alt="Ice Statue"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-offense#freeze">Freeze</a></td></tr><tr><th>Requires mod</th><td>Electroblob's Wizardry</td></tr><tr><th>Mana cost</th><td>50</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ice">Ice</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -346,7 +346,7 @@ Ice Statue channels the chill of the frozen wastes into a beam that can lock a l
 
 ## Corrosion
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_corrosion.png" alt="Corrosion"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_corrosion.png" alt="Corrosion"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Requires mod</th><td>PotionCore</td></tr><tr><th>Mana cost</th><td>55</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -362,7 +362,7 @@ Requires PotionCore to be installed.
 
 ## Growth
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_growth.png" alt="Growth"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_growth.png" alt="Growth"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Requires mod</th><td>Ancient Spellcraft</td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -376,7 +376,7 @@ The magic swells outward and so does the target — their body expanding, growin
 
 ## Shrinkage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_shrinkage.png" alt="Shrinkage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_shrinkage.png" alt="Shrinkage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Requires mod</th><td>Ancient Spellcraft</td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 

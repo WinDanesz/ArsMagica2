@@ -50,7 +50,7 @@ Each component has a base mana cost, which the spell's shapes multiply, and one 
 
 ## Charm
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_charm.png" alt="Charm"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_charm.png" alt="Charm"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>300</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -62,7 +62,7 @@ You can charm creatures into fighting for you, and certain creatures will do spe
 
 ## Dig
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_dig.png" alt="Dig"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_dig.png" alt="Dig"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#touch">Touch</a></td></tr><tr><th>Mana cost</th><td>10</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#prosperity">Prosperity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#mining-power">Mining Power</a></td></tr></tbody></table>
 
@@ -74,7 +74,7 @@ The ground shatters with a snap of your fingers. Harder blocks take more mana to
 
 ## Disarm
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_disarm.png" alt="Disarm"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_disarm.png" alt="Disarm"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>130</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#damage">Damage</a></td></tr></tbody></table>
 
@@ -86,7 +86,7 @@ Now that you have learned to summon tools to your hand, it was a small step to b
 
 ## Light
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_light.png" alt="Light"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_light.png" alt="Light"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#dig">Dig</a></td></tr><tr><th>Mana cost</th><td>50</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a></td></tr></tbody></table>
 
@@ -98,7 +98,7 @@ You can light up an area with magic. Lights can be recolored after the fact by r
 
 ## Night Vision
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_night_vision.png" alt="Night Vision"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_night_vision.png" alt="Night Vision"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#light">Light</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -110,7 +110,7 @@ Your knowledge of light has allowed you to devise a spell that will let you ampl
 
 ## Place Block
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_place_block.png" alt="Place Block"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_place_block.png" alt="Place Block"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#dig">Dig</a></td></tr><tr><th>Mana cost</th><td>5</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span> <span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -122,7 +122,7 @@ You can use this spell part to place blocks! Can be extremely powerful when comb
 
 ## Plant
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_plant.png" alt="Plant"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_plant.png" alt="Plant"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -134,7 +134,7 @@ You can cause seeds from your inventory to be planted in the ground, if conditio
 
 ## Plow
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_plow.png" alt="Plow"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_plow.png" alt="Plow"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>75</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -146,7 +146,7 @@ You can cause the earth to churn at your command, creating deep furrows ideal fo
 
 ## Random Teleport
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_random_teleport.png" alt="Random Teleport"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_random_teleport.png" alt="Random Teleport"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#invisibility">Invisibility</a></td></tr><tr><th>Mana cost</th><td>52.5</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#range">Range</a></td></tr></tbody></table>
 
@@ -158,7 +158,7 @@ You can randomly teleport your target a short distance away.
 
 ## Reveal
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_reveal.png" alt="Reveal"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_reveal.png" alt="Reveal"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#true-sight">True Sight</a></td></tr><tr><th>Mana cost</th><td>120</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -166,7 +166,7 @@ You can mark a creature with arcane light, causing it to glow and become visible
 
 ## Transplace
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_transplace.png" alt="Transplace"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_transplace.png" alt="Transplace"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#blink">Blink</a></td></tr><tr><th>Mana cost</th><td>100</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -178,7 +178,7 @@ Your knowledge of teleportation magic has grown. You can now switch places with 
 
 ## True Sight
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_true_sight.png" alt="True Sight"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_true_sight.png" alt="True Sight"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#night-vision">Night Vision</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -190,7 +190,7 @@ Your magical sight allows you to see things as they really are. Who knows what b
 
 ## Water Breathing
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_water_breathing.png" alt="Water Breathing"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_water_breathing.png" alt="Water Breathing"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#drought">Drought</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -202,7 +202,7 @@ You can use your magic to pull oxygen from the water, allowing you to get enough
 
 ## Wizard's Autumn
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_wizards_autumn.png" alt="Wizard's Autumn"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_wizards_autumn.png" alt="Wizard's Autumn"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-blue">Blue</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#dig">Dig</a></td></tr><tr><th>Mana cost</th><td>15</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a></td></tr></tbody></table>
 
@@ -214,7 +214,7 @@ You have learned to focus your digging magic into a small radius that directly a
 
 ## Alchemical Infusion
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_alchemical_infusion.png" alt="Alchemical Infusion"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_alchemical_infusion.png" alt="Alchemical Infusion"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#charm">Charm</a></td></tr><tr><th>Mana cost</th><td>40</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr><tr><th>Reagents per cast</th><td>Splash Potion</td></tr></tbody></table>
 
@@ -230,7 +230,7 @@ When targeting a block, it acts as a splash: all entities within range are affec
 
 ## Attract
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_attract.png" alt="Attract"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_attract.png" alt="Attract"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#rift-storage">Rift Storage</a></td></tr><tr><th>Mana cost</th><td>2.6</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -242,7 +242,7 @@ You create an area of negative pressure around you, pulling everything living in
 
 ## Banish Rain
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_banish_rain.png" alt="Banish Rain"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_banish_rain.png" alt="Banish Rain"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#drought">Drought</a></td></tr><tr><th>Mana cost</th><td>750</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td>Class</td></tr><tr><th>Reagents per cast</th><td><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_water.png" alt="Water Essence"/>Water Essence</td></tr></tbody></table>
 
@@ -254,7 +254,7 @@ Rain rain, go away. Come again another day! Who would have thought that those we
 
 ## Blink
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_blink.png" alt="Blink"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_blink.png" alt="Blink"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#random-teleport">Random Teleport</a></td></tr><tr><th>Mana cost</th><td>160</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#range">Range</a></td></tr></tbody></table>
 
@@ -266,7 +266,7 @@ You can teleport a short distance directly forward the way you are facing. Blink
 
 ## Channel Etherium
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_channel_etherium.png" alt="Channel Etherium"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_channel_etherium.png" alt="Channel Etherium"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#channel">Channel</a></td></tr><tr><th>Mana cost</th><td>180</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -278,7 +278,7 @@ By bending your will toward the arcane flows that underpin all magic, you can sl
 
 ## Conjure Dirt
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_conjure_dirt.png" alt="Conjure Dirt"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_conjure_dirt.png" alt="Conjure Dirt"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#place-block">Place Block</a></td></tr><tr><th>Mana cost</th><td>15</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -290,7 +290,7 @@ Conjure Dirt summons a plain dirt block and places it on the targeted surface. U
 
 ## Create Water
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_create_water.png" alt="Create Water"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_create_water.png" alt="Create Water"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>25</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -302,7 +302,7 @@ You can coalesce moisture from the air around into one location, creating water 
 
 ## Drought
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_drought.png" alt="Drought"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_drought.png" alt="Drought"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-fire">Fire</span> <span class="am-tag am-aff-air">Air</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -314,7 +314,7 @@ You have taken your knowledge of creating water and have reversed the process. T
 
 ## Extinguish
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_extinguish.png" alt="Extinguish"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_extinguish.png" alt="Extinguish"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#create-water">Create Water</a></td></tr><tr><th>Mana cost</th><td>18</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-water">Water</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -326,7 +326,7 @@ With a focused burst of water magic, you can snuff out nearby fire blocks and do
 
 ## Harvest
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_harvest_plants.png" alt="Harvest"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_harvest_plants.png" alt="Harvest"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>60</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -338,7 +338,7 @@ You can cause all plants, leaves, and flowers to be harvested.
 
 ## Invisibility
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_invisibility.png" alt="Invisibility"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_invisibility.png" alt="Invisibility"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#true-sight">True Sight</a></td></tr><tr><th>Mana cost</th><td>80</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#buff-power">Buff Power</a></td></tr></tbody></table>
 
@@ -350,7 +350,7 @@ You can bend light around yourself to become effectively invisible.
 
 ## Mark
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_mark.png" alt="Mark"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mark.png" alt="Mark"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#transplace">Transplace</a></td></tr><tr><th>Mana cost</th><td>5</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -362,7 +362,7 @@ You can magically mark a location, which you can recall to from almost anywhere.
 
 ## Recall
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_recall.png" alt="Recall"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_recall.png" alt="Recall"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#transplace">Transplace</a></td></tr><tr><th>Mana cost</th><td>500</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -374,7 +374,7 @@ You can tune your teleportation magic to home in on a mark you have left, transp
 
 ## Rift Storage
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_rift.png" alt="Rift Storage"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_rift.png" alt="Rift Storage"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#binding">Binding</a></td></tr><tr><th>Mana cost</th><td>90</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -386,7 +386,7 @@ You can tear open a rift in space, granting access to a small dimension to store
 
 ## Telekinesis
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_telekinesis.png" alt="Telekinesis"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_telekinesis.png" alt="Telekinesis"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#rift-storage">Rift Storage</a></td></tr><tr><th>Mana cost</th><td>6</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -398,7 +398,7 @@ You can use your magic to amplify your brainwaves, giving them physical form. Th
 
 ## Crystallize
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_crystallize.png" alt="Crystallize"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_crystallize.png" alt="Crystallize"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#alchemical-infusion">Alchemical Infusion</a></td></tr><tr><th>Mana cost</th><td>800</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-arcane">Arcane</span> <span class="am-tag am-aff-earth">Earth</span></td></tr><tr><th>Modified by</th><td>Class</td></tr><tr><th>Reagents per cast</th><td>Diamond</td></tr></tbody></table>
 
@@ -414,7 +414,7 @@ Certain creatures are immune to crystallization.
 
 ## Divine Intervention
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_divine_intervention.png" alt="Divine Intervention"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_divine_intervention.png" alt="Divine Intervention"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#recall">Recall</a>, <a href="/ArsMagica2/spellcrafting/components-utility#mark">Mark</a></td></tr><tr><th>Mana cost</th><td>400</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td>Class</td></tr><tr><th>Reagents per cast</th><td><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_ender.png" alt="Ender Essence"/>Ender Essence</td></tr></tbody></table>
 
@@ -426,7 +426,7 @@ You have mastered teleportation magic, to the level at which you can transcend i
 
 ## Ender Intervention
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_ender_intervention.png" alt="Ender Intervention"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_ender_intervention.png" alt="Ender Intervention"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#recall">Recall</a>, <a href="/ArsMagica2/spellcrafting/components-utility#mark">Mark</a></td></tr><tr><th>Mana cost</th><td>400</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td>Class</td></tr><tr><th>Reagents per cast</th><td><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_ender.png" alt="Ender Essence"/>Ender Essence</td></tr></tbody></table>
 
@@ -438,7 +438,7 @@ You have mastered teleportation magic, to the level at which you can transcend i
 
 ## Grow
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_grow.png" alt="Grow"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_grow.png" alt="Grow"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#drought">Drought</a>, <a href="/ArsMagica2/spellcrafting/components-utility#create-water">Create Water</a>, <a href="/ArsMagica2/spellcrafting/components-utility#plant">Plant</a>, <a href="/ArsMagica2/spellcrafting/components-utility#plow">Plow</a>, <a href="/ArsMagica2/spellcrafting/components-utility#harvest">Harvest</a></td></tr><tr><th>Mana cost</th><td>17.4</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-nature">Nature</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -450,7 +450,7 @@ Pouring energy into plants, equal to months of talking to them, will cause them 
 
 ## Phase Shift
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_phase_shift.png" alt="Phase Shift"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_phase_shift.png" alt="Phase Shift"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#blink">Blink</a></td></tr><tr><th>Mana cost</th><td>200</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
 
@@ -458,7 +458,7 @@ You have learned to unravel the very fabric of solid matter, turning blocks into
 
 ## Daylight
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_daylight.png" alt="Daylight"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_daylight.png" alt="Daylight"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>25000</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
@@ -470,7 +470,7 @@ You have gained the ability to control time. This spell will cause the time to m
 
 ## Moonrise
 
-<img class="am-entry-icon" src="/ArsMagica2/img/icons/spell_moonrise.png" alt="Moonrise"/>
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_moonrise.png" alt="Moonrise"/>
 
 <table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-silver">Silver</span></td></tr><tr><th>Requires</th><td>Unlocked by casting the right combination of spell parts (see <a href="/ArsMagica2/occulus/skill-points#silver-skills">Silver skills</a>)</td></tr><tr><th>Mana cost</th><td>25000</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-none">None</span></td></tr><tr><th>Modified by</th><td>Class</td></tr></tbody></table>
 
