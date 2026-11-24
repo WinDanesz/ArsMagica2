@@ -1,0 +1,430 @@
+@import "./block-style.css";
+
+/**
+ * Ars Magica palette, taken from the Arcane Compendium's lectern colours:
+ *   arcane purple  #5b3a8c (deep #241238, cover #4b2e75)
+ *   gold           #d4af37
+ *   parchment      #e5dcf0
+ *   mana blue      #3d8fd6 (notes)
+ */
+
+:root {
+  --am-arcane: #5b3a8c;
+  --am-arcane-deep: #241238;
+  --am-gold: #d4af37;
+  --am-gold-light: #ecd27a;
+  --am-mana: #3d8fd6;
+  --am-burnout: #c8463c;
+
+  --ifm-color-primary: #5b3a8c;
+  --ifm-color-primary-dark: #52347e;
+  --ifm-color-primary-darker: #4d3177;
+  --ifm-color-primary-darkest: #402962;
+  --ifm-color-primary-light: #64409a;
+  --ifm-color-primary-lighter: #6943a1;
+  --ifm-color-primary-lightest: #774db4;
+
+  --ifm-link-hover-color: #402962;
+  --ifm-background-color: #f7f4fb;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-code-font-size: 95%;
+  --ifm-table-stripe-background: rgba(91, 58, 140, 0.05);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* The navbar and footer stay deep arcane purple in both colour modes. */
+  --ifm-navbar-background-color: var(--am-arcane-deep);
+  --ifm-navbar-link-color: #ffffff;
+  --ifm-navbar-link-hover-color: var(--am-gold-light);
+  --ifm-footer-background-color: #1a0d2a;
+  --ifm-footer-link-hover-color: var(--am-gold-light);
+
+  --am-pixel-font: 'Silkscreen', 'Courier New', monospace;
+}
+
+/* For readability concerns, use a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #b79be8;
+  --ifm-color-primary-dark: #a583e2;
+  --ifm-color-primary-darker: #9c77df;
+  --ifm-color-primary-darkest: #8053d4;
+  --ifm-color-primary-light: #c9b3ee;
+  --ifm-color-primary-lighter: #d2bff1;
+  --ifm-color-primary-lightest: #ede4f9;
+
+  --ifm-link-hover-color: var(--am-gold-light);
+  --ifm-background-color: #120b1b;
+  --ifm-background-surface-color: #1c1229;
+  --ifm-table-stripe-background: rgba(183, 155, 232, 0.06);
+  --ifm-navbar-background-color: #1a0d2a;
+  --ifm-footer-background-color: #110820;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Keep the navbar title and toggle icons readable on the dark bar. */
+.navbar__title,
+.navbar__link,
+.navbar__toggle,
+.navbar .clean-btn {
+  color: #ffffff;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--am-gold-light);
+}
+
+.navbar-curseforge-link,
+.navbar-discord-link {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.navbar-curseforge-link:hover,
+.navbar-discord-link:hover {
+  color: var(--am-gold-light);
+}
+
+/* Keep issue reporting visible from every wiki page. */
+.navbar .navbar-report-issue-button {
+  background: var(--am-gold);
+  border-radius: 0.25rem;
+  color: #241238;
+  font-weight: 600;
+  margin: 0.5rem 0.35rem;
+  order: 1;
+  padding: 0.2rem 0.55rem;
+}
+
+.navbar .navbar-report-issue-button:hover {
+  background: var(--am-gold-light);
+  color: #241238;
+}
+
+/* Pixel-art logos: keep them crisp when scaled. */
+.navbar__logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.navbar__logo img {
+  image-rendering: pixelated;
+}
+
+.navbar__logo img {
+  width: 100%;
+  height: 100%;
+}
+
+/* The footer logo is a large painted image, so it scales smoothly rather than as pixel art. */
+.footer__logo {
+  max-width: min(320px, 100%);
+  height: auto;
+  image-rendering: auto;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  border-left: 3px solid var(--am-gold);
+}
+
+/* Mana-blue note admonitions. */
+.alert--secondary,
+.theme-admonition-note {
+  --ifm-alert-background-color: rgba(61, 143, 214, 0.12);
+  --ifm-alert-border-color: var(--am-mana);
+}
+
+/* Pixel font for the site title and page titles only; body text stays in the default font. */
+.navbar__title,
+.theme-doc-markdown h1 {
+  font-family: var(--am-pixel-font);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar__title {
+  font-size: 1.15rem;
+}
+
+.theme-doc-markdown h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+/* footer--dark sets its own background variable, so override it at that level. */
+.footer--dark {
+  --ifm-footer-background-color: #1a0d2a;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #110820;
+}
+
+.footer {
+  --ifm-footer-padding-vertical: 1rem;
+}
+
+/* The wiki's small item/block icons should not get the big screenshot frame. */
+article img[align='left'],
+article img[width='20'],
+article img[width='30'],
+article img[width='32'],
+article img[width='40'],
+article img[width='60'],
+article img[width='70'],
+article img[width='75'],
+article img[width='100'] {
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Wiki pattern: a left-floated icon in its own paragraph, then a heading beside it, then a list.
+   Keep the icon next to the heading and start the list below the icon. */
+article img[align='left'] {
+  float: left;
+  margin: 0 0.6rem 0.25rem 0;
+}
+
+article p:has(> img[align='left']:only-child) {
+  margin: 0;
+}
+
+article p:has(> img[align='left']:only-child) + :is(h2, h3, h4, h5) {
+  margin-top: 0;
+  padding-top: 0.5rem;
+}
+
+article ul,
+article ol {
+  clear: left;
+}
+
+/* Right-floated screenshots keep a gap from the text beside them. */
+article img[align='right'] {
+  float: right;
+  margin: 0 0 0.75rem 1rem;
+  max-width: 50%;
+}
+
+/* On narrow screens there's no room beside a screenshot, so it sits on its own line. */
+@media (max-width: 996px) {
+  article img[align='right'] {
+    float: none;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 1rem;
+  }
+}
+
+/* ---- Ars Magica wiki widgets ---- */
+
+/* Inline item, block and spell icons (16x16 textures shown at 32px). */
+article img.am-icon {
+  width: 32px;
+  height: 32px;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+article img.am-icon-sm {
+  width: 20px;
+  height: 20px;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+  vertical-align: text-bottom;
+  margin-right: 0.25rem;
+}
+
+/* Entry header: big icon beside the entry's heading. */
+article img.am-entry-icon {
+  float: left;
+  width: 48px;
+  height: 48px;
+  margin: 0.15rem 0.85rem 0.25rem 0;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Facts table under an entry heading. */
+article table.am-facts {
+  display: table;
+  width: auto;
+  clear: left;
+  font-size: 0.92rem;
+}
+
+article table.am-facts th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Skill point and affinity tags. */
+.am-tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  margin: 0.1rem 0.15rem 0.1rem 0;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.am-tier-blue { background: #2f6fd0; }
+.am-tier-green { background: #2e9d48; }
+.am-tier-red { background: #c43c3c; }
+.am-tier-silver { background: #8d96a3; color: #1b1b1b; }
+
+.am-aff-arcane { background: #a34fd1; }
+.am-aff-water { background: #2f7fd6; }
+.am-aff-fire { background: #d9531e; }
+.am-aff-earth { background: #8a5a2b; }
+.am-aff-air { background: #b9b37a; color: #1b1b1b; }
+.am-aff-lightning { background: #d8b11f; color: #1b1b1b; }
+.am-aff-ice { background: #7cc8de; color: #1b1b1b; }
+.am-aff-nature { background: #3d8f2f; }
+.am-aff-life { background: #e05c8a; }
+.am-aff-ender { background: #3b2a5a; }
+.am-aff-none { background: #777; }
+
+/* Crafting grid: 3x3 cells with an arrow and the result. */
+.am-recipe {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 1rem;
+  flex-wrap: wrap;
+}
+
+.am-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4.2rem);
+  grid-auto-rows: 4.2rem;
+  gap: 2px;
+  padding: 4px;
+  background: #8b8b8b;
+  border: 2px solid #373737;
+  box-shadow: inset 2px 2px 0 #c6c6c6, inset -2px -2px 0 #555;
+}
+
+.am-grid.am-grid-shapeless {
+  grid-template-columns: repeat(3, 4.2rem);
+}
+
+.am-cell {
+  background: #c6c6c6;
+  box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.62rem;
+  line-height: 1.1;
+  color: #222;
+  padding: 2px;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.am-cell img {
+  width: 32px;
+  height: 32px;
+  border: none !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+}
+
+.am-arrow {
+  font-size: 2rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.am-result {
+  width: 5rem;
+  height: 5rem;
+}
+
+.am-recipe-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.2rem;
+}
+
+/* Reagent lists for spell parts and rituals. */
+ul.am-reagents {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+
+ul.am-reagents li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem 0.1rem 0.25rem;
+  border: 2px solid var(--am-border);
+  background: var(--ifm-background-surface-color);
+  font-size: 0.9rem;
+}
+
+/* Card grid on landing pages. */
+.am-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.am-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border: 2px solid var(--am-border);
+  box-shadow: inset 2px 2px 0 var(--am-bevel-light), inset -2px -2px 0 var(--am-bevel-dark);
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+}
+
+.am-card:hover {
+  text-decoration: none;
+  border-color: var(--am-gold);
+}
+
+.am-card strong {
+  display: block;
+  color: var(--ifm-color-primary);
+}
+
+.am-card span {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+article .am-card img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* In-game text colours from the compendium markup. */
+.am-c-blue { color: #3b7be0; font-weight: 600; }
+.am-c-red { color: #c8463c; font-weight: 600; }
+.am-c-green { color: #2e9d48; font-weight: 600; }
+.am-c-purple { color: var(--ifm-color-primary); font-weight: 600; }
+[data-theme='dark'] .am-c-blue { color: #7fb0ff; }
+[data-theme='dark'] .am-c-red { color: #ff8a80; }
+[data-theme='dark'] .am-c-green { color: #7fdc8f; }
