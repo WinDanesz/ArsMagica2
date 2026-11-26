@@ -9,12 +9,14 @@ import am2.client.particles.AMParticle;
 import am2.common.blocks.BlockSpellSealedDoor;
 import am2.common.registry.AMItems;
 import am2.common.registry.Affinities;
+import am2.common.utils.EntityUtils;
 import am2.common.utils.NBTUtils;
 import com.google.common.base.Optional;
 import com.google.common.collect.Lists;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityOwnable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
@@ -40,8 +42,11 @@ public class EntitySpellProjectile extends Entity {
     private static final DataParameter<Integer> DW_COLOR = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
     private static final DataParameter<Integer> DW_SHOOTER = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
     private static final DataParameter<Boolean> DW_TARGETGRASS = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.BOOLEAN);
-    private static final DataParameter<Boolean> DW_HOMING = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.BOOLEAN);
+    private static final DataParameter<Integer> DW_HOMING = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
     private static final DataParameter<Integer> DW_HOMING_TARGET = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
+
+    /** How far, in blocks, a Homing projectile looks for and keeps a target. */
+    private static final double HOMING_RANGE = 12.0;
 
     private int currentPierces;
 
@@ -70,7 +75,7 @@ public class EntitySpellProjectile extends Entity {
         this.getDataManager().register(DW_COLOR, 0xFFFFFF);
         this.getDataManager().register(DW_SHOOTER, 0);
         this.getDataManager().register(DW_TARGETGRASS, false);
-        this.getDataManager().register(DW_HOMING, false);
+        this.getDataManager().register(DW_HOMING, 0);
         this.getDataManager().register(DW_HOMING_TARGET, -1);
     }
 
@@ -173,6 +178,8 @@ public class EntitySpellProjectile extends Entity {
                 }
             }
             // ─────────────────────────────────────────────────────────────────────────────
+
+            updateHoming();
 
             Vec3d startVec = new Vec3d(posX, posY, posZ);
             Vec3d endVec = new Vec3d(posX + motionX, posY + motionY, posZ + motionZ);
@@ -303,7 +310,7 @@ public class EntitySpellProjectile extends Entity {
         dataManager.set(DW_COLOR, am2Tag.getInteger("Color"));
         dataManager.set(DW_SHOOTER, am2Tag.getInteger("Shooter"));
         dataManager.set(DW_TARGETGRASS, am2Tag.getBoolean("TargetGrass"));
-        dataManager.set(DW_HOMING, am2Tag.getBoolean("Homing"));
+        dataManager.set(DW_HOMING, am2Tag.getInteger("Homing"));
         dataManager.set(DW_HOMING_TARGET, am2Tag.getInteger("HomingTarget"));
     }
 
@@ -321,33 +328,75 @@ public class EntitySpellProjectile extends Entity {
         am2Tag.setInteger("Color", dataManager.get(DW_COLOR));
         am2Tag.setInteger("Shooter", dataManager.get(DW_SHOOTER));
         am2Tag.setBoolean("TargetGrass", dataManager.get(DW_TARGETGRASS));
-        am2Tag.setBoolean("Homing", dataManager.get(DW_HOMING));
+        am2Tag.setInteger("Homing", dataManager.get(DW_HOMING));
         am2Tag.setInteger("HomingTarget", dataManager.get(DW_HOMING_TARGET));
     }
 
-    public void selectHomingTarget() {
-        List<Entity> entities = world.getEntitiesWithinAABBExcludingEntity(this, this.getCollisionBoundingBox().expand(10.0F, 10.0F, 10.0F));
+    /**
+     * Server side: picks the living entity ahead of the projectile (within a 60 degree cone and in line of sight) that is
+     * closest once the angle is weighed in, skipping the shooter and anything the shooter owns.
+     */
+    private void selectHomingTarget() {
+        double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
+        if (speed < 1.0E-4) return;
+        Vec3d heading = new Vec3d(motionX / speed, motionY / speed, motionZ / speed);
         Vec3d pos = new Vec3d(posX, posY, posZ);
-        EntityLivingBase target = null;
-        double dist = 900;
-        for (Entity entity : entities) {
-            if (entity instanceof EntityLivingBase && !entity.equals(getShooter()) && !isFriendlyAirElemental(entity)) {
-                Vec3d ePos = new Vec3d(entity.posX, entity.posY, entity.posZ);
-                double eDist = pos.distanceTo(ePos);
-                if (eDist < dist) {
-                    dist = eDist;
-                    target = (EntityLivingBase) entity;
-                }
+        EntityLivingBase shooter = getShooter();
+        EntityLivingBase best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (Entity entity : world.getEntitiesWithinAABBExcludingEntity(this, getEntityBoundingBox().grow(HOMING_RANGE))) {
+            if (!(entity instanceof EntityLivingBase) || !entity.isEntityAlive() || entity.equals(shooter)) continue;
+            EntityLivingBase living = (EntityLivingBase) entity;
+            if (isFriendlyAirElemental(living) || isOwnedBy(living, shooter)) continue;
+            Vec3d aim = new Vec3d(living.posX, living.posY + living.height * 0.5, living.posZ);
+            Vec3d offset = aim.subtract(pos);
+            double dist = offset.length();
+            if (dist > HOMING_RANGE || dist < 1.0E-4) continue;
+            double facing = heading.dotProduct(offset.scale(1 / dist));
+            if (facing < 0.5) continue;
+            if (world.rayTraceBlocks(pos, aim, false, true, false) != null) continue;
+            double score = dist * (2 - facing);
+            if (score < bestScore) {
+                bestScore = score;
+                best = living;
             }
         }
+        this.getDataManager().set(DW_HOMING_TARGET, best == null ? -1 : best.getEntityId());
+    }
 
-        if (target != null) {
-            this.getDataManager().set(DW_HOMING_TARGET, target.getEntityId());
+    private static boolean isOwnedBy(EntityLivingBase entity, EntityLivingBase shooter) {
+        if (shooter == null) return false;
+        if (entity instanceof IEntityOwnable && shooter.equals(((IEntityOwnable) entity).getOwner())) return true;
+        return EntityUtils.isSummon(entity) && EntityUtils.getOwner(entity) == shooter.getEntityId();
+    }
+
+    /**
+     * Turns the projectile toward its homing target without changing its speed. Runs on both sides (the target id is
+     * synced) so the client's prediction follows the same curve; only the server picks targets.
+     */
+    private void updateHoming() {
+        int level = this.getDataManager().get(DW_HOMING);
+        if (level <= 0 || ticksExisted < 2) return;
+        EntityLivingBase target = getHomingTarget();
+        if (!world.isRemote && (target == null || !target.isEntityAlive() || getDistanceSq(target) > HOMING_RANGE * HOMING_RANGE)) {
+            if (target != null || ticksExisted % 5 == 0) selectHomingTarget();
+            target = getHomingTarget();
         }
+        if (target == null || !target.isEntityAlive()) return;
+        double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
+        if (speed < 1.0E-4) return;
+        Vec3d heading = new Vec3d(motionX / speed, motionY / speed, motionZ / speed);
+        Vec3d wanted = new Vec3d(target.posX - posX, target.posY + target.height * 0.5 - posY, target.posZ - posZ).normalize();
+        double turn = Math.min(0.6, 0.12 + 0.08 * (level - 1));
+        Vec3d steered = heading.add(wanted.subtract(heading).scale(turn)).normalize();
+        motionX = steered.x * speed;
+        motionY = steered.y * speed;
+        motionZ = steered.z * speed;
     }
 
     public EntityLivingBase getHomingTarget() {
-        return (EntityLivingBase) world.getEntityByID(this.getDataManager().get(DW_HOMING_TARGET));
+        Entity entity = world.getEntityByID(this.getDataManager().get(DW_HOMING_TARGET));
+        return entity instanceof EntityLivingBase ? (EntityLivingBase) entity : null;
     }
 
     public void setGravity(float projectileGravity) {
@@ -373,8 +422,9 @@ public class EntitySpellProjectile extends Entity {
         this.currentPierces = 0;
     }
 
-    public void setHoming(boolean homing) {
-        this.getDataManager().set(DW_HOMING, homing);
+    /** @param level number of Homing modifiers; 0 turns homing off */
+    public void setHoming(int level) {
+        this.getDataManager().set(DW_HOMING, level);
     }
 
     public void setIcon(String icon) {

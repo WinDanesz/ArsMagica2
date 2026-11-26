@@ -85,7 +85,8 @@ public class Dispel extends SpellComponent {
     }
 
 
-    private void removePotionEffects(EntityLivingBase target, List<Potion> effectsToRemove) {
+    /** Removes the effects, also taking away the flight that AM2's Flight and Levitation grant. Shared with Purloin. */
+    static void removePotionEffects(EntityLivingBase target, List<Potion> effectsToRemove) {
         for (Potion i : effectsToRemove) {
             if (i == AMPotions.flight || i == AMPotions.levitation) {
                 if (target instanceof EntityPlayer && target.isPotionActive(AMPotions.flight)) {

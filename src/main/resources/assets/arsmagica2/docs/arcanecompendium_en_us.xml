@@ -571,6 +571,16 @@
       <desc>You can grow to twice your normal size!  When this effect is active, you are physically larger, so you tower over everything around you.  Bosses cannot be enlarged.</desc>
       <modifiedBy>DURATION,BUFF_POWER</modifiedBy>
     </component>
+    <component id="mend">
+      <name>Mend</name>
+      <desc>With a little earth and a little life, you can undo wear and tear. Mend only works in a channeled spell, and it drinks mana quickly. While you keep channeling, it repairs damaged equipment a little at a time. With Channel, it mends the items in your own hands. With Beam or Cone, it mends a random held or worn piece of whoever you hit. Items that can't be repaired at an anvil are not affected. Modified by Healing.</desc>
+      <modifiedBy>HEALING</modifiedBy>
+    </component>
+    <component id="purloin">
+      <name>Purloin</name>
+      <desc>Why brew your own potions when others have already done the work? Purloin takes the target's strongest helpful effect and gives it to you with whatever time it had left, up to five minutes. Harmful effects are left where they are.</desc>
+      <modifiedBy></modifiedBy>
+    </component>
     <component id="place_block">
       <name>Place Block</name>
       <desc>You can use this spell part to place blocks!  Can be extremely powerful when combined with different shape combinations.  In order to place a block, you need to set the spell to place it, and you need to have at least one of said block in your inventory.  No creating them out of thin air, sorry!  To set the block to be placed, cast the spell on a block while sneaking.  You need to be sneaking when the spell actually applies, so keep that in mind when using something like Projectile.  It's recommended to not use AoE to set the block, as it can sometimes set it to something you don't expect (as it will apply to everything in a radius, setting the block over and over).  To see what block the spell will place, hover your mouse over it in your inventory and press SHIFT.</desc>
@@ -692,6 +702,11 @@
       <name>Gravitate</name>
       <desc>You have learned to weave gravitational attraction into your zone and puddle spells.  Nearby entities are continuously pulled toward the centre of the spell, even if they are outside its normal effect radius.  Each modifier increases the pull strength and extends the pull range.  Craft with Earth Essence, Water Essence, and a Compass.</desc>
       <modifies>GRAVITATE</modifies>
+    </modifier>
+    <modifier id="homing">
+      <name>Homing</name>
+      <desc>Your projectiles have learned to hunt. A Projectile with Homing locks on to the nearest creature ahead of it, within 12 blocks and in plain sight, and curves toward it. It never chases you, your summons or your pets. Each extra Homing modifier makes it turn more sharply. Craft with Air Essence, an Eye of Ender and an Arrow.</desc>
+      <modifies>HOMING</modifies>
     </modifier>
     <modifier id="dismembering">
       <name>Dismembering</name>

@@ -65,6 +65,9 @@ public class SpellValidator {
     }
 
     private ValidationResult internalValidation(ArrayList<ArrayList<SpellPart>> segmented) {
+        ValidationResult channeling = validateChanneling(segmented);
+        if (channeling != null)
+            return channeling;
         for (int i = 0; i < segmented.size(); ++i) {
             StageValidations result = validateStage(segmented.get(i), i == segmented.size() - 1);
 
@@ -89,6 +92,24 @@ public class SpellValidator {
             }
         }
 
+        return null;
+    }
+
+    /** Refuses components that require channeling when the spell's first shape isn't a channeled one. */
+    private ValidationResult validateChanneling(ArrayList<ArrayList<SpellPart>> stages) {
+        if (stages.isEmpty()) return null;
+        for (SpellPart part : stages.get(0)) {
+            if (part instanceof SpellShape) {
+                if (((SpellShape) part).isChanneled()) return null;
+                break;
+            }
+        }
+        for (ArrayList<SpellPart> stage : stages) {
+            for (SpellPart part : stage) {
+                if (part instanceof SpellComponent && ((SpellComponent) part).requiresChanneling())
+                    return new ValidationResult(part, String.format("%s %s", SpellRegistryHelper.getSkillFromPart(part).getName(), I18n.translateToLocal("am2.spell.validate.channeled")));
+            }
+        }
         return null;
     }
 

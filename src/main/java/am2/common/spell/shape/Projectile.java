@@ -72,7 +72,7 @@ public class Projectile extends SpellShape {
             projectile.setBounces(projectileBounce);
             projectile.setNumPierces(spell.getModifierCount(SpellModifiers.PIERCING) * 4);
             projectile.setShooter(caster);
-            projectile.setHoming(spell.isModifierPresent(SpellModifiers.HOMING));
+            projectile.setHoming(spell.getModifierCount(SpellModifiers.HOMING));
             projectile.setSpell(spell);
             // The synced icon also selects the projectile's secondary trail.
             Affinity appearance = spell.getStoredData().getBoolean(AIR_PROJECTILE_KEY) ? Affinities.air : spell.getMainShift();

@@ -45,6 +45,7 @@ public class AMSkills {
     public static final Skill physical_damage = placeholder();
     public static final Skill gravity = placeholder();
     public static final Skill bounce = placeholder();
+    public static final Skill homing = placeholder();
     public static final Skill fire_damage = placeholder();
     public static final Skill lightning_damage = placeholder();
     public static final Skill ignition = placeholder();
@@ -95,6 +96,7 @@ public class AMSkills {
     public static final Skill gravity_well = placeholder();
     public static final Skill life_drain = placeholder();
     public static final Skill dispel = placeholder();
+    public static final Skill purloin = placeholder();
     public static final Skill contingency_fall = placeholder();
     public static final Skill swift_swim = placeholder();
     public static final Skill repel = placeholder();
@@ -129,6 +131,7 @@ public class AMSkills {
     public static final Skill target_non_solid = placeholder();
     public static final Skill place_block = placeholder();
     public static final Skill conjure_dirt = placeholder();
+    public static final Skill mend = placeholder();
     public static final Skill feather_touch = placeholder();
     public static final Skill mining_power = placeholder();
     public static final Skill light = placeholder();
@@ -237,6 +240,7 @@ public class AMSkills {
         registry.register(new Skill("physical_damage", getComponentTexture("physical_damage"), SkillPoint.BLUE_SKILL_POINT, 300, 90, SkillTrees.TREE_OFFENSE, "arsmagica2:projectile"));
         registry.register(new Skill("gravity", getModifierTexture("gravity"), SkillPoint.BLUE_SKILL_POINT, 255, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:projectile"));
         registry.register(new Skill("bounce", getModifierTexture("bounce"), SkillPoint.BLUE_SKILL_POINT, 345, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:projectile"));
+        registry.register(new Skill("homing", getModifierTexture("homing"), SkillPoint.GREEN_SKILL_POINT, 390, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:bounce"));
         registry.register(new Skill("fire_damage", getComponentTexture("fire_damage"), SkillPoint.BLUE_SKILL_POINT, 210, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:physical_damage"));
         registry.register(new Skill("lightning_damage", getComponentTexture("lightning_damage"), SkillPoint.BLUE_SKILL_POINT, 255, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:fire_damage"));
         registry.register(new Skill("ignition", getComponentTexture("ignition"), SkillPoint.GREEN_SKILL_POINT, 165, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:fire_damage"));
@@ -288,6 +292,7 @@ public class AMSkills {
         registry.register(new Skill("gravity_well", getComponentTexture("gravity_well"), SkillPoint.GREEN_SKILL_POINT, 222, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:slowfall"));
         registry.register(new Skill("life_drain", getComponentTexture("life_drain"), SkillPoint.GREEN_SKILL_POINT, 312, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:life_tap"));
         registry.register(new Skill("dispel", getComponentTexture("dispel"), SkillPoint.GREEN_SKILL_POINT, 357, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:heal"));
+        registry.register(new Skill("purloin", getComponentTexture("purloin"), SkillPoint.RED_SKILL_POINT, 402, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:dispel"));
         registry.register(new Skill("contingency_fall", getShapeTexture("contingency_fall"), SkillPoint.GREEN_SKILL_POINT, 267, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:gravity_well"));
         registry.register(new Skill("swift_swim", getComponentTexture("swift_swim"), SkillPoint.BLUE_SKILL_POINT, 177, 200, SkillTrees.TREE_DEFENSE, "arsmagica2:haste"));
         registry.register(new Skill("repel", getComponentTexture("repel"), SkillPoint.GREEN_SKILL_POINT, 132, 200, SkillTrees.TREE_DEFENSE, "arsmagica2:slow"));
@@ -324,6 +329,7 @@ public class AMSkills {
         registry.register(new Skill("target_non_solid", getModifierTexture("target_non_solid"), SkillPoint.BLUE_SKILL_POINT, 230, 40, SkillTrees.TREE_UTILITY, "arsmagica2:touch"));
         registry.register(new Skill("place_block", getComponentTexture("place_block"), SkillPoint.BLUE_SKILL_POINT, 185, 93, SkillTrees.TREE_UTILITY, "arsmagica2:dig"));
         registry.register(new Skill("conjure_dirt", getComponentTexture("conjure_dirt"), SkillPoint.GREEN_SKILL_POINT, 230, 93, SkillTrees.TREE_UTILITY, "arsmagica2:place_block"));
+        registry.register(new Skill("mend", getComponentTexture("mend"), SkillPoint.GREEN_SKILL_POINT, 185, 48, SkillTrees.TREE_UTILITY, "arsmagica2:place_block"));
         registry.register(new Skill("feather_touch", getModifierTexture("feather_touch"), SkillPoint.BLUE_SKILL_POINT, 230, 137, SkillTrees.TREE_UTILITY, "arsmagica2:dig"));
         registry.register(new Skill("mining_power", getModifierTexture("mining_power"), SkillPoint.GREEN_SKILL_POINT, 140, 137, SkillTrees.TREE_UTILITY, "arsmagica2:feather_touch"));
         registry.register(new Skill("light", getComponentTexture("light"), SkillPoint.BLUE_SKILL_POINT, 275, 165, SkillTrees.TREE_UTILITY, "arsmagica2:dig"));

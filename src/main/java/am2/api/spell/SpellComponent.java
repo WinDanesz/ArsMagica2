@@ -110,6 +110,14 @@ public abstract class SpellComponent extends SpellPart {
     }
 
     /**
+     * Whether this component only works in a channeled spell (one whose first shape is channeled, such as Channel,
+     * Beam or Cone). The Inscription Table refuses spells that use it otherwise.
+     */
+    public boolean requiresChanneling() {
+        return false;
+    }
+
+    /**
      * Gets the amount (before diminishing returns) that this component, when successfully applied,
      * shifts the caster's affinity
      *

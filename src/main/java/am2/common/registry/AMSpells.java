@@ -57,6 +57,7 @@ public class AMSpells {
     public static final SpellPart physical_damage = placeholder();
     public static final SpellPart gravity = placeholder();
     public static final SpellPart bounce = placeholder();
+    public static final SpellPart homing = placeholder();
     public static final SpellPart fire_damage = placeholder();
     public static final SpellPart lightning_damage = placeholder();
     public static final SpellPart ignition = placeholder();
@@ -109,6 +110,7 @@ public class AMSpells {
     public static final SpellPart gravity_well = placeholder();
     public static final SpellPart life_drain = placeholder();
     public static final SpellPart dispel = placeholder();
+    public static final SpellPart purloin = placeholder();
     public static final SpellPart contingency_fall = placeholder();
     public static final SpellPart swift_swim = placeholder();
     public static final SpellPart repel = placeholder();
@@ -198,6 +200,7 @@ public class AMSpells {
     public static final SpellPart corrosion = placeholder();
     public static final SpellPart conjure_block = placeholder();
     public static final SpellPart conjure_dirt = placeholder();
+    public static final SpellPart mend = placeholder();
 
     // power system
     public static final SpellPart channel_etherium = placeholder();
@@ -220,6 +223,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellComponent(registry, "physical_damage", getComponentTexture("physicalDamage"), SkillPoint.BLUE_SKILL_POINT, new PhysicalDamage(), SkillTrees.TREE_OFFENSE, 300, 90, "arsmagica2:projectile");
         SpellRegistryHelper.registerSpellModifier(registry, "gravity", getModifierTexture("Gravity"), SkillPoint.BLUE_SKILL_POINT, new Gravity(), SkillTrees.TREE_OFFENSE, 255, 70, "arsmagica2:projectile");
         SpellRegistryHelper.registerSpellModifier(registry, "bounce", getModifierTexture("Bounce"), SkillPoint.BLUE_SKILL_POINT, new Bounce(), SkillTrees.TREE_OFFENSE, 345, 70, "arsmagica2:projectile");
+        SpellRegistryHelper.registerSpellModifier(registry, "homing", getModifierTexture("homing"), SkillPoint.GREEN_SKILL_POINT, new Homing(), SkillTrees.TREE_OFFENSE, 390, 70, "arsmagica2:bounce");
         SpellRegistryHelper.registerSpellComponent(registry, "fire_damage", getComponentTexture("FireDamage"), SkillPoint.BLUE_SKILL_POINT, new FireDamage(), SkillTrees.TREE_OFFENSE, 210, 135, "arsmagica2:physical_damage");
         SpellRegistryHelper.registerSpellComponent(registry, "lightning_damage", getComponentTexture("LightningDamage"), SkillPoint.BLUE_SKILL_POINT, new LightningDamage(), SkillTrees.TREE_OFFENSE, 255, 135, "arsmagica2:fire_damage");
         SpellRegistryHelper.registerSpellComponent(registry, "ignition", getComponentTexture("Ignition"), SkillPoint.GREEN_SKILL_POINT, new Ignition(), SkillTrees.TREE_OFFENSE, 165, 135, "arsmagica2:fire_damage");
@@ -273,6 +277,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellComponent(registry, "gravity_well", getComponentTexture("GravityWell"), SkillPoint.GREEN_SKILL_POINT, new GravityWell(), SkillTrees.TREE_DEFENSE, 222, 180, "arsmagica2:slowfall");
         SpellRegistryHelper.registerSpellComponent(registry, "life_drain", getComponentTexture("LifeDrain"), SkillPoint.GREEN_SKILL_POINT, new LifeDrain(), SkillTrees.TREE_DEFENSE, 312, 180, "arsmagica2:life_tap");
         SpellRegistryHelper.registerSpellComponent(registry, "dispel", getComponentTexture("Dispel"), SkillPoint.GREEN_SKILL_POINT, new Dispel(), SkillTrees.TREE_DEFENSE, 357, 180, "arsmagica2:heal");
+        SpellRegistryHelper.registerSpellComponent(registry, "purloin", getComponentTexture("purloin"), SkillPoint.RED_SKILL_POINT, new Purloin(), SkillTrees.TREE_DEFENSE, 402, 180, "arsmagica2:dispel");
         SpellRegistryHelper.registerSpellShape(registry, "contingency_fall", getShapeTexture("Contingency_Fall"), SkillPoint.GREEN_SKILL_POINT, new Contingency_Fall(), SkillTrees.TREE_DEFENSE, 267, 180, "arsmagica2:gravity_well");
         SpellRegistryHelper.registerSpellComponent(registry, "swift_swim", getComponentTexture("SwiftSwim"), SkillPoint.BLUE_SKILL_POINT, new SwiftSwim(), SkillTrees.TREE_DEFENSE, 177, 200, "arsmagica2:haste");
         SpellRegistryHelper.registerSpellComponent(registry, "repel", getComponentTexture("Repel"), SkillPoint.GREEN_SKILL_POINT, new Repel(), SkillTrees.TREE_DEFENSE, 132, 200, "arsmagica2:slow");
@@ -309,6 +314,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellModifier(registry, "target_non_solid", getModifierTexture("TargetNonSolid"), SkillPoint.BLUE_SKILL_POINT, new TargetNonSolidBlocks(), SkillTrees.TREE_UTILITY, 230, 75, "arsmagica2:touch");
         SpellRegistryHelper.registerSpellComponent(registry, "place_block", getComponentTexture("PlaceBlock"), SkillPoint.BLUE_SKILL_POINT, new PlaceBlock(), SkillTrees.TREE_UTILITY, 185, 93, "arsmagica2:dig");
         SpellRegistryHelper.registerSpellComponent(registry, "conjure_dirt", getComponentTexture("conjure_dirt"), SkillPoint.GREEN_SKILL_POINT, new ConjureDirt(), SkillTrees.TREE_UTILITY, 230, 93, "arsmagica2:place_block");
+        SpellRegistryHelper.registerSpellComponent(registry, "mend", getComponentTexture("mend"), SkillPoint.GREEN_SKILL_POINT, new Mend(), SkillTrees.TREE_UTILITY, 185, 48, "arsmagica2:place_block");
         SpellRegistryHelper.registerSpellModifier(registry, "feather_touch", getModifierTexture("FeatherTouch"), SkillPoint.BLUE_SKILL_POINT, new FeatherTouch(), SkillTrees.TREE_UTILITY, 230, 137, "arsmagica2:dig");
         SpellRegistryHelper.registerSpellModifier(registry, "mining_power", getModifierTexture("MiningPower"), SkillPoint.GREEN_SKILL_POINT, new MiningPower(), SkillTrees.TREE_UTILITY, 185, 137, "arsmagica2:feather_touch");
         SpellRegistryHelper.registerSpellComponent(registry, "light", getComponentTexture("Light"), SkillPoint.BLUE_SKILL_POINT, new Light(), SkillTrees.TREE_UTILITY, 275, 165, "arsmagica2:dig");
