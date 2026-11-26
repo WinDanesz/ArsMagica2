@@ -1,6 +1,7 @@
 package am2.common.compat.baubles;
 
 import am2.ArsMagica;
+import am2.common.enchantments.AMEnchantmentHelper;
 import am2.common.items.ItemSpellBook;
 import baubles.api.BaubleType;
 import baubles.api.BaublesApi;
@@ -20,6 +21,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -87,6 +91,36 @@ public final class BaublesCompatImpl {
             }
         }
         return false;
+    }
+
+    static Map<Integer, ItemStack> takeSoulbound(EntityPlayer player) {
+        Map<Integer, ItemStack> taken = new HashMap<>();
+        IBaublesItemHandler handler = getHandler(player);
+        if (handler == null) return taken;
+        for (int i = 0; i < handler.getSlots(); i++) {
+            ItemStack stack = handler.getStackInSlot(i);
+            if (AMEnchantmentHelper.isSoulbound(stack)) {
+                taken.put(i, stack.copy());
+                handler.setStackInSlot(i, ItemStack.EMPTY);
+            }
+        }
+        return taken;
+    }
+
+    static List<ItemStack> restore(EntityPlayer player, Map<Integer, ItemStack> stacks) {
+        List<ItemStack> leftovers = new ArrayList<>();
+        IBaublesItemHandler handler = getHandler(player);
+        for (Map.Entry<Integer, ItemStack> entry : stacks.entrySet()) {
+            int slot = entry.getKey();
+            ItemStack stack = entry.getValue();
+            // Baubles silently refuses a stack that no longer fits the slot, so check that it landed.
+            if (handler != null && slot < handler.getSlots() && handler.getStackInSlot(slot).isEmpty()) {
+                handler.setStackInSlot(slot, stack);
+                if (handler.getStackInSlot(slot) == stack) continue;
+            }
+            leftovers.add(stack);
+        }
+        return leftovers;
     }
 
     private static final class BaubleProvider implements ICapabilityProvider, IBauble {

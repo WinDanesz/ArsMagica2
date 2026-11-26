@@ -2,22 +2,23 @@ package am2.common.trackers;
 
 import am2.ArsMagica;
 import am2.common.armor.ArmorHelper;
+import am2.common.compat.baubles.BaublesCompat;
+import am2.common.enchantments.AMEnchantmentHelper;
 import am2.common.extensions.AffinityData;
 import am2.common.extensions.EntityExtension;
 import am2.common.extensions.SkillData;
 import am2.common.handler.ServerTickHandler;
 import am2.common.lore.ArcaneCompendium;
-import am2.common.registry.AMEnchantments;
 import am2.common.registry.ImbuementRegistry;
 import am2.common.utils.EntityUtils;
 import am2.network.AMNetworkHandler;
 import am2.network.packets.PacketPlayerLogin;
 import am2.network.packets.PacketSyncWorldName;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
@@ -26,12 +27,15 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
 
 public class PlayerTracker {
 
     public static HashMap<UUID, HashMap<Integer, ItemStack>> soulbound_Storage;
+    /** Soulbound items taken from Baubles slots on death, keyed by Baubles slot. */
+    private static HashMap<UUID, Map<Integer, ItemStack>> soulboundBaubles;
 
     private TreeMap<String, Integer> aals;
     private TreeMap<String, String> clls;
@@ -39,6 +43,7 @@ public class PlayerTracker {
 
     public PlayerTracker() {
         soulbound_Storage = new HashMap<UUID, HashMap<Integer, ItemStack>>();
+        soulboundBaubles = new HashMap<UUID, Map<Integer, ItemStack>>();
 
         aals = new TreeMap<String, Integer>();
         clls = new TreeMap<String, String>();
@@ -89,19 +94,9 @@ public class PlayerTracker {
 
     @SubscribeEvent
     public void onPlayerRespawn(PlayerRespawnEvent event) {
-        //================================================================================
-        //soulbound items
-        //================================================================================
-        if (soulbound_Storage.containsKey(event.player.getUniqueID())) {
-            HashMap<Integer, ItemStack> soulboundItems = soulbound_Storage.get(event.player.getUniqueID());
-            for (Integer i : soulboundItems.keySet()) {
-                if (i < event.player.inventory.getSizeInventory())
-                    event.player.inventory.setInventorySlotContents(i, soulboundItems.get(i));
-                else
-                    event.player.entityDropItem(soulboundItems.get(i), 0);
-            }
-        }
-        //================================================================================
+        // Leaving the End also fires this event; only a respawn after death gets soulbound items back.
+        if (!event.isEndConquered())
+            restoreSoulboundItems(event.player);
         //Syncing data.
         syncPlayerDataOnJoin((EntityPlayerMP) event.player);
     }
@@ -113,32 +108,48 @@ public class PlayerTracker {
         storeSoulboundItemsForRespawn(player);
     }
 
+    /**
+     * Takes soulbound items out of the inventory (main, armor and offhand) and the Baubles slots
+     * before they can drop, keyed by slot so {@link #restoreSoulboundItems} puts them back in place.
+     */
     public static void storeSoulboundItemsForRespawn(EntityPlayer player) {
-        if (soulbound_Storage.containsKey(player.getUniqueID()))
-            soulbound_Storage.remove(player.getUniqueID());
-
+        InventoryPlayer inventory = player.inventory;
         HashMap<Integer, ItemStack> soulboundItems = new HashMap<Integer, ItemStack>();
 
-        int slotCount = 0;
-        for (ItemStack stack : player.inventory.mainInventory) {
-            int soulbound_level = EnchantmentHelper.getEnchantmentLevel(AMEnchantments.soulbound, stack);
-            if (soulbound_level > 0) {
-                soulboundItems.put(slotCount, stack.copy());
-                player.inventory.setInventorySlotContents(slotCount, ItemStack.EMPTY);
+        int armorStart = inventory.mainInventory.size();
+        int offhandStart = armorStart + inventory.armorInventory.size();
+        for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            boolean soulbound = AMEnchantmentHelper.isSoulbound(stack)
+                    || (slot >= armorStart && slot < offhandStart && ArmorHelper.isInfusionPreset(stack, ImbuementRegistry.SOULBOUND));
+            if (soulbound) {
+                soulboundItems.put(slot, stack.copy());
+                inventory.setInventorySlotContents(slot, ItemStack.EMPTY);
             }
-            slotCount++;
-        }
-        slotCount = 0;
-        for (ItemStack stack : player.inventory.armorInventory) {
-            int soulbound_level = EnchantmentHelper.getEnchantmentLevel(AMEnchantments.soulbound, stack);
-            if (soulbound_level > 0 || ArmorHelper.isInfusionPreset(stack, ImbuementRegistry.SOULBOUND)) {
-                soulboundItems.put(slotCount + player.inventory.mainInventory.size(), stack.copy());
-                player.inventory.setInventorySlotContents(slotCount + player.inventory.mainInventory.size(), ItemStack.EMPTY);
-            }
-            slotCount++;
         }
 
         soulbound_Storage.put(player.getUniqueID(), soulboundItems);
+        soulboundBaubles.put(player.getUniqueID(), BaublesCompat.takeSoulbound(player));
+    }
+
+    private static void restoreSoulboundItems(EntityPlayer player) {
+        HashMap<Integer, ItemStack> soulboundItems = soulbound_Storage.remove(player.getUniqueID());
+        if (soulboundItems != null) {
+            for (Integer i : soulboundItems.keySet()) {
+                if (i < player.inventory.getSizeInventory())
+                    player.inventory.setInventorySlotContents(i, soulboundItems.get(i));
+                else
+                    player.entityDropItem(soulboundItems.get(i), 0);
+            }
+        }
+
+        Map<Integer, ItemStack> baubles = soulboundBaubles.remove(player.getUniqueID());
+        if (baubles != null) {
+            for (ItemStack leftover : BaublesCompat.restore(player, baubles)) {
+                if (!player.inventory.addItemStackToInventory(leftover))
+                    player.entityDropItem(leftover, 0);
+            }
+        }
     }
 
     public static void storeSoulboundItemForRespawn(EntityPlayer player, ItemStack stack) {

@@ -20,6 +20,10 @@ public class AMEnchantmentHelper implements IAMEnchantmentHelper {
         return AMEnchantments.magic_resist;
     }
 
+    public static boolean isSoulbound(ItemStack stack) {
+        return !stack.isEmpty() && EnchantmentHelper.getEnchantmentLevel(AMEnchantments.soulbound, stack) > 0;
+    }
+
     public static ItemStack soulbindStack(ItemStack stack) {
         stack.addEnchantment(AMEnchantments.soulbound, 1);
         return stack;
