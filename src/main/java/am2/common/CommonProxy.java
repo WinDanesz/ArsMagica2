@@ -32,6 +32,7 @@ import am2.common.power.PowerNodeEntry;
 import am2.common.power.PowerTypes;
 import am2.common.registry.*;
 import am2.common.spell.SpellUnlockManager;
+import am2.common.trackers.ImperishableItemTracker;
 import am2.common.trackers.ItemFrameWatcher;
 import am2.common.trackers.PlayerTracker;
 import am2.common.utils.InventoryUtilities;
@@ -196,6 +197,7 @@ public class CommonProxy implements IGuiHandler {
         MinecraftForge.EVENT_BUS.register(new PotionEffectHandler());
         MinecraftForge.EVENT_BUS.register(new AffinityAbilityHelper());
         MinecraftForge.EVENT_BUS.register(PowerNodeCache.instance);
+        MinecraftForge.EVENT_BUS.register(ImperishableItemTracker.instance);
         MinecraftForge.EVENT_BUS.register(new ArmorEventHandler());
         MinecraftForge.EVENT_BUS.register(playerTracker);
         MinecraftForge.EVENT_BUS.register(new FlickerEvents());

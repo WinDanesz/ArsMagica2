@@ -3,6 +3,7 @@ package am2.common.handler;
 import am2.ArsMagica;
 import am2.common.bosses.BossSpawnHelper;
 import am2.common.trackers.EntityItemWatcher;
+import am2.common.trackers.ImperishableItemTracker;
 import am2.common.utils.DimensionUtilities;
 import am2.common.world.MeteorSpawnHelper;
 import am2.network.AMNetworkHandler;
@@ -48,6 +49,7 @@ public class ServerTickHandler {
         BossSpawnHelper.instance.tick();
         MeteorSpawnHelper.instance.tick();
         EntityItemWatcher.instance.tick();
+        ImperishableItemTracker.instance.tick();
     }
 
     @SubscribeEvent

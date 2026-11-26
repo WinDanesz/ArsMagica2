@@ -2,6 +2,7 @@ package am2.common.registry;
 
 import am2.ArsMagica;
 import am2.common.enchantments.EnchantMagicResist;
+import am2.common.enchantments.EnchantmentImperishable;
 import am2.common.enchantments.EnchantmentSoulbound;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -20,6 +21,7 @@ public class AMEnchantments {
 
     public static EnchantMagicResist magic_resist = placeholder();
     public static EnchantmentSoulbound soulbound = placeholder();
+    public static EnchantmentImperishable imperishable = placeholder();
 
     @Nonnull
     @SuppressWarnings("ConstantConditions")
@@ -32,6 +34,7 @@ public class AMEnchantments {
         IForgeRegistry<Enchantment> registry = event.getRegistry();
         magic_resist = register(registry, "magic_resist", new EnchantMagicResist(Enchantment.Rarity.COMMON));
         soulbound = register(registry, "soulbound", new EnchantmentSoulbound(Enchantment.Rarity.RARE));
+        imperishable = register(registry, "imperishable", new EnchantmentImperishable(Enchantment.Rarity.RARE));
     }
 
     private static <T extends Enchantment> T register(IForgeRegistry<Enchantment> registry, String name, T enchantment) {

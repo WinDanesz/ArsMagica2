@@ -2795,6 +2795,11 @@
         <desc>Ever get tired of losing your gear on death?  You can fix that now.  The soulbound enchant can be applied to just about any item that accepts enchantments, and will cause that item to remain in your inventory on death.  You will respawn with the item in the same slot in your inventory it was when you died.  Soulbound has a max enchantment level of 1.</desc>
         <relatedEntries></relatedEntries>
       </subitem>
+      <subitem id="imperishable">
+        <name>Imperishable</name>
+        <desc>Tired of losing your best gear to lava? An item with the imperishable enchant cannot be destroyed while it lies on the ground: fire, lava, explosions, cactus and anything else that would hurt it pass it by.  Even the void cannot have it: an imperishable item that falls out of the world rises back up and hovers just above the bottom, waiting to be picked up.  Imperishable has a max enchantment level of 1.</desc>
+        <relatedEntries></relatedEntries>
+      </subitem>
       <relatedEntries></relatedEntries>
     </mechanic>
     <mechanic id="armor_xp_infusion">

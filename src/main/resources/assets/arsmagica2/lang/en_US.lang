@@ -333,6 +333,7 @@ etherium.neutral.name=Neutral
 
 enchantment.magicresist=Magic Resistance
 enchantment.soulbound=Soulbound
+enchantment.imperishable=Imperishable
 
 keybindings.am2=Ars Magica
 key.am2.bridge=Toggle Ice Bridge
@@ -1670,6 +1671,7 @@ compendium.mechanic.affinity.ender_affinity.name=Ender Affinity
 
 compendium.mechanic.enchants.magic_resist.name=Enchant: Magic Resist
 compendium.mechanic.enchants.soulbound.name=Enchant: Soulbound
+compendium.mechanic.enchants.imperishable.name=Enchant: Imperishable
 
 compendium.affinities.page1=#5Affinity#0 represents a bond to certain areas of magic. You start with no affinity. Your affinity is represented as a small chart on the HUD, and can be viewed in more detail at an Occulus (craftable Block). 
 compendium.affinities.page2=Your affinity will shift based on what spells you cast, meaning as you cast certain types of spells more often, you will get better at them. Casting spells of a differing affinity will shift you towards that affinity. Once you reach 100%% in an affinity, you become locked to that affinity, and will need to read an opposing affinity tome to unlock your affinity, at which point normal progression will resume.
@@ -1700,6 +1702,7 @@ compendium.rituals.page1=Summoning Rituals are what are performed to call upon b
 compendium.moonstone_meteor.page1=On occasion, during the night, small meteors may crash down into the overworld. This is the only way to obtain moonstone ore. A full moon increases the odds of one spawning. The meteor always falls within 32 blocks of a player, and they will only ever fall on a biome's cover block. Meaning unless you have a house made of grass, it won't even hit your home. If you do have a house made of grass, then what is wrong with you? Didn't you ever read the three little pigs?
 compendium.magic_resistance.page1=As the name suggests, this enchant offers protection against magic damage. There are 4 ranks to the enchantment, and it goes on armor.
 compendium.soulbound.page1=Ever get tired of losing your gear on death? You can fix that now. The soulbound enchant can be applied to just about any item that accepts enchantments, and will cause that item to remain in your inventory on death. You will respawn with the item in the same slot in your inventory it was when you died. Soulbound has a max enchantment level of 1.
+compendium.imperishable.page1=Tired of losing your best gear to lava? An item with the imperishable enchant cannot be destroyed while it lies on the ground: fire, lava, explosions, cactus and anything else that would hurt it pass it by. Even the void cannot have it: an imperishable item that falls out of the world rises back up and hovers just above the bottom, waiting to be picked up. Imperishable has a max enchantment level of 1.
 compendium.armor_xp_infusion.page1=Whenever you gain XP, any equipped armor will gain some too. The amount gained is equal to the total amount of XP you just gained divided evenly among all equipped armor pieces. Any armor can gain XP. Stored armor XP can be used at an #9Armor Imbuement Table#0.
 compendium.silver_skills.page1=Silver skills are skills inside the occulus that cannot be obtained in normal ways. To unlock a silver skill, the correct spell combination must be crafted, and then cast. There are a few rules to silver skill unlock combinations that will make them somewhat easier to decipher.
 compendium.silver_skills.page2= 1.) All parts required to unlock a silver skill will be in the #9same tree as the silver skill itself#0. !d 2.) All silver skills require between #9 2 and 4 components and/or modifiers to unlock#0. !d 3.) Shapes do not matter in unlocking a silver skill. #9Any shape can be used#0. !d 4.) The combination #9does not have to be in any specific order#0. As long as the correct components are present, it will work.

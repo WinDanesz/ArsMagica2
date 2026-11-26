@@ -30,6 +30,7 @@ import am2.common.spell.ContingencyType;
 import am2.common.spell.SpellCastResult;
 import am2.common.spell.SpellCaster;
 import am2.common.trackers.EntityItemWatcher;
+import am2.common.trackers.ImperishableItemTracker;
 import am2.common.utils.CloakUtils;
 import am2.common.utils.EntityUtils;
 import am2.common.utils.InventoryUtilities;
@@ -45,6 +46,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityPig;
@@ -737,6 +739,12 @@ public class EntityHandler {
             ItemStack stack = entityItem.getItem();
             if (!stack.isEmpty() && stack.hasTagCompound() && stack.getTagCompound().getBoolean(LootFunctionFireproof.NBT_TAG)) {
                 EntityUtils.setFireImmune(entityItem);
+            }
+            // Imperishable: immune to every damage source, fire immune so it never shows as burning in lava, and lifted out of the void.
+            if (!stack.isEmpty() && EnchantmentHelper.getEnchantmentLevel(AMEnchantments.imperishable, stack) > 0) {
+                entityItem.setEntityInvulnerable(true);
+                EntityUtils.setFireImmune(entityItem);
+                ImperishableItemTracker.instance.track(entityItem);
             }
         }
     }

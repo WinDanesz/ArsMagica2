@@ -4,6 +4,7 @@
 
 ### Features
 
+- feat: Added the Imperishable enchantment: a dropped item that carries it cannot be destroyed by fire, lava, explosions, cactus or anything else, and floats back up if it falls into the void
 - feat: Added the Homing modifier: projectiles lock on to the nearest creature ahead of them and curve toward it
 - feat: Added the Mend spell component, a channeled spell that slowly repairs held and worn equipment at a high mana cost
 - feat: Added the Purloin spell component, which steals the target's strongest helpful potion effect for the caster
