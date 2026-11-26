@@ -20,7 +20,8 @@ public enum SpellModifiers {
     DISMEMBERING_LEVEL(1),
     BUFF_POWER(1),
     HOMING(0),
-    GRAVITATE(0.35D);
+    GRAVITATE(0.35D),
+    TETHER(0);
 
     public double defaultValue = 0D;
     public int defaultValueInt = 0;

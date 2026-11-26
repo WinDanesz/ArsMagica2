@@ -31,6 +31,8 @@ public class Zone extends SpellShape {
         zone.setGravity(gravity);
         zone.SetCasterAndStack(caster, spell);
         zone.setPosition(x, y, z);
+        if (spell.isModifierPresent(SpellModifiers.TETHER))
+            zone.setTethered(caster);
         world.spawnEntity(zone);
         return SpellCastResult.SUCCESS;
     }
@@ -39,7 +41,7 @@ public class Zone extends SpellShape {
 
     @Override
     public EnumSet<SpellModifiers> getModifiers() {
-        return EnumSet.of(SpellModifiers.RADIUS, SpellModifiers.GRAVITY, SpellModifiers.DURATION, SpellModifiers.COLOR, SpellModifiers.TARGET_NONSOLID_BLOCKS);
+        return EnumSet.of(SpellModifiers.RADIUS, SpellModifiers.GRAVITY, SpellModifiers.DURATION, SpellModifiers.COLOR, SpellModifiers.TARGET_NONSOLID_BLOCKS, SpellModifiers.TETHER);
     }
 
     @Override

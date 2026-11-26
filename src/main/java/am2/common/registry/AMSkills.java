@@ -91,6 +91,7 @@ public class AMSkills {
     public static final Skill summon = placeholder();
     public static final Skill elemental = placeholder();
     public static final Skill contingency_damage = placeholder();
+    public static final Skill thorns = placeholder();
     public static final Skill haste = placeholder();
     public static final Skill slow = placeholder();
     public static final Skill gravity_well = placeholder();
@@ -103,6 +104,7 @@ public class AMSkills {
     public static final Skill levitate = placeholder();
     public static final Skill mana_drain = placeholder();
     public static final Skill zone = placeholder();
+    public static final Skill tether = placeholder();
     public static final Skill puddle = placeholder();
     public static final Skill gravitate = placeholder();
     public static final Skill wall = placeholder();
@@ -287,6 +289,7 @@ public class AMSkills {
         registry.register(new Skill("summon", getComponentTexture("summon"), SkillPoint.GREEN_SKILL_POINT, 267, 135, SkillTrees.TREE_DEFENSE, "arsmagica2:life_tap"));
         registry.register(new Skill("elemental", getComponentTexture("elemental"), SkillPoint.GREEN_SKILL_POINT, 492, 225, SkillTrees.TREE_DEFENSE, "arsmagica2:summon"));
         registry.register(new Skill("contingency_damage", getShapeTexture("contingency_damage"), SkillPoint.GREEN_SKILL_POINT, 447, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:healing"));
+        registry.register(new Skill("thorns", getShapeTexture("thorns"), SkillPoint.RED_SKILL_POINT, 492, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:contingency_damage"));
         registry.register(new Skill("haste", getComponentTexture("haste"), SkillPoint.BLUE_SKILL_POINT, 177, 155, SkillTrees.TREE_DEFENSE, "arsmagica2:slowfall"));
         registry.register(new Skill("slow", getComponentTexture("slow"), SkillPoint.BLUE_SKILL_POINT, 132, 155, SkillTrees.TREE_DEFENSE, "arsmagica2:slowfall"));
         registry.register(new Skill("gravity_well", getComponentTexture("gravity_well"), SkillPoint.GREEN_SKILL_POINT, 222, 180, SkillTrees.TREE_DEFENSE, "arsmagica2:slowfall"));
@@ -299,6 +302,7 @@ public class AMSkills {
         registry.register(new Skill("levitate", getComponentTexture("levitate"), SkillPoint.GREEN_SKILL_POINT, 222, 225, SkillTrees.TREE_DEFENSE, "arsmagica2:gravity_well"));
         registry.register(new Skill("mana_drain", getComponentTexture("mana_drain"), SkillPoint.GREEN_SKILL_POINT, 312, 225, SkillTrees.TREE_DEFENSE, "arsmagica2:life_drain"));
         registry.register(new Skill("zone", getShapeTexture("zone"), SkillPoint.RED_SKILL_POINT, 357, 225, SkillTrees.TREE_DEFENSE, "arsmagica2:dispel"));
+        registry.register(new Skill("tether", getModifierTexture("tether"), SkillPoint.RED_SKILL_POINT, 447, 225, SkillTrees.TREE_DEFENSE, "arsmagica2:zone"));
         registry.register(new Skill("puddle", getShapeTexture("puddle"), SkillPoint.RED_SKILL_POINT, 447, 270, SkillTrees.TREE_DEFENSE, "arsmagica2:zone"));
         registry.register(new Skill("gravitate", getModifierTexture("gravitate"), SkillPoint.GREEN_SKILL_POINT, 447, 315, SkillTrees.TREE_DEFENSE, "arsmagica2:puddle", "arsmagica2:zone"));
         registry.register(new Skill("wall", getShapeTexture("wall"), SkillPoint.GREEN_SKILL_POINT, 87, 200, SkillTrees.TREE_DEFENSE, "arsmagica2:repel"));

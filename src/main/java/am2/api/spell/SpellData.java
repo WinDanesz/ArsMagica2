@@ -82,6 +82,19 @@ public class SpellData {
     private UUID uuid;
     private ItemStack source;
 
+    /**
+     * Stored-data key for a factor applied to every DAMAGE value of this cast (and the copies it hands to projectiles,
+     * runes and the like). Set through {@link #scaleDamage(float)}.
+     */
+    public static final String DAMAGE_SCALE_KEY = "DamageScale";
+
+    /** Multiplies all damage this cast deals by {@code factor}, on top of any earlier scaling. */
+    public SpellData scaleDamage(float factor) {
+        float current = storedData.hasKey(DAMAGE_SCALE_KEY) ? storedData.getFloat(DAMAGE_SCALE_KEY) : 1f;
+        storedData.setFloat(DAMAGE_SCALE_KEY, current * factor);
+        return this;
+    }
+
     public SpellData(ItemStack source, List<List<SpellPart>> stages, UUID uuid, NBTTagCompound storedData) {
         this.source = source;
         this.stages = Lists.newArrayList();
@@ -108,6 +121,8 @@ public class SpellData {
         }
         // Apply shape damage multiplier if this is a DAMAGE modifier
         if (mod == SpellModifiers.DAMAGE) {
+            if (storedData.hasKey(DAMAGE_SCALE_KEY))
+                outValue *= storedData.getFloat(DAMAGE_SCALE_KEY);
             int shapeStageIndex = exec > 0 ? exec - 1 : 0;
             if (shapeStageIndex >= 0 && shapeStageIndex < stages.size()) {
                 for (SpellPart part : stages.get(shapeStageIndex)) {

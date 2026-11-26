@@ -436,6 +436,9 @@ public class AMConfig extends Configuration {
     /** Spell Balance **/
     private final String KEY_ZoneDefaultRadius = "zone_default_radius";
     private final String KEY_ZoneDefaultDuration = "zone_default_duration";
+    private final String KEY_ThornsDefaultDuration = "thorns_default_duration";
+    private final String KEY_ThornsDamageMultiplier = "thorns_damage_multiplier";
+    private final String KEY_ThornsCooldown = "thorns_cooldown";
     private final String KEY_WallDefaultRadius = "wall_default_radius";
     private final String KEY_WallDefaultDuration = "wall_default_duration";
     private final String KEY_PuddleDefaultRadius = "puddle_default_radius";
@@ -987,6 +990,9 @@ public class AMConfig extends Configuration {
     /** Spell Balance **/
     private int zoneDefaultRadius;
     private int zoneDefaultDuration;
+    private int thornsDefaultDuration;
+    private float thornsDamageMultiplier;
+    private int thornsCooldown;
     private int wallDefaultRadius;
     private int wallDefaultDuration;
     private int puddleDefaultRadius;
@@ -1774,6 +1780,9 @@ public class AMConfig extends Configuration {
         // Spell Balance — Shape Defaults
         this.zoneDefaultRadius = this.get(CATEGORY_SPELL_BALANCE, this.KEY_ZoneDefaultRadius, 2, "Base radius of the Zone spell shape before modifiers. Default: 2").getInt();
         this.zoneDefaultDuration = this.get(CATEGORY_SPELL_BALANCE, this.KEY_ZoneDefaultDuration, 100, "Base duration (ticks) of the Zone spell shape before modifiers. Default: 100").getInt();
+        this.thornsDefaultDuration = this.get(CATEGORY_SPELL_BALANCE, this.KEY_ThornsDefaultDuration, 600, "Base duration (ticks) of the Thorns spell shape before Duration modifiers. Default: 600").getInt();
+        this.thornsDamageMultiplier = (float) this.get(CATEGORY_SPELL_BALANCE, this.KEY_ThornsDamageMultiplier, 0.3, "Damage multiplier for spells cast back at an attacker by the Thorns spell shape. Default: 0.3").getDouble(0.3);
+        this.thornsCooldown = this.get(CATEGORY_SPELL_BALANCE, this.KEY_ThornsCooldown, 20, "Minimum ticks between two Thorns retaliations from the same caster, whoever the attackers are. Default: 20").getInt();
         this.wallDefaultRadius = this.get(CATEGORY_SPELL_BALANCE, this.KEY_WallDefaultRadius, 3, "Base radius of the Wall spell shape before modifiers. Default: 3").getInt();
         this.wallDefaultDuration = this.get(CATEGORY_SPELL_BALANCE, this.KEY_WallDefaultDuration, 100, "Base duration (ticks) of the Wall spell shape before modifiers. Default: 100").getInt();
         this.puddleDefaultRadius = this.get(CATEGORY_SPELL_BALANCE, this.KEY_PuddleDefaultRadius, 2, "Base radius of the Puddle spell shape before modifiers. Default: 2").getInt();
@@ -3292,6 +3301,9 @@ public class AMConfig extends Configuration {
     /** Spell Balance — Shape Defaults **/
     public int getZoneDefaultRadius() { return this.zoneDefaultRadius; }
     public int getZoneDefaultDuration() { return this.zoneDefaultDuration; }
+    public int getThornsDefaultDuration() { return this.thornsDefaultDuration; }
+    public float getThornsDamageMultiplier() { return this.thornsDamageMultiplier; }
+    public int getThornsCooldown() { return this.thornsCooldown; }
     public int getWallDefaultRadius() { return this.wallDefaultRadius; }
     public int getWallDefaultDuration() { return this.wallDefaultDuration; }
     public int getPuddleDefaultRadius() { return this.puddleDefaultRadius; }

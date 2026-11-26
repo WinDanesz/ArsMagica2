@@ -105,6 +105,7 @@ public class AMSpells {
     public static final SpellPart summon = placeholder();
     public static final SpellPart elemental = placeholder();
     public static final SpellPart contingency_damage = placeholder();
+    public static final SpellPart thorns = placeholder();
     public static final SpellPart haste = placeholder();
     public static final SpellPart slow = placeholder();
     public static final SpellPart gravity_well = placeholder();
@@ -117,6 +118,7 @@ public class AMSpells {
     public static final SpellPart levitate = placeholder();
     public static final SpellPart mana_drain = placeholder();
     public static final SpellPart zone = placeholder();
+    public static final SpellPart tether = placeholder();
     public static final SpellPart puddle = placeholder();
     public static final SpellPart gravitate = placeholder();
     public static final SpellPart wall = placeholder();
@@ -272,6 +274,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellComponent(registry, "summon", getComponentTexture("Summon"), SkillPoint.GREEN_SKILL_POINT, new Summon(), SkillTrees.TREE_DEFENSE, 267, 135, "arsmagica2:life_tap");
         SpellRegistryHelper.registerSpellComponent(registry, "elemental", getComponentTexture("Elemental"), SkillPoint.GREEN_SKILL_POINT, new Elemental(), SkillTrees.TREE_DEFENSE, 492, 225, "arsmagica2:summon");
         SpellRegistryHelper.registerSpellShape(registry, "contingency_damage", getShapeTexture("Contingency_Damage"), SkillPoint.GREEN_SKILL_POINT, new Contingency_Hit(), SkillTrees.TREE_DEFENSE, 447, 180, "arsmagica2:healing");
+        SpellRegistryHelper.registerSpellShape(registry, "thorns", getShapeTexture("thorns"), SkillPoint.RED_SKILL_POINT, new Thorns(), SkillTrees.TREE_DEFENSE, 492, 180, "arsmagica2:contingency_damage");
         SpellRegistryHelper.registerSpellComponent(registry, "haste", getComponentTexture("Haste"), SkillPoint.BLUE_SKILL_POINT, new Haste(), SkillTrees.TREE_DEFENSE, 177, 155, "arsmagica2:slowfall");
         SpellRegistryHelper.registerSpellComponent(registry, "slow", getComponentTexture("Slow"), SkillPoint.BLUE_SKILL_POINT, new Slow(), SkillTrees.TREE_DEFENSE, 132, 155, "arsmagica2:slowfall");
         SpellRegistryHelper.registerSpellComponent(registry, "gravity_well", getComponentTexture("GravityWell"), SkillPoint.GREEN_SKILL_POINT, new GravityWell(), SkillTrees.TREE_DEFENSE, 222, 180, "arsmagica2:slowfall");
@@ -284,6 +287,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellComponent(registry, "levitate", getComponentTexture("Levitate"), SkillPoint.GREEN_SKILL_POINT, new Levitation(), SkillTrees.TREE_DEFENSE, 222, 225, "arsmagica2:gravity_well");
         SpellRegistryHelper.registerSpellComponent(registry, "mana_drain", getComponentTexture("ManaDrain"), SkillPoint.GREEN_SKILL_POINT, new ManaDrain(), SkillTrees.TREE_DEFENSE, 312, 225, "arsmagica2:life_drain");
         SpellRegistryHelper.registerSpellShape(registry, "zone", getShapeTexture("Zone"), SkillPoint.RED_SKILL_POINT, new Zone(), SkillTrees.TREE_DEFENSE, 357, 225, "arsmagica2:dispel");
+        SpellRegistryHelper.registerSpellModifier(registry, "tether", getModifierTexture("tether"), SkillPoint.RED_SKILL_POINT, new Tether(), SkillTrees.TREE_DEFENSE, 447, 225, "arsmagica2:zone");
         SpellRegistryHelper.registerSpellShape(registry, "puddle", getShapeTexture("Puddle"), SkillPoint.RED_SKILL_POINT, new Puddle(), SkillTrees.TREE_DEFENSE, 447, 270, "arsmagica2:zone");
         SpellRegistryHelper.registerSpellModifier(registry, "gravitate", getModifierTexture("gravitate"), SkillPoint.GREEN_SKILL_POINT, new Gravitate(), SkillTrees.TREE_DEFENSE, 447, 315, "arsmagica2:puddle", "arsmagica2:zone");
         SpellRegistryHelper.registerSpellShape(registry, "wall", getShapeTexture("Wall"), SkillPoint.GREEN_SKILL_POINT, new Wall(), SkillTrees.TREE_DEFENSE, 87, 200, "arsmagica2:repel");

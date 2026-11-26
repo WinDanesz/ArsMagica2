@@ -8,6 +8,8 @@
 - feat: Added the Homing modifier: projectiles lock on to the nearest creature ahead of them and curve toward it
 - feat: Added the Mend spell component, a channeled spell that slowly repairs held and worn equipment at a high mana cost
 - feat: Added the Purloin spell component, which steals the target's strongest helpful potion effect for the caster
+- feat: Added the Thorns spell shape: for 30 seconds, every creature that hurts you has the rest of the spell cast back at it at 30% damage, at most once a second. The damage share, cooldown and duration are configurable
+- feat: Added the Tether modifier, which makes a Zone follow you around instead of staying where it was cast, without its harmful effects hitting you
 - feat: Water affinity spells (Wave, Wall, Zone, AoE, Beam, Cone, Puddle) now splash with translucent blue bubbles and tumbling cubes of water instead of solid blue balls
 - feat: Right-clicking an incomplete Crafting Altar now lists the blocks still needed and the ones facing the wrong way, once enough of the structure is built to tell what was intended
 - feat: Added Grounding spell component, which prevents flight (including creative flight), Levitation and elytra gliding. Teleportation is already prevented by Astral Distortion

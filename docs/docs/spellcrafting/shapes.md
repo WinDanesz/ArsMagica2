@@ -30,6 +30,7 @@ Some shapes are **principum** shapes: they have no targeting of their own and mu
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_contingency_health.png" alt="Contingency: Health"/> | [Contingency: Health](/spellcrafting/shapes#contingency-health) | <span class="am-tag am-tier-red">Red</span> | Defense | ×10 |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_orbs.png" alt="Orbs"/> | [Orbs](/spellcrafting/shapes#orbs) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.5 |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_puddle.png" alt="Puddle"/> | [Puddle](/spellcrafting/shapes#puddle) | <span class="am-tag am-tier-red">Red</span> | Defense | ×3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_thorns.png" alt="Thorns"/> | [Thorns](/spellcrafting/shapes#thorns) | <span class="am-tag am-tier-red">Red</span> | Defense | ×6 |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/> | [Toggle](/spellcrafting/shapes#toggle) | <span class="am-tag am-tier-red">Red</span> | Utility | ×0.7 |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_wave.png" alt="Wave"/> | [Wave](/spellcrafting/shapes#wave) | <span class="am-tag am-tier-red">Red</span> | Offense | ×3 |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/> | [Zone](/spellcrafting/shapes#zone) | <span class="am-tag am-tier-red">Red</span> | Defense | ×4.5 |  |
@@ -276,6 +277,28 @@ You have learned to shape your magic into a lingering pool of energy that lies f
 
 <ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/vinteum_dust.png" alt="Vinteum Dust"/>Vinteum Dust</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/blue_topaz.png" alt="Blue Topaz"/>Blue Topaz</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/moonstone.png" alt="Moonstone"/>Moonstone</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/tarma_root.png" alt="Tarma Root"/>Tarma Root</li><li>250 neutral etherium</li></ul>
 
+## Thorns
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_thorns.png" alt="Thorns"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#contingency-damage">Contingency: Damage</a></td></tr><tr><th>Mana multiplier</th><td>×6</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a></td></tr></tbody></table>
+
+For a while after casting, whenever a creature hurts you, the rest of the spell is cast back at it. Follow Thorns with a shape that takes a target, such as [Touch](/spellcrafting/shapes#touch): Thorns, Touch, Fire Damage burns whoever strikes you.
+
+- A retaliation deals only **30%** of the spell's damage, including damage from projectiles, runes and other shapes that hit later. Effects that aren't damage, such as slows and knockback, keep their full strength.
+- Thorns retaliates at most **once a second**. This cooldown is shared by all attackers, so a crowd hitting you still gets one retaliation per second.
+- Damage dealt by a retaliation never sets off another Thorns, so two wizards with Thorns can't bounce a spell back and forth.
+- It only answers creatures: falling, fire and other damage with no attacker do nothing. Blocked hits that deal no damage don't count either.
+- Thorns lasts **30 seconds**, longer with [Duration](/spellcrafting/modifiers#duration). Recasting it replaces the active Thorns. It survives relogging.
+
+Unlike [Contingency: Damage](/spellcrafting/shapes#contingency-damage), which fires once and is gone, Thorns keeps answering every attack until it runs out. It is not a contingency, so you can have both active at once.
+
+The damage share, cooldown and base duration can be changed in the config (`thorns_damage_multiplier`, `thorns_cooldown`, `thorns_default_duration`).
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li>Cactus</li><li>Iron Sword</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_nature.png" alt="Nature Essence"/>Nature Essence</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/moonstone.png" alt="Moonstone"/>Moonstone</li></ul>
+
 ## Toggle
 
 <img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_toggle.png" alt="Toggle"/>
@@ -304,9 +327,9 @@ Project a wave of magic in front of you that rolls forward, applying its effect 
 
 <img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_zone.png" alt="Zone"/>
 
-<table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#dispel">Dispel</a></td></tr><tr><th>Mana multiplier</th><td>×4.5</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a></td></tr></tbody></table>
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#dispel">Dispel</a></td></tr><tr><th>Mana multiplier</th><td>×4.5</td></tr><tr><th>Type</th><td>Principum (needs another shape after it)</td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#radius">Radius</a>, <a href="/ArsMagica2/spellcrafting/modifiers#gravity">Gravity</a>, <a href="/ArsMagica2/spellcrafting/modifiers#duration">Duration</a>, <a href="/ArsMagica2/spellcrafting/modifiers#colour">Colour</a>, <a href="/ArsMagica2/spellcrafting/modifiers#target-non-solid-blocks">Target Non-Solid Blocks</a>, <a href="/ArsMagica2/spellcrafting/modifiers#tether">Tether</a></td></tr></tbody></table>
 
-You have learned to focus your will into an area effect that will persist for a time.
+You have learned to focus your will into an area effect that will persist for a time. With [Tether](/spellcrafting/modifiers#tether), the zone follows you instead of staying where you cast it.
 
 **Crafting Altar ingredients:**
 

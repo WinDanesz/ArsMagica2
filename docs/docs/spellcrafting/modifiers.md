@@ -26,6 +26,7 @@ Modifiers **change an aspect of a spell**: more damage, longer duration, bigger 
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_range.png" alt="Range"/> | [Range](/spellcrafting/modifiers#range) | <span class="am-tag am-tier-red">Red</span> | Utility |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_solar.png" alt="Solar"/> | [Solar](/spellcrafting/modifiers#solar) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_speed.png" alt="Speed"/> | [Speed](/spellcrafting/modifiers#speed) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_tether.png" alt="Tether"/> | [Tether](/spellcrafting/modifiers#tether) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_velocity_added.png" alt="Velocity Added"/> | [Velocity Added](/spellcrafting/modifiers#velocity-added) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_buff_power.png" alt="Buff Power"/> | [Buff Power](/spellcrafting/modifiers#buff-power) | <span class="am-tag am-tier-silver">Silver</span> | Defense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_dismembering.png" alt="Dismembering"/> | [Dismembering](/spellcrafting/modifiers#dismembering) | <span class="am-tag am-tier-silver">Silver</span> | Offense |  |  |
@@ -235,6 +236,23 @@ Enhances the speed altering effects of spells, and the speed of projectiles.
 **Crafting Altar ingredients:**
 
 <ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_lightning.png" alt="Lightning Essence"/>Lightning Essence</li><li>Leather Boots</li><li>Carrot</li><li>Potion of Swiftness</li></ul>
+
+## Tether
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_tether.png" alt="Tether"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr><tr><th>Mana multiplier</th><td>×1.75</td></tr><tr><th>Modifies</th><td><a href="/ArsMagica2/spellcrafting/shapes#zone">Zone</a></td></tr></tbody></table>
+
+Your zones no longer stay where you cast them. A [Zone](/spellcrafting/shapes#zone) with Tether follows you wherever you go, applying its effects around you every second for as long as it lasts.
+
+- Its harmful effects **never touch you**, while heals and buffs still do. A tethered Zone of Fire Damage burns everything around you but not you.
+- If you die or leave the dimension, the zone stays where it was until it runs out.
+- [Gravity](/spellcrafting/modifiers#gravity) has no effect on a tethered zone.
+- [Radius](/spellcrafting/modifiers#radius) and [Duration](/spellcrafting/modifiers#duration) work as usual.
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_ender.png" alt="Ender Essence"/>Ender Essence</li><li>Lead</li><li>Ender Pearl</li></ul>
 
 ## Velocity Added
 

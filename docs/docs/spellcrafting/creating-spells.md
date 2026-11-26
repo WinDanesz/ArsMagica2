@@ -21,7 +21,7 @@ Shapes can be chained to make **stages**. *Projectile → AoE → Fire Damage* t
 
 Some shapes change how chaining works:
 
-- **Principum** shapes (the contingencies, Rune, Glyph) need another shape after them, since they only decide *when* the rest of the spell fires.
+- **Principum** shapes (the contingencies, Thorns, Rune, Glyph) need another shape after them, since they only decide *when* the rest of the spell fires.
 - **Terminus** shapes end the chain; any shapes after them are ignored.
 
 ### Shape groups

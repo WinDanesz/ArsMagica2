@@ -56,6 +56,8 @@ public class EntitySpellEffect extends Entity {
     private static final DataParameter<Integer> WATCHER_TYPE = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.VARINT); //0 == zone, 1 == rain of fire, 2 == blizzard, 3 == wall, 4 == wave
     private static final DataParameter<Boolean> WATCHER_ROF_IGNITE = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Float> WATCHER_DAMAGEBONUS = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.FLOAT);
+    /** Entity id a Tether zone follows, or -1 when the zone stays where it is. */
+    private static final DataParameter<Integer> WATCHER_TETHER = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.VARINT);
 
     private static final int TYPE_ZONE = 0;
     private static final int TYPE_ROF = 1;
@@ -78,6 +80,19 @@ public class EntitySpellEffect extends Entity {
         casterEntityID = caster.getEntityId();
         if (spellStack != null)
             this.dataManager.set(WATCHER_STACK, Optional.fromNullable(spellStack));
+    }
+
+    /**
+     * Makes this zone follow {@code anchor} (the Tether modifier). It stops following, and stays put, if the anchor
+     * dies or leaves the dimension.
+     */
+    public void setTethered(EntityLivingBase anchor) {
+        this.dataManager.set(WATCHER_TETHER, anchor.getEntityId());
+        this.setPosition(anchor.posX, anchor.posY, anchor.posZ);
+    }
+
+    public boolean isTethered() {
+        return this.dataManager.get(WATCHER_TETHER) >= 0;
     }
 
     public void setRadius(float newRadius) {
@@ -125,6 +140,7 @@ public class EntitySpellEffect extends Entity {
         this.dataManager.register(WATCHER_TYPE, 0);
         this.dataManager.register(WATCHER_ROF_IGNITE, false);
         this.dataManager.register(WATCHER_DAMAGEBONUS, 1.0f);
+        this.dataManager.register(WATCHER_TETHER, -1);
     }
 
     @Override
@@ -194,7 +210,8 @@ public class EntitySpellEffect extends Entity {
             }
         }
 
-        this.move(MoverType.SELF, 0, (float) this.dataManager.get(WATCHER_GRAVITY), 0);
+        if (!followTether())
+            this.move(MoverType.SELF, 0, (float) this.dataManager.get(WATCHER_GRAVITY), 0);
 
         ticksToEffect--;
         if (spellStack == null) {
@@ -232,7 +249,10 @@ public class EntitySpellEffect extends Entity {
             ticksToEffect = maxTicksToEffect;
             float radius = this.dataManager.get(WATCHER_RADIUS);
             List<Entity> possibleTargets = world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(posX - radius, posY - 3, posZ - radius, posX + radius, posY + 3, posZ + radius));
+            // A zone carried around by its caster would otherwise hit them every pulse: spare them from harmful spells
+            boolean spareCaster = isTethered() && spellStack.hasHarmfulComponent();
             for (Entity e : possibleTargets) {
+                if (spareCaster && (e == caster || e.getEntityId() == casterEntityID)) continue;
                 if (e instanceof EntityLivingBase)
                     spellStack.copy().execute(world, caster, (EntityLivingBase) e, e.posX, e.posY - 1, e.posZ, null);
             }
@@ -250,6 +270,23 @@ public class EntitySpellEffect extends Entity {
                 }
             }
         }
+    }
+
+    /**
+     * Moves a tethered zone onto the entity it follows. Returns whether it did, so gravity is skipped while tethered.
+     */
+    private boolean followTether() {
+        int anchorId = this.dataManager.get(WATCHER_TETHER);
+        if (anchorId < 0) return false;
+        Entity anchor = world.getEntityByID(anchorId);
+        if (anchor != null && anchor.isEntityAlive()) {
+            this.setPosition(anchor.posX, anchor.posY, anchor.posZ);
+            return true;
+        }
+        // The anchor died or left: the zone stays where it is (the client just waits for the server's word)
+        if (!world.isRemote)
+            this.dataManager.set(WATCHER_TETHER, -1);
+        return false;
     }
 
     private void rainOfFireUpdate() {

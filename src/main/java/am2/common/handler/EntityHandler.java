@@ -29,6 +29,7 @@ import am2.common.registry.*;
 import am2.common.spell.ContingencyType;
 import am2.common.spell.SpellCastResult;
 import am2.common.spell.SpellCaster;
+import am2.common.spell.shape.Thorns;
 import am2.common.trackers.EntityItemWatcher;
 import am2.common.trackers.ImperishableItemTracker;
 import am2.common.utils.CloakUtils;
@@ -613,6 +614,10 @@ public class EntityHandler {
                 target.world.playSound(null, target.posX, target.posY, target.posZ, AMSounds.CAST_EARTH, SoundCategory.PLAYERS, 0.4f, target.world.rand.nextFloat() * 0.1F + 0.9F);
             }
         }
+
+        // Thorns casts its spell back at the attacker (blocked hits that deal nothing don't count)
+        if (event.getAmount() > 0)
+            Thorns.onOwnerHurt(event.getEntityLiving(), event.getSource());
 
         IEntityExtension ext = EntityExtension.For(event.getEntityLiving());
         ContingencyType type = ext.getContingencyType();
