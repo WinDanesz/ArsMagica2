@@ -3,7 +3,9 @@ package am2.client.jei;
 import am2.ArsMagica;
 import am2.api.recipes.RecipeArsMagica;
 import am2.api.recipes.RecipesEssenceRefiner;
+import am2.client.gui.GuiCalefactor;
 import am2.client.gui.GuiEssenceRefiner;
+import am2.common.container.ContainerCalefactor;
 import am2.common.registry.AMBlocks;
 import am2.common.registry.AMItems;
 import mezz.jei.api.IModPlugin;
@@ -11,6 +13,7 @@ import mezz.jei.api.IModRegistry;
 import mezz.jei.api.JEIPlugin;
 import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.api.recipe.IRecipeCategoryRegistration;
+import mezz.jei.api.recipe.VanillaRecipeCategoryUid;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -48,6 +51,13 @@ public class AMJEIPlugin implements IModPlugin {
 		// Add click-area on the Essence Refiner GUI to open JEI recipes
 		// The click area covers the arrow / rune circle area between inputs and output
 		registry.addRecipeClickArea(GuiEssenceRefiner.class, 120, 70, 30, 30, EssenceRefinerRecipeCategory.UID);
+
+		// The Calefactor smelts with vanilla furnace recipes, so it joins JEI's Smelting category
+		// instead of getting its own. Click area is the cook-progress flame between input and output.
+		registry.addRecipeCatalyst(new ItemStack(AMBlocks.calefactor), VanillaRecipeCategoryUid.SMELTING);
+		registry.addRecipeClickArea(GuiCalefactor.class, 79, 65, 17, 18, VanillaRecipeCategoryUid.SMELTING);
+		// Recipe slot 0 is the input; slots 1-8 are output/foci/bonus/runes, then 36 player slots.
+		registry.getRecipeTransferRegistry().addRecipeTransferHandler(ContainerCalefactor.class, VanillaRecipeCategoryUid.SMELTING, 0, 1, 9, 36);
 
 		// Register item info / description tooltips
 		// Lang keys are derived as: jei.arsmagica2.{registryName}.desc
