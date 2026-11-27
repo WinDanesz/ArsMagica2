@@ -60,7 +60,7 @@ public class EntityLightMage extends EntityCreature {
     protected void entityInit() {
         super.entityInit();
         this.dataManager.register(MAGE_BOOK, 0);
-        this.dataManager.register(MAGE_SKIN, rand.nextInt(12) + 1);
+        this.dataManager.register(MAGE_SKIN, rand.nextInt(15) + 1);
     }
 
     @Override

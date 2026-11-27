@@ -11,6 +11,7 @@
 - feat: Added the Thorns spell shape: for 30 seconds, every creature that hurts you has the rest of the spell cast back at it at 30% damage, at most once a second. A Thorns effect shows the time left, and milk or Dispel ends it early. The damage share, cooldown and duration are configurable
 - feat: Added the Tether modifier, which makes a Zone follow you around instead of staying where it was cast, without its harmful effects hitting you
 - feat: Water affinity spells (Wave, Wall, Zone, AoE, Beam, Cone, Puddle) now splash with translucent blue bubbles and tumbling cubes of water instead of solid blue balls
+- feat: Light Mages and Dark Mages can spawn with three new looks each: a cleric, a scholar and a sun priest for Light Mages, and a void cultist, a blood warlock and a skull-faced warden for Dark Mages
 - feat: Right-clicking an incomplete Crafting Altar now lists the blocks still needed and the ones facing the wrong way, once enough of the structure is built to tell what was intended
 - feat: Added Grounding spell component, which prevents flight (including creative flight), Levitation and elytra gliding. Teleportation is already prevented by Astral Distortion
 Add /am respec command returning spent occulus points and unlearning skills
