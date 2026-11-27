@@ -480,7 +480,7 @@ public class AMIngameGUI extends Gui {
         }
 
         if (ArsMagica.config.showHudBars() || ArsMagica.config.showHudOrbs()) {
-            String magicLevel = String.valueOf(EntityExtension.For(this.mc.player).getCurrentLevel());
+            String magicLevel = getLevelText();
             AMVector2 magicLevelPos = getLevelPosition(i, j, fontRenderer.getStringWidth(magicLevel));
             fontRenderer.drawStringWithShadow(magicLevel, magicLevelPos.iX, magicLevelPos.iY, MAGIC_LEVEL_COLOR);
         }
@@ -1066,6 +1066,15 @@ public class AMIngameGUI extends Gui {
         return new AMVector2(Math.round(configured.x * screenWidth), Math.round(configured.y * screenHeight));
     }
 
+    public static String getXPText() {
+        IEntityExtension props = EntityExtension.For(Minecraft.getMinecraft().player);
+        return I18n.format("am2.gui.xp") + ": " + (int) (props.getCurrentXP() * 100) + "/" + (int) (props.getMaxXP() * 100);
+    }
+
+    public static String getLevelText() {
+        return String.valueOf(EntityExtension.For(Minecraft.getMinecraft().player).getCurrentLevel());
+    }
+
     private static final int MAGIC_LEVEL_COLOR = 0x2080FF;
     private static final int LEVEL_GAP = 2;
 
@@ -1111,7 +1120,7 @@ public class AMIngameGUI extends Gui {
             }
 
             if (ArsMagica.config.getShowNumerics() && (ArsMagica.config.showXPAlways() || AMGuiHelper.instance.getMagicXPBarAlpha() > 0)) {
-                String xpStr = I18n.format("am2.gui.xp") + ": " + +(int) (props.getCurrentXP() * 100) + "/" + (int) (props.getMaxXP() * 100);
+                String xpStr = getXPText();
                 AMVector2 numericPos = getXPNumericPosition(i, j, Minecraft.getMinecraft().fontRenderer.getStringWidth(xpStr));
                 Minecraft.getMinecraft().fontRenderer.drawString(xpStr, numericPos.iX, numericPos.iY, 0x999999);
             }
