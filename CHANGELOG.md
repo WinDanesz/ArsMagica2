@@ -37,6 +37,7 @@ Add /am respec command returning spent occulus points and unlearning skills
 - feat: Improve affinity UI with details and compendium now supports scrolling and right-clicking for navigation
 - feat: Items now rotate slower in the Compendium previews
 - feat: Mana/Burnout UI orb improvements
+- feat: With the orb HUD and numeric values turned on, the mana cost of the spell you are holding is shown above the mana orb, in red when you do not have enough mana to cast it
 - feat: More compendium entries
 - feat: New Crystal Marker model (texture by Foreck)
 - feat: New name for Mana Drain block -> Draining Well. Fixed item texture of Draining Well, and added new texture for the block.

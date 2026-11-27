@@ -627,6 +627,13 @@ public class AMIngameGUI extends Gui {
             manaColor = this.applyLowManaFlash(manaColor);
             this.mc.fontRenderer.drawStringWithShadow(manaStr, manaX + orbSize / 2 - this.mc.fontRenderer.getStringWidth(manaStr) / 2, manaY + orbSize + 2, manaColor);
             this.mc.fontRenderer.drawStringWithShadow(burnoutStr, burnoutX + orbSize / 2 - this.mc.fontRenderer.getStringWidth(burnoutStr) / 2, burnoutY + orbSize + 2, 0xFF2020);
+
+            // Held spell's cost goes above the orb: the mana line sits at the screen's bottom edge by default.
+            if (heldSpellManaCost != null && heldSpellManaCost > 0) {
+                String costStr = I18n.format("am2.gui.spellCost", Math.round(heldSpellManaCost));
+                int costColor = notEnoughMana ? 0xFF5555 : 0x55FFFF;
+                this.mc.fontRenderer.drawStringWithShadow(costStr, manaX + orbSize / 2 - this.mc.fontRenderer.getStringWidth(costStr) / 2, manaY - this.mc.fontRenderer.FONT_HEIGHT - 2, costColor);
+            }
         }
 
         GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);

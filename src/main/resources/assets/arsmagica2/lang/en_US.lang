@@ -1149,6 +1149,7 @@ am2.gui.lockWarning=WARNING: Spending a point in Offense, Defense, or Utility wi
 am2.gui.maintainCost=Maintain
 am2.gui.makeSpell=Make Spell
 am2.gui.mana=Mana
+am2.gui.spellCost=Cost: %s
 am2.gui.manaNumeric=Numeric Mana Value
 am2.gui.manaShielding=Mana Shielding
 am2.gui.mbb=Display Behaviour

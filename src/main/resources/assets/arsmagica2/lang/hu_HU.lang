@@ -1056,6 +1056,7 @@ am2.gui.lockWarning=FIGYELMEZTETÉS: Egy pont elköltése Támadásban, Védelem
 am2.gui.maintainCost=Fenntartás
 am2.gui.makeSpell=Varázslat Készítése
 am2.gui.mana=Mana
+am2.gui.spellCost=Költség: %s
 am2.gui.manaNumeric=Numerikus Mana Érték
 am2.gui.mbb=Megjelenítési Viselkedés
 am2.gui.minimalHud=Minimális HUD
