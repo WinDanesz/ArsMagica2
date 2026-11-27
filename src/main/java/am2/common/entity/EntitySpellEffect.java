@@ -47,7 +47,6 @@ public class EntitySpellEffect extends Entity {
     private SpellData spellStack;
     // Keep the actual caster: synthetic EntityPlayers break other mods' player event handlers.
     private EntityLivingBase caster;
-    private int casterEntityID;
     private float moveSpeed;    //used by waves only
 
     private static final DataParameter<Optional<SpellData>> WATCHER_STACK = EntityDataManager.createKey(EntitySpellEffect.class, SpellData.OPTIONAL_SPELL_DATA);
@@ -56,6 +55,11 @@ public class EntitySpellEffect extends Entity {
     private static final DataParameter<Integer> WATCHER_TYPE = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.VARINT); //0 == zone, 1 == rain of fire, 2 == blizzard, 3 == wall, 4 == wave
     private static final DataParameter<Boolean> WATCHER_ROF_IGNITE = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Float> WATCHER_DAMAGEBONUS = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.FLOAT);
+    /**
+     * Caster's entity id, synced so the client can spare the caster too: zones and walls also run their spell on the
+     * client, where {@link #caster} is only a dummy.
+     */
+    private static final DataParameter<Integer> WATCHER_CASTER = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.VARINT);
     /** Entity id a Tether zone follows, or -1 when the zone stays where it is. */
     private static final DataParameter<Integer> WATCHER_TETHER = EntityDataManager.createKey(EntitySpellEffect.class, DataSerializers.VARINT);
 
@@ -77,7 +81,7 @@ public class EntitySpellEffect extends Entity {
     public void SetCasterAndStack(EntityLivingBase caster, SpellData spellScroll) {
         this.spellStack = spellScroll;
         this.caster = caster;
-        casterEntityID = caster.getEntityId();
+        this.dataManager.set(WATCHER_CASTER, caster.getEntityId());
         if (spellStack != null)
             this.dataManager.set(WATCHER_STACK, Optional.fromNullable(spellStack));
     }
@@ -89,6 +93,10 @@ public class EntitySpellEffect extends Entity {
     public void setTethered(EntityLivingBase anchor) {
         this.dataManager.set(WATCHER_TETHER, anchor.getEntityId());
         this.setPosition(anchor.posX, anchor.posY, anchor.posZ);
+    }
+
+    private int getCasterId() {
+        return this.dataManager.get(WATCHER_CASTER);
     }
 
     public boolean isTethered() {
@@ -141,6 +149,7 @@ public class EntitySpellEffect extends Entity {
         this.dataManager.register(WATCHER_ROF_IGNITE, false);
         this.dataManager.register(WATCHER_DAMAGEBONUS, 1.0f);
         this.dataManager.register(WATCHER_TETHER, -1);
+        this.dataManager.register(WATCHER_CASTER, -1);
     }
 
     @Override
@@ -252,7 +261,7 @@ public class EntitySpellEffect extends Entity {
             // A zone carried around by its caster would otherwise hit them every pulse: spare them from harmful spells
             boolean spareCaster = isTethered() && spellStack.hasHarmfulComponent();
             for (Entity e : possibleTargets) {
-                if (spareCaster && (e == caster || e.getEntityId() == casterEntityID)) continue;
+                if (spareCaster && (e == caster || e.getEntityId() == getCasterId())) continue;
                 if (e instanceof EntityLivingBase)
                     spellStack.copy().execute(world, caster, (EntityLivingBase) e, e.posX, e.posY - 1, e.posZ, null);
             }
@@ -525,7 +534,7 @@ public class EntitySpellEffect extends Entity {
 
                 for (Entity e : possibleTargets) {
                     if (e == this) continue;
-                    if (spareCaster && (e == caster || e.getEntityId() == casterEntityID)) continue;
+                    if (spareCaster && (e == caster || e.getEntityId() == getCasterId())) continue;
 
                     Vec3d target = new Vec3d(e.posX, e.posY, e.posZ);
 
