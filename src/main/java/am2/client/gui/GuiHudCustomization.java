@@ -79,6 +79,7 @@ public class GuiHudCustomization extends GuiScreen {
     // cleared once the player drags that element, so other drags don't freeze it to a screen fraction.
     private boolean xpBarAuto;
     private boolean xpNumericAuto;
+    private boolean levelAuto;
 
     private GuiButtonVariableDims dragTarget;
     private AMVector2 dragOffset;
@@ -113,6 +114,7 @@ public class GuiHudCustomization extends GuiScreen {
         doOrbAffinityColor = ArsMagica.config.showOrbAffinityColor();
         xpBarAuto = AMConfig.isAutoPosition(ArsMagica.config.getXPBarPosition());
         xpNumericAuto = AMConfig.isAutoPosition(ArsMagica.config.getXPNumericPosition());
+        levelAuto = AMConfig.isAutoPosition(ArsMagica.config.getLevelPosition());
 
         manaButton = new GuiButtonVariableDims(0, 0, 0, "").setDimensions(ArsMagica.config.getManaBarWidth(), ArsMagica.config.getManaBarHeight()).setBorderOnly(true);
         burnoutButton = new GuiButtonVariableDims(1, 0, 0, "").setDimensions(ArsMagica.config.getBurnoutBarWidth(), ArsMagica.config.getBurnoutBarHeight()).setBorderOnly(true);
@@ -199,7 +201,9 @@ public class GuiHudCustomization extends GuiScreen {
         initButtonAndSnapData(burnoutButton, ArsMagica.config.getBurnoutHudPosition()); //new AMVector2(0.5, 0.5)
         initButtonAndSnapData(manaOrbButton, ArsMagica.config.getManaOrbPosition());
         initButtonAndSnapData(burnoutOrbButton, ArsMagica.config.getBurnoutOrbPosition());
-        initButtonAndSnapData(levelButton, ArsMagica.config.getLevelPosition());
+        // the level marker's top-left is the level number's centre (that is what gets saved)
+        AMVector2 levelPos = AMIngameGUI.getLevelPosition(screenWidth, screenHeight, 0);
+        initButtonAtPixel(levelButton, levelPos.iX, levelPos.iY);
         initButtonAndSnapData(affinityButton, ArsMagica.config.getAffinityPosition());
         initButtonAndSnapData(positiveBuffs, ArsMagica.config.getPositiveBuffsPosition());
         initButtonAndSnapData(negativeBuffs, ArsMagica.config.getNegativeBuffsPosition());
@@ -357,8 +361,14 @@ public class GuiHudCustomization extends GuiScreen {
                     // auto XP text stays centred over the bar while it moves
                     XPNumeric.setPosition(xpBar.x + xpBar.getDimensions().iX / 2 - XPNumeric.getDimensions().iX / 2, xpBar.y - 10);
                 }
+                if (levelAuto) {
+                    // auto level number stays centred under the bar while it moves
+                    levelButton.setPosition(xpBar.x + xpBar.getDimensions().iX / 2, xpBar.y + xpBar.getDimensions().iY + 2);
+                }
             } else if (dragTarget == XPNumeric) {
                 xpNumericAuto = false;
+            } else if (dragTarget == levelButton) {
+                levelAuto = false;
             }
             storeGuiPositions();
         } else {
@@ -370,7 +380,7 @@ public class GuiHudCustomization extends GuiScreen {
         ArsMagica.config.setGuiPositions(
                 getSnapVector(manaButton),
                 getSnapVector(burnoutButton),
-                getSnapVector(levelButton),
+                levelAuto ? AMConfig.autoPosition() : getSnapVector(levelButton),
                 getSnapVector(affinityButton),
                 getSnapVector(positiveBuffs),
                 getSnapVector(negativeBuffs),

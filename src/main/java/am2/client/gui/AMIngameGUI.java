@@ -472,24 +472,17 @@ public class AMIngameGUI extends Gui {
                 this.drawTexturedModalRect9SlicePartial(Burnout_hud.iX, Burnout_hud.iY, burnoutBarWidth, burnoutBarHeight, progressScaled);
             }
 
-            green = 0.5f;
-            blue = 1.0f;
-            red = 0.126f;
-            //magic level
-            int manaBarColor = Math.round(red * 255);
-            manaBarColor = (manaBarColor << 8) + Math.round(green * 255);
-            manaBarColor = (manaBarColor << 8) + Math.round(blue * 255);
-
-            String magicLevel = (new StringBuilder()).append("").append(EntityExtension.For(this.mc.player).getCurrentLevel()).toString();
-            AMVector2 magicLevelPos = this.getShiftedVector(ArsMagica.config.getLevelPosition(), i, j);
-            magicLevelPos.iX -= Minecraft.getMinecraft().fontRenderer.getStringWidth(magicLevel) / 2;
-            fontRenderer.drawStringWithShadow(magicLevel, magicLevelPos.iX, magicLevelPos.iY, manaBarColor);
-
             if (flashTimer > 0) {
                 GlStateManager.color(1.0f, 1.0f, 1.0f);
             }
         } else if (ArsMagica.config.showHudOrbs()) {
             this.RenderManaOrbs(i, j, mana, bonusMana, maxMana, hasBonusMana, hasOverloadMana, Burnout, maxBurnout, heldSpellManaCost);
+        }
+
+        if (ArsMagica.config.showHudBars() || ArsMagica.config.showHudOrbs()) {
+            String magicLevel = String.valueOf(EntityExtension.For(this.mc.player).getCurrentLevel());
+            AMVector2 magicLevelPos = getLevelPosition(i, j, fontRenderer.getStringWidth(magicLevel));
+            fontRenderer.drawStringWithShadow(magicLevel, magicLevelPos.iX, magicLevelPos.iY, MAGIC_LEVEL_COLOR);
         }
 
         if (ArsMagica.config.showHudBars() && ArsMagica.config.getShowNumerics()) {
@@ -1071,6 +1064,20 @@ public class AMIngameGUI extends Gui {
         if (AMConfig.isAutoPosition(configured))
             return new AMVector2(screenWidth / 2 - XP_BAR_WIDTH / 2, screenHeight - XP_BAR_BOTTOM_OFFSET);
         return new AMVector2(Math.round(configured.x * screenWidth), Math.round(configured.y * screenHeight));
+    }
+
+    private static final int MAGIC_LEVEL_COLOR = 0x2080FF;
+    private static final int LEVEL_GAP = 2;
+
+    /** Top-left of the magic level number: centred just under the XP bar unless the player has moved it. */
+    public static AMVector2 getLevelPosition(int screenWidth, int screenHeight, int textWidth) {
+        AMVector2 configured = ArsMagica.config.getLevelPosition();
+        if (AMConfig.isAutoPosition(configured)) {
+            AMVector2 bar = getXPBarPosition(screenWidth, screenHeight);
+            return new AMVector2(bar.iX + XP_BAR_WIDTH / 2 - textWidth / 2, bar.iY + XP_BAR_HEIGHT + LEVEL_GAP);
+        }
+        // a moved level number is stored by its centre, as it always has been
+        return new AMVector2(Math.round(configured.x * screenWidth) - textWidth / 2, Math.round(configured.y * screenHeight));
     }
 
     /** Top-left of the XP text: centred over the XP bar (wherever it is) unless the player has moved it. */
