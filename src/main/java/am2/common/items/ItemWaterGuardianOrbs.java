@@ -3,14 +3,12 @@ package am2.common.items;
 import am2.client.utils.ModelLibrary;
 import am2.common.armor.ArsMagicaArmorMaterial;
 import am2.common.compat.baubles.IBaubleItem;
-import am2.common.enchantments.AMEnchantmentHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -18,7 +16,6 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -138,13 +135,5 @@ public class ItemWaterGuardianOrbs extends AMArmor implements IBaubleItem {
             entityIn.motionZ -= vec3d.z * 0.014D;
         }
 
-    }
-
-    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
-    @Override
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (isInCreativeTab(tab)) {
-            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
-        }
     }
 }

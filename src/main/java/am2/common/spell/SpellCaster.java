@@ -85,6 +85,38 @@ public class SpellCaster implements ISpellCaster, ICapabilityProvider, ICapabili
         return manaCost;
     }
 
+    /**
+     * Burnout that casting {@code stages} adds to {@code caster}, including the caster's
+     * burnout generation multiplier attribute. Sorts each stage in place, as casting does.
+     */
+    public static float computeBurnout(List<List<SpellPart>> stages, EntityLivingBase caster) {
+        float cost = 0F;
+        float multiplier = 1F;
+        float stageMultiplier = 1.0F;
+        for (List<SpellPart> parts : stages) {
+            float _cost = 0F;
+            float _multiplier = stageMultiplier;
+            parts.sort(Comparator.naturalOrder());
+            for (SpellPart part : parts) {
+                if (part instanceof SpellModifier) {
+                    multiplier *= ((SpellModifier) part).getEffectiveManaCostMultiplier();
+                } else if (part instanceof SpellShape) {
+                    _multiplier *= ((SpellShape) part).getEffectiveManaCostMultiplier();
+                    stageMultiplier = 1.0F;
+                } else if (part instanceof SpellComponent) {
+                    _cost += ((SpellComponent) part).burnout(caster);
+                }
+            }
+
+            cost += _cost * _multiplier;
+        }
+        float totalBurnout = cost * multiplier;
+        if (caster.getAttributeMap() != null && caster.getAttributeMap().getAttributeInstance(ArsMagicaAPI.burnoutGenerationMultiplier) != null) {
+            totalBurnout *= (float) caster.getAttributeMap().getAttributeInstance(ArsMagicaAPI.burnoutGenerationMultiplier).getAttributeValue();
+        }
+        return totalBurnout;
+    }
+
     @Override
     public SpellData createSpellData(ItemStack source) {
         List<List<SpellPart>> stages = new ArrayList<>();
@@ -158,32 +190,9 @@ public class SpellCaster implements ISpellCaster, ICapabilityProvider, ICapabili
                 if (!ArsMagica.config.getOldXpCalculations())
                     ext.addMagicXP(AffinityShiftUtils.calculateXPGains(caster, data));
             }
-            float cost = 0F;
-            float multiplier = 1F;
-            float stageMultiplier = 1.0F;
-            for (List<SpellPart> parts : data.getStages()) {
-                float _cost = 0F;
-                float _multiplier = stageMultiplier;
-                parts.sort(Comparator.naturalOrder());
-                for (SpellPart part : parts) {
-                    if (part instanceof SpellModifier) {
-                        multiplier *= ((SpellModifier) part).getEffectiveManaCostMultiplier();
-                    } else if (part instanceof SpellShape) {
-                        _multiplier *= ((SpellShape) part).getEffectiveManaCostMultiplier();
-                        stageMultiplier = 1.0F;
-                    } else if (part instanceof SpellComponent) {
-                        _cost += ((SpellComponent) part).burnout(caster);
-                    }
-                }
-
-                cost += _cost * _multiplier;
-            }
             boolean isCreativePlayer = caster instanceof EntityPlayer && ((EntityPlayer) caster).capabilities.isCreativeMode;
             if (result != SpellCastResult.FREE_CAST && !isCreativePlayer) {
-                float totalBurnout = cost * multiplier;
-                if (caster.getAttributeMap() != null && caster.getAttributeMap().getAttributeInstance(ArsMagicaAPI.burnoutGenerationMultiplier) != null) {
-                    totalBurnout *= (float) caster.getAttributeMap().getAttributeInstance(ArsMagicaAPI.burnoutGenerationMultiplier).getAttributeValue();
-                }
+                float totalBurnout = computeBurnout(data.getStages(), caster);
                 ext.setCurrentBurnout(Math.min(ext.getMaxBurnout(), ext.getCurrentBurnout() + totalBurnout));
             }
             if (result == SpellCastResult.SUCCESS || result == SpellCastResult.FREE_CAST) {

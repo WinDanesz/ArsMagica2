@@ -1,11 +1,8 @@
 package am2.common.items;
 
-import am2.common.enchantments.AMEnchantmentHelper;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -56,13 +53,5 @@ public class ItemArcaneGuardianSpellbook extends ItemSpellBook {
         if (!activeSpell.isEmpty())
             return String.format("\2477%s \2477(" + activeSpell.getDisplayName() + "\2477)", I18n.translateToLocalFormatted("item.arsmagica2:arcane_spellbook.name"));
         return I18n.translateToLocalFormatted("item.arsmagica2:arcane_spellbook.name");
-    }
-
-    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
-    @Override
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (isInCreativeTab(tab)) {
-            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
-        }
     }
 }

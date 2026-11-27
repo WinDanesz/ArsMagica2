@@ -29,8 +29,8 @@ public class ContainerInscriptionTable extends Container {
     //   [28..36] hotbar            (9)
     //
     // When ebwizPreserveSlotEnabled == true:
-    //   [0]      book slot           (shifted left to x=91)
-    //   [1]      writable book slot  (x=113)
+    //   [0]      book slot
+    //   [1]      writable book slot  (only enabled in EBWiz mode)
     //   [2..28]  player inventory    (3×9)
     //   [29..37] hotbar              (9)
     // ------------------------------------------------------------------------
@@ -50,17 +50,17 @@ public class ContainerInscriptionTable extends Container {
         this.inventoryPlayer = inventoryplayer;
         this.ebwizPreserveSlotEnabled = ArsMagica.config.getEBWizPreserveSpellBook();
 
+        // Positions match the layout constants in GuiInscriptionTable.
         if (ebwizPreserveSlotEnabled) {
-            // Book slot starts centred; the GUI shifts it left when the second slot appears.
-            addSlotToContainer(new SlotInscriptionTable(table, 0, 102, 74));
-            // Secondary slot for the writable book in EBWiz preserve mode.
+            addSlotToContainer(new SlotInscriptionTable(table, 0, 125, 41));
+            // Secondary slot for the writable book in EBWiz preserve mode, shown in the Wizardry spell panel.
             addSlotToContainer(new SlotEBWizWritableBook(
-                    table, TileEntityInscriptionTable.ebwizWritableBookIndex, 113, 74));
+                    table, TileEntityInscriptionTable.ebwizWritableBookIndex, 351, 95));
             PLAYER_INVENTORY_START = 2;
             PLAYER_ACTION_BAR_START = 29;
             PLAYER_ACTION_BAR_END   = 38;
         } else {
-            addSlotToContainer(new SlotInscriptionTable(table, 0, 102, 74));
+            addSlotToContainer(new SlotInscriptionTable(table, 0, 125, 41));
             PLAYER_INVENTORY_START = 1;
             PLAYER_ACTION_BAR_START = 28;
             PLAYER_ACTION_BAR_END   = 37;
@@ -69,13 +69,13 @@ public class ContainerInscriptionTable extends Container {
         //display player inventory
         for (int i = 0; i < 3; i++) {
             for (int k = 0; k < 9; k++) {
-                addSlotToContainer(new Slot(inventoryplayer, k + i * 9 + 9, 30 + k * 18, 170 + i * 18));
+                addSlotToContainer(new Slot(inventoryplayer, k + i * 9 + 9, 142 + k * 18, 183 + i * 18));
             }
         }
 
         //display player action bar
         for (int j1 = 0; j1 < 9; j1++) {
-            addSlotToContainer(new Slot(inventoryplayer, j1, 30 + j1 * 18, 228));
+            addSlotToContainer(new Slot(inventoryplayer, j1, 142 + j1 * 18, 241));
         }
     }
 
@@ -95,6 +95,10 @@ public class ContainerInscriptionTable extends Container {
         Slot slot = (Slot) inventorySlots.get(i);
         if (slot != null && slot.getHasStack()) {
             ItemStack itemstack1 = slot.getStack();
+            // Write the recipe into the book while it is still in the desk: moving it copies it to the player's inventory
+            if (slot instanceof SlotInscriptionTable) {
+                ((SlotInscriptionTable) slot).writeRecipe(par1EntityPlayer, itemstack1);
+            }
             itemstack = itemstack1.copy();
             if (i < PLAYER_INVENTORY_START) {
                 if (!mergeItemStack(itemstack1, PLAYER_INVENTORY_START, PLAYER_ACTION_BAR_END, true)) {
@@ -131,6 +135,11 @@ public class ContainerInscriptionTable extends Container {
                 slot.onSlotChange(itemstack1, itemstack);
             } else {
                 return ItemStack.EMPTY;
+            }
+
+            // Shift-clicking skips onTake, which clears a spell that was only placed in the desk to look at
+            if (i < PLAYER_INVENTORY_START) {
+                slot.onTake(par1EntityPlayer, itemstack);
             }
         }
         return itemstack;
@@ -200,6 +209,18 @@ public class ContainerInscriptionTable extends Container {
 
     public void removeMultipleRecipeParts(int startIndex, int length) {
         table.removeMultipleSpellParts(startIndex, length);
+    }
+
+    public void clearRecipeParts() {
+        table.clearSpellParts();
+    }
+
+    public boolean hasRecipeParts() {
+        if (!table.getCurrentRecipe().isEmpty()) return true;
+        for (int i = 0; i < table.getNumStageGroups(); ++i) {
+            if (getShapeGroupSize(i) > 0) return true;
+        }
+        return false;
     }
 
     public void removeSingleRecipePart(int index) {

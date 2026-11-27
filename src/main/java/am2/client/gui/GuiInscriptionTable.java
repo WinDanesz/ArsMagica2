@@ -2,119 +2,211 @@ package am2.client.gui;
 
 import am2.ArsMagica;
 import am2.api.ArsMagicaAPI;
+import am2.api.extensions.ISkillData;
 import am2.api.SpellRegistryHelper;
-import am2.api.math.AMVector2;
 import am2.api.skill.Skill;
 import am2.api.spell.*;
 import am2.client.gui.controls.GuiButtonVariableDims;
-import am2.client.gui.controls.GuiSlideControl;
 import am2.client.texture.SpellIconManager;
 import am2.common.blocks.tileentity.TileEntityInscriptionTable;
 import am2.common.compat.electroblob.EBWizardryCompatBootstrap;
 import am2.common.container.ContainerInscriptionTable;
 import am2.common.extensions.SkillData;
+import am2.common.registry.AMItems;
+import am2.common.spell.SpellRecipeStats;
 import am2.common.spell.SpellValidator.ValidationResult;
 import am2.common.spell.modifier.IEBWizExclusive;
+import am2.common.spell.modifier.MissingModifier;
 import am2.common.spell.shape.MissingShape;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
+import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 
+/**
+ * The Inscription Table screen: a wooden desk with the known spell parts on the left and an open
+ * book on the right holding the spell name, the shape groups, the main recipe and a status box.
+ *
+ * <p>Every position below is relative to the GUI's top-left corner and matches the 512x512 texture
+ * {@code textures/gui/inscription_table_gui.png}. Slot positions in {@link ContainerInscriptionTable}
+ * must match {@link #BOOK_SLOT_X}/{@link #BOOK_SLOT_Y}, {@link #EBWIZ_SLOT_X}/{@link #EBWIZ_SLOT_Y}
+ * and the inventory panel.
+ */
 public class GuiInscriptionTable extends GuiContainer {
 
-    private static final ResourceLocation background = new ResourceLocation(ArsMagica.MODID, "textures/gui/inscription_table_gui.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(ArsMagica.MODID, "textures/gui/inscription_table_gui.png");
+    private static final float TEX_SIZE = 512f;
+
+    // ---- Overall size: fits a 1080p screen at the Auto GUI scale (480x270) ----
+    private static final int GUI_W = 444, GUI_H = 265;
+    private static final int DESK_W = 444, DESK_H = 178;
+    private static final int INV_X = 134, INV_Y = 178, INV_W = 176, INV_H = 87;
+    private static final int BOOK_X = 116, BOOK_Y = 18, BOOK_W = 322, BOOK_H = 154;
+
+    // ---- Parts palette (left panel) ----
+    private static final int SEARCH_X = 11, SEARCH_Y = 23, SEARCH_W = 98, SEARCH_H = 10;
+    private static final int TAB_X = 10, TAB_Y = 38, TAB_PITCH = 19, TAB_SIZE = 18;
+    /** Grid/list view toggle: the last button in the tab column, below the four filter tabs. */
+    private static final int VIEW_TAB_Y = TAB_Y + 4 * TAB_PITCH;
+    private static final int GRID_X = 30, GRID_Y = 38, GRID_COLS = 4, GRID_ROWS = 7;
+    private static final int LIST_TEXT_X = GRID_X + 19, LIST_TEXT_W = GRID_COLS * 18 - 19;
+    private static final int STEP = 18;
+    private static final int SCROLL_X = 104, SCROLL_Y = 38, SCROLL_W = 6, SCROLL_H = GRID_ROWS * STEP, THUMB_H = 15;
+
+    // ---- Book: name, book slot and buttons ----
+    private static final int NAME_X = 128, NAME_Y = 25, NAME_W = 140, NAME_H = 10;
+    private static final int BOOK_SLOT_X = 125, BOOK_SLOT_Y = 41;
+    private static final int BUTTON_Y = 39, BUTTON_H = 20;
+    private static final int CLEAR_X = 145, CLEAR_W = 32;
+    private static final int MAKE_X = 180, MAKE_W = 56;
+
+    // ---- Book: status box ----
+    private static final int STATUS_X = 282, STATUS_Y = 22, STATUS_W = 150, STATUS_H = 42;
+    private static final int STATUS_LINES = 3;
+
+    // ---- Book: shape groups ----
+    private static final int LABEL_X = 124;
+    private static final int GROUP_LABEL_Y = 66;
+    private static final int GROUP_X = 124, GROUP_Y = 75, GROUP_PITCH = 62, GROUP_W = 58, GROUP_H = 40;
+    private static final int VISIBLE_GROUPS = 5, GROUP_SLOTS = 4;
+    private static final int GROUP_SLOT_DX = 19, GROUP_SLOT_DY = 2;
+    private static final int GROUP_ARROW_Y = 65, GROUP_LEFT_X = 410, GROUP_RIGHT_X = 421;
+
+    // ---- Book: main recipe ----
+    private static final int RECIPE_LABEL_Y = 118;
+    private static final int RECIPE_X = 203, RECIPE_Y = 127, RECIPE_W = 148, RECIPE_H = 40;
+    private static final int RECIPE_SLOT_X = 205, RECIPE_SLOT_Y = 129, RECIPE_COLS = 8, RECIPE_ROWS = 2;
+    private static final int RECIPE_ARROW_X = 354, RECIPE_UP_Y = 129, RECIPE_DOWN_Y = 156;
+
+    // ---- Book in Electroblob's Wizardry mode: bound spell panel in place of the shape groups ----
+    private static final int EBWIZ_PANEL_X = 124, EBWIZ_PANEL_Y = 66, EBWIZ_PANEL_W = 306, EBWIZ_PANEL_H = 50;
+    private static final int EBWIZ_SLOT_X = 351, EBWIZ_SLOT_Y = 95;
+    private static final int EBWIZ_MAKE_X = 372, EBWIZ_MAKE_Y = 93;
+
+    // ---- Texture coordinates ----
+    private static final int U_INV = 0, V_INV = 180;
+    private static final int U_EBWIZ_BOOK = 0, V_EBWIZ_BOOK = 270;
+    private static final int U_EBWIZ_PANEL = 0, V_EBWIZ_PANEL = 430;
+    private static final int U_PARCH_SLOT = 448, U_VANILLA_SLOT = 466, V_SLOT = 0;
+    private static final int U_GROUP = 448, V_GROUP = 20, V_GROUP_LOCKED = 62;
+    private static final int U_LOCK = 448, V_LOCK = 104, LOCK_W = 10, LOCK_H = 12;
+    private static final int U_TAB = 448, U_TAB_SELECTED = 466, V_TAB = 120;
+    private static final int U_ALL_GLYPH = 484, V_ALL_GLYPH = 120, ALL_GLYPH_SIZE = 12;
+    private static final int U_LIST_GLYPH = 496, V_LIST_GLYPH = 120;
+    private static final int U_THUMB = 448, U_THUMB_OFF = 454, V_THUMB = 140;
+    private static final int U_STONE_SLOT = 484, V_STONE_SLOT = 140;
+    private static final int U_ARROW_LEFT = 448, U_ARROW_RIGHT = 457, U_ARROW_UP = 466, U_ARROW_DOWN = 475, V_ARROW = 160, ARROW_SIZE = 9;
+    private static final int U_ICON_WARN = 448, U_ICON_OK = 457, U_ICON_INFO = 466, V_STATUS_ICON = 172, STATUS_ICON_SIZE = 9;
+    private static final int U_RECIPE = 178, V_RECIPE = 180;
+
+    // ---- Text colours ----
+    private static final int TITLE_COLOR = 0xF3E2BC;
+    private static final int LABEL_COLOR = 0x4A2F1A;
+    private static final int LIST_TEXT_COLOR = 0xE8DCC4;
+    private static final int LIST_TEXT_DIM_COLOR = 0x6E6070;
+    private static final int LIST_TEXT_READONLY_COLOR = 0xE0A0A0;
+    private static final int HINT_COLOR = 0x8A6E44;
+    private static final int NAME_COLOR = 0x3B2A1A;
+    private static final int EBWIZ_TEXT_COLOR = 0x1E3150;
+    private static final int EBWIZ_HINT_COLOR = 0x50607A;
+
+    private enum Filter {
+        ALL("am2.gui.filter.all", null),
+        SHAPES("am2.gui.filter.shapes", "arsmagica2:projectile"),
+        COMPONENTS("am2.gui.filter.components", "arsmagica2:fire_damage"),
+        MODIFIERS("am2.gui.filter.modifiers", "arsmagica2:damage");
+
+        final String langKey;
+        @Nullable
+        final String iconSkill;
+
+        Filter(String langKey, @Nullable String iconSkill) {
+            this.langKey = langKey;
+            this.iconSkill = iconSkill;
+        }
+    }
+
+    private enum StatusKind {
+        NEUTRAL(332, 180, U_ICON_INFO, 0x4A2F1A),
+        ERROR(178, 222, U_ICON_WARN, 0x6B2A00),
+        OK(332, 222, U_ICON_OK, 0x2F4F10);
+
+        final int u, v, iconU, headerColor;
+
+        StatusKind(int u, int v, int iconU, int headerColor) {
+            this.u = u;
+            this.v = v;
+            this.iconU = iconU;
+            this.headerColor = headerColor;
+        }
+    }
 
     private final EntityPlayer usingPlayer;
-
+    private final ContainerInscriptionTable container;
     private final ArrayList<String> knownShapes;
     private final ArrayList<String> knownComponents;
     private final ArrayList<String> knownModifiers;
 
-    private SpellPart hoveredItem;
-    private TextureAtlasSprite hoveredIcon;
-    private boolean dragging;
-    private boolean lowerHover;
-    private int lowerHoverIndex;
-    private int lowerHoverShapeGroup = -1;
-
-    private int lastMouseX;
-    private int lastMouseY;
-
-    private int iconX;
-    private int iconY;
-    int IIconXStart_upper = 41;
-    int IIconYStart_upper = 5;
-
-    int IIconXStart_lower = 41;
-    int IIconYStart_lower = 146;
-
-    int shapeGroupWidth = 37;
-    int shapeGroupPadding = 3;
-
-    int shapeGroupY = 108;
-    int shapeGroupX = 13;
-
-    AMVector2 searchFieldPosition;
-    AMVector2 nameFieldPosition;
-
-    AMVector2 searchFieldDimensions;
-    AMVector2 nameFieldDimensions;
-
-    int IIconStep = 17;
-    int IIconMaxY_upper = 42; // Maximum Y position for visible icons in upper area
-
-    // Spell parts scrollbar constants (design choices for optimal layout)
-    private static final int ICONS_PER_ROW = 8; // Icons displayed per row
-    private static final int VISIBLE_ROWS = 3; // Rows visible without scrolling
-
-    private ValidationResult result;
-    private ValidationResult cachedResult; // Cache validation result
-    private int lastRecipeHash = 0; // Track recipe changes
-
     private GuiTextField searchBar;
     private GuiTextField nameBar;
     private GuiButtonVariableDims createSpellButton;
-    private GuiButtonVariableDims resetSpellButton;
-    private GuiSlideControl scrollBar;
+    private GuiButtonVariableDims clearPartsButton;
 
-    private int spellPartScrollOffset = 0;
-    // Filter text and mode the scrollbar was last sized for; null forces a recalculation.
-    private String scrollbarFilter = null;
-    private boolean scrollbarEBWizMode = false;
+    private Filter filter = Filter.ALL;
+    /** Parts shown as a list of icon + name rows instead of a grid. Kept while the game runs. */
+    private static boolean listView = false;
+    private int paletteScroll;
+    private int recipeScroll;
+    private int groupScroll;
+    private boolean draggingScrollbar;
 
-    private String defaultSearchLabel = "\2477\247o" + I18n.format("am2.gui.search");
-    private String defaultNameLabel = "\2477\247o" + I18n.format("am2.gui.name");
+    @Nullable
+    private SpellPart draggedPart;
 
-    private boolean wasEBWizMode = false;
+    private ValidationResult result;
+    private ValidationResult cachedResult;
+    private int lastRecipeHash;
+    @Nullable
+    private SpellRecipeStats stats;
+
+    private StatusKind statusKind = StatusKind.NEUTRAL;
+    private String statusHeader = "";
+    private final List<String> statusLines = new ArrayList<>();
+    private final List<String> statusTooltip = new ArrayList<>();
+
+    private final List<String> tooltip = new ArrayList<>();
+    private int relMouseX, relMouseY;
+
+    private boolean wasEBWizMode;
 
     public GuiInscriptionTable(InventoryPlayer playerInventory, TileEntityInscriptionTable table) {
         super(new ContainerInscriptionTable(table, playerInventory));
-        usingPlayer = playerInventory.player;
-        xSize = 220;
-        ySize = 252;
-        dragging = false;
+        this.container = (ContainerInscriptionTable) this.inventorySlots;
+        this.usingPlayer = playerInventory.player;
+        this.xSize = GUI_W;
+        this.ySize = GUI_H;
 
-        knownShapes = SkillData.For(this.usingPlayer).getKnownShapes();
-        knownComponents = SkillData.For(this.usingPlayer).getKnownComponents();
-        knownModifiers = SkillData.For(this.usingPlayer).getKnownModifiers();
+        ISkillData skills = SkillData.For(this.usingPlayer);
+        this.knownShapes = skills.getKnownShapes();
+        this.knownComponents = skills.getKnownComponents();
+        this.knownModifiers = skills.getKnownModifiers();
     }
 
     @Override
@@ -123,913 +215,921 @@ public class GuiInscriptionTable extends GuiContainer {
     }
 
     @Override
-    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        this.drawDefaultBackground();
-        super.drawScreen(mouseX, mouseY, partialTicks);
-        this.renderHoveredToolTip(mouseX, mouseY);
-    }
-
-    @Override
     public void initGui() {
         super.initGui();
-        searchFieldPosition = new AMVector2(39, 59);
-        searchFieldDimensions = new AMVector2(141, 12);
-        searchBar = new GuiTextField(0, Minecraft.getMinecraft().fontRenderer, searchFieldPosition.iX, searchFieldPosition.iY, searchFieldDimensions.iX, searchFieldDimensions.iY);
+        Keyboard.enableRepeatEvents(true);
 
-        nameFieldPosition = new AMVector2(39, 93);
-        nameFieldDimensions = new AMVector2(141, 12);
-        nameBar = new GuiTextField(1, Minecraft.getMinecraft().fontRenderer, nameFieldPosition.iX, nameFieldPosition.iY, nameFieldDimensions.iX, nameFieldDimensions.iY);
+        searchBar = new GuiTextField(0, fontRenderer, SEARCH_X, SEARCH_Y, SEARCH_W, SEARCH_H);
+        nameBar = new GuiTextField(1, ShadowlessFontRenderer.create(mc), NAME_X, NAME_Y, NAME_W, NAME_H);
+        nameBar.setEnableBackgroundDrawing(false);
+        nameBar.setTextColor(NAME_COLOR);
+        nameBar.setText(container.getSpellName());
 
+        clearPartsButton = new GuiButtonVariableDims(3, guiLeft + CLEAR_X, guiTop + BUTTON_Y, I18n.format("am2.gui.clearSpell"));
+        clearPartsButton.setDimensions(CLEAR_W, BUTTON_H);
+        createSpellButton = new GuiButtonVariableDims(0, guiLeft + MAKE_X, guiTop + BUTTON_Y, I18n.format("am2.gui.makeSpell"));
+        createSpellButton.setDimensions(MAKE_W, BUTTON_H);
+        buttonList.add(clearPartsButton);
+        buttonList.add(createSpellButton);
 
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-
-        createSpellButton = new GuiButtonVariableDims(0, l + 39, i1 + 72, I18n.format("am2.gui.makeSpell"));
-        createSpellButton.setDimensions(60, 20);
-
-        resetSpellButton = new GuiButtonVariableDims(1, l + 120, i1 + 72, I18n.format("am2.gui.resetSpell"));
-        resetSpellButton.setDimensions(60, 20);
-        resetSpellButton.visible = false;
-
-        this.buttonList.add(createSpellButton);
-        if (!usingPlayer.capabilities.isCreativeMode) {
-            createSpellButton.visible = false;
-        }
-
-        this.buttonList.add(resetSpellButton);
-
-        // Initialize scrollbar for spell parts; its range is set by refreshScrollbar() below
-        scrollBar = new GuiSlideControl(2, l + 188, i1 + IIconYStart_upper, 50, "", 0, 0, 1);
-        scrollBar.setVertical();
-        scrollBar.setButtonOnly();
-        scrollBar.setOverrideTexture(background);
-        scrollBar.setButtonProperties(184, 193, 190, 193, 6, 15);
-        scrollBar.setScale(1.0f);
-        scrollBar.setNoDynamicDisplay(true);
-
-        this.buttonList.add(scrollBar);
-
-        nameBar.setText(((ContainerInscriptionTable) this.inventorySlots).getSpellName());
-        if (nameBar.getText().equals("")) {
-            nameBar.setText(defaultNameLabel);
-        }
-
-        // Prefill spell name from EBWiz binding when GUI opens in EBWiz mode
         wasEBWizMode = isEBWizMode();
         if (wasEBWizMode) {
             setNameBarFromEBWizBinding();
         }
 
-        searchBar.setText(defaultSearchLabel);
-        scrollbarFilter = null;
-        refreshScrollbar();
-
-        // Ensure slot 0 is at the correct position on first render (no flicker).
-        if (isEBWizPreserveSlotEnabled()) {
-            this.inventorySlots.getSlot(0).xPos = wasEBWizMode ? 91 : 102;
-        }
-
-        result = ((ContainerInscriptionTable) this.inventorySlots).validateCurrentDefinition();
+        result = container.validateCurrentDefinition();
+        cachedResult = null;
+        updateControls();
     }
 
     @Override
-    protected void actionPerformed(GuiButton par1GuiButton) {
-        if (par1GuiButton == createSpellButton && (usingPlayer.capabilities.isCreativeMode || isEBWizMode())) {
-            ((ContainerInscriptionTable) this.inventorySlots).giveSpellToPlayer(usingPlayer);
-        } else if (par1GuiButton == resetSpellButton) {
-            ((ContainerInscriptionTable) this.inventorySlots).resetSpellNameAndIcon();
-        } else if (par1GuiButton == scrollBar) {
-            spellPartScrollOffset = Math.round(scrollBar.getShiftedValue());
-        }
+    public void onGuiClosed() {
+        super.onGuiClosed();
+        Keyboard.enableRepeatEvents(false);
     }
 
-    @Override
-    protected void mouseClicked(int par1, int par2, int par3) throws IOException {
-        super.mouseClicked(par1, par2, par3);
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-        par1 -= l;
-        par2 -= i1;
-
-        if (hoveredItem != null && hoveredIcon != null) {
-            // Fix inscription table: Use safe validation method
-            if (isSpellPartValid(hoveredItem) && !lowerHover) {
-                dragging = true;
-            } else if (lowerHover) {
-                if (lowerHoverShapeGroup == -1 && ((ContainerInscriptionTable) this.inventorySlots).currentRecipeContains(hoveredItem)) {
-                    if (hoveredItem instanceof SpellShape) {
-                        int index = lowerHoverIndex;
-                        int startIndex = index;
-                        int count = 0;
-                        index++;
-                        while (index < ((ContainerInscriptionTable) this.inventorySlots).getCurrentRecipeSize() && !(((ContainerInscriptionTable) this.inventorySlots).getRecipeItemAt(index) instanceof SpellShape)) {
-                            count++;
-                            index++;
-                        }
-                        ((ContainerInscriptionTable) this.inventorySlots).removeMultipleRecipeParts(startIndex, count);
-                    } else {
-                        ((ContainerInscriptionTable) this.inventorySlots).removeSingleRecipePart(lowerHoverIndex);
-                    }
-                    // Fix inscription table: Use cached validation result
-                    result = getCachedValidationResult();
-                } else if (lowerHoverShapeGroup >= 0 && !isEBWizMode()) {
-                    if (hoveredItem instanceof SpellShape) {
-                        int index = lowerHoverIndex;
-                        int startIndex = index;
-                        int count = 0;
-                        index++;
-                        while (index < ((ContainerInscriptionTable) this.inventorySlots).getShapeGroupSize(lowerHoverShapeGroup) &&
-                                !(((ContainerInscriptionTable) this.inventorySlots).getShapeGroupPartAt(lowerHoverShapeGroup, index) instanceof SpellShape)) {
-                            count++;
-                            index++;
-                        }
-                        ((ContainerInscriptionTable) this.inventorySlots).removeMultipleRecipePartsFromGroup(lowerHoverShapeGroup, startIndex, count);
-                    } else {
-                        ((ContainerInscriptionTable) this.inventorySlots).removeSingleRecipePartFromGroup(lowerHoverShapeGroup, lowerHoverIndex);
-                    }
-                    // Fix inscription table: Use cached validation result
-                    result = getCachedValidationResult();
-                }
-            }
-        } else {
-            boolean boxClick = false;
-            if (par1 >= searchFieldPosition.iX && par1 <= searchFieldPosition.iX + searchFieldDimensions.iX) {
-                if (par2 >= searchFieldPosition.iY && par2 <= searchFieldPosition.iY + searchFieldDimensions.iY) {
-                    if (par3 == 1 || searchBar.getText().equals(defaultSearchLabel)) {
-                        searchBar.setText("");
-                    }
-                    if (nameBar.getText().equals("")) {
-                        nameBar.setText(defaultNameLabel);
-                    }
-                    boxClick = true;
-                }
-            }
-            if (par1 >= nameFieldPosition.iX && par1 <= nameFieldPosition.iX + nameFieldDimensions.iX) {
-                if (par2 >= nameFieldPosition.iY && par2 <= nameFieldPosition.iY + nameFieldDimensions.iY) {
-                    if (par3 == 1 || nameBar.getText().equals(defaultNameLabel)) {
-                        nameBar.setText("");
-                        ((ContainerInscriptionTable) this.inventorySlots).setSpellName(nameBar.getText());
-                    }
-                    if (searchBar.getText().equals("")) {
-                        searchBar.setText(defaultSearchLabel);
-                    }
-                    boxClick = true;
-                }
-            }
-            if (!boxClick) {
-                if (nameBar.getText().equals("")) {
-                    nameBar.setText(defaultNameLabel);
-                }
-                if (searchBar.getText().equals("")) {
-                    searchBar.setText(defaultSearchLabel);
-                }
-            }
-            searchBar.mouseClicked(par1, par2, par3);
-            nameBar.mouseClicked(par1, par2, par3);
-        }
-    }
-
-    @Override
-    protected void mouseReleased(int x, int y, int action) {
-        super.mouseReleased(x, y, action);
-
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-        x -= l;
-        y -= i1;
-
-        if (action == 0 || action == 1) {
-            if (dragging) {
-                dragging = false;
-                //lower section
-                if (x >= IIconXStart_lower && x <= IIconXStart_lower + 150) {
-                    if (y >= IIconYStart_lower && y <= IIconYStart_lower + 18) {
-                        ((ContainerInscriptionTable) this.inventorySlots).addRecipePart(hoveredItem);
-                        // Fix inscription table: Use cached validation result
-                        result = getCachedValidationResult();
-                    }
-                }
-                //spell stage groups
-                if (!isEBWizMode())
-                for (int i = 0; i < ((ContainerInscriptionTable) this.inventorySlots).getNumStageGroups(); ++i) {
-                    int SGX = shapeGroupX + ((shapeGroupWidth + shapeGroupPadding) * i);
-                    int SGY = shapeGroupY;
-                    if (x >= SGX && x <= SGX + shapeGroupWidth) {
-                        if (y >= SGY && y <= SGY + shapeGroupWidth) {
-                            ((ContainerInscriptionTable) this.inventorySlots).addRecipePartToGroup(i, hoveredItem);
-                            // Fix inscription table: Use cached validation result
-                            result = getCachedValidationResult();
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-//	private void drawDropZones(){
-//
-//		int l = (width - xSize) / 2;
-//		int i1 = (height - ySize) / 2;
-//
-//		drawRectangle(l + IIconXStart_upper, i1 + IIconYStart_upper, 150, 60, 0xFF0000);
-//		drawRectangle(l + IIconXStart_lower, i1 + IIconYStart_lower, 150, 20, 0xFF0000);
-//
-//		int sg = ((ContainerInscriptionTable)this.inventorySlots).getNumStageGroups();
-//		for (int i = 0; i < sg; ++i){
-//			int SGX = l + shapeGroupX + ((shapeGroupWidth + shapeGroupPadding) * i);
-//			int SGY = i1 + shapeGroupY;
-//
-//			drawRectangle(SGX, SGY, shapeGroupWidth, shapeGroupWidth, 0xFF0000);
-//		}
-//	}
-//
-//	private void drawRectangle(int x, int y, int width, int height, int color){
-//		AMGuiHelper.line2d(x, y, x + width, y, this.zLevel, color);
-//		AMGuiHelper.line2d(x + width, y, x + width, y + height, this.zLevel, color);
-//		AMGuiHelper.line2d(x, y + height, x + width, y + height, this.zLevel, color);
-//		AMGuiHelper.line2d(x, y, x, y + height, this.zLevel, color);
-//	}
-
-    @Override
-    protected void mouseClickMove(int mouseX, int mouseY, int button, long timeSinceLastClick) {
-        super.mouseClickMove(mouseX, mouseY, button, timeSinceLastClick);
-        if (scrollBar.dragging) {
-            spellPartScrollOffset = Math.round(scrollBar.getShiftedValue());
-        }
-    }
-
-    @Override
-    public void handleMouseInput() throws IOException {
-        super.handleMouseInput();
-        int mouseWheel = Mouse.getEventDWheel();
-        if (mouseWheel != 0 && scrollBar.enabled) {
-            int direction = mouseWheel > 0 ? -1 : 1;
-            spellPartScrollOffset = Math.max(0, Math.min((int) scrollBar.getMaximum(), spellPartScrollOffset + direction));
-            updateSliderValue();
-        }
-    }
-
-    @Override
-    protected void keyTyped(char par1, int par2) throws IOException {
-        if (searchBar.textboxKeyTyped(par1, par2)) {
-            refreshScrollbar();
-        } else if (nameBar.textboxKeyTyped(par1, par2)) {
-            ((ContainerInscriptionTable) this.inventorySlots).setSpellName(nameBar.getText());
-        } else {
-            super.keyTyped(par1, par2);
-        }
-    }
+    // =====================================================================
+    // State
+    // =====================================================================
 
     private boolean isEBWizMode() {
-        return ((ContainerInscriptionTable) this.inventorySlots).isEBWizMode();
+        return container.isEBWizMode();
     }
 
-    private boolean isEBWizPreserveMode() {
-        return ((ContainerInscriptionTable) this.inventorySlots).isEBWizPreserveMode();
-    }
-
-    private boolean isEBWizPreserveSlotEnabled() {
-        return ArsMagica.config.getEBWizPreserveSpellBook();
+    private boolean isReadOnly() {
+        return container.currentSpellDefIsReadOnly();
     }
 
     private void setNameBarFromEBWizBinding() {
-        String spellName = EBWizardryCompatBootstrap.getEBWizSpellBookDisplayName(
-                this.inventorySlots.getSlot(0).getStack());
+        ItemStack book = container.getSlot(0).getStack();
+        String spellName = EBWizardryCompatBootstrap.getEBWizSpellBookDisplayName(book);
         if (spellName == null || spellName.isEmpty()) {
-            spellName = this.inventorySlots.getSlot(0).getStack().getDisplayName();
+            spellName = book.getDisplayName();
         }
         if (spellName != null && !spellName.isEmpty()) {
             nameBar.setText(spellName);
-            ((ContainerInscriptionTable) this.inventorySlots).setSpellName(spellName);
+            container.setSpellName(spellName);
         }
     }
 
     @Override
     public void updateScreen() {
         super.updateScreen();
+        searchBar.updateCursorCounter();
+        nameBar.updateCursorCounter();
+
         boolean ebwizNow = isEBWizMode();
-        if (ebwizNow && !wasEBWizMode) {
-            setNameBarFromEBWizBinding();
-        }
-        // Refresh validation whenever EBWiz mode changes in either direction.
         if (ebwizNow != wasEBWizMode) {
-            cachedResult = null; // force re-validation
-            result = ((ContainerInscriptionTable) this.inventorySlots).validateCurrentDefinition();
-            cachedResult = result;
+            if (ebwizNow) {
+                setNameBarFromEBWizBinding();
+            }
+            paletteScroll = 0;
+            cachedResult = null;
         }
         wasEBWizMode = ebwizNow;
+        updateControls();
+    }
 
-        // The search text can also change by clicking (clearing it, or restoring the placeholder),
-        // and EBWiz mode changes which parts are listed, so re-size the scrollbar when either changes.
-        refreshScrollbar();
+    /** Refreshes validation, stats, button state and scroll limits. */
+    private void updateControls() {
+        boolean ebwiz = isEBWizMode();
+        // In EBWiz mode the result depends on the slots, not the recipe, so it is never cached.
+        result = ebwiz ? container.validateCurrentDefinition() : getCachedValidationResult();
+        stats = !ebwiz && result.valid && !isRecipeEmpty() ? computeStats() : null;
 
-        // In EBWiz mode the result is always valid; refresh so the button is
-        // never stuck greyed-out from a previous non-EBWiz validation.
-        if (ebwizNow) {
-            result = ((ContainerInscriptionTable) this.inventorySlots).validateCurrentDefinition();
-            cachedResult = result;
-        }
-
-        // Reposition and show/hide the Make Spell button depending on mode
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-        if (ebwizNow) {
-            // Center a wider button inside the shape groups bar area
-            int btnW = 120;
-            int sgTotalW = TileEntityInscriptionTable.getMaxStageGroups() * (shapeGroupWidth + shapeGroupPadding) - shapeGroupPadding;
-            int btnX = l + shapeGroupX + (sgTotalW - btnW) / 2;
-            int btnY = i1 + shapeGroupY + (shapeGroupWidth - 20) / 2;
-            createSpellButton.x = btnX;
-            createSpellButton.y = btnY;
-            createSpellButton.setDimensions(btnW, 20);
+        if (ebwiz) {
+            createSpellButton.x = guiLeft + EBWIZ_MAKE_X;
+            createSpellButton.y = guiTop + EBWIZ_MAKE_Y;
             createSpellButton.visible = true;
+            if (result.valid || usingPlayer.capabilities.isCreativeMode) {
+                createSpellButton.enabled = true;
+            } else {
+                boolean hasBook = container.slotHasStack(0);
+                // In preserve mode the writable-book placeholder must also be present (container slot 1)
+                boolean hasPlaceholder = !container.isEBWizPreserveMode() || container.slotIsBook(1);
+                createSpellButton.enabled = hasBook && hasPlaceholder;
+            }
         } else {
-            // Normal position (left of the slot, inside the GUI, creative only)
-            createSpellButton.x = l + 39;
-            createSpellButton.y = i1 + 72;
-            createSpellButton.setDimensions(60, 20);
+            createSpellButton.x = guiLeft + MAKE_X;
+            createSpellButton.y = guiTop + BUTTON_Y;
             createSpellButton.visible = usingPlayer.capabilities.isCreativeMode;
+            createSpellButton.enabled = result.valid;
         }
+        clearPartsButton.enabled = !isReadOnly() && container.hasRecipeParts();
 
-        // In EBWiz preserve mode, reposition slot 0 so it is centred when alone
-        // and shifts left when the secondary slot is also visible.
-        if (isEBWizPreserveSlotEnabled()) {
-            this.inventorySlots.getSlot(0).xPos = ebwizNow ? 91 : 102;
-        }
+        paletteScroll = clamp(paletteScroll, 0, maxPaletteScroll());
+        recipeScroll = clamp(recipeScroll, 0, maxRecipeScroll());
+        groupScroll = clamp(groupScroll, 0, maxGroupScroll());
+        updateStatus();
     }
 
-    private float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
-    }
-
-    private void updateSliderValue() {
-        float range = scrollBar.getMaximum() - scrollBar.getMinimum();
-        if (range > 0) {
-            // Clamp offset to valid range before calculating slider value
-            float clampedOffset = clamp(spellPartScrollOffset, scrollBar.getMinimum(), scrollBar.getMaximum());
-            scrollBar.setSliderValue((clampedOffset - scrollBar.getMinimum()) / range);
+    private boolean isRecipeEmpty() {
+        if (container.getCurrentRecipeSize() > 0) return false;
+        for (int g = 0; g < container.getNumStageGroups(); g++) {
+            if (container.getShapeGroupSize(g) > 0) return false;
         }
+        return true;
     }
 
-    private int countFilteredSkills(ArrayList<String> skillIds, String filterText, boolean hasFilter) {
-        boolean ebwizMode = isEBWizMode();
-        int count = 0;
-        for (String id : skillIds) {
-            Skill part = Skill.fromName(id);
-            if (part == null || ArsMagicaAPI.getSpellRegistry().getValue(part.getRegistryName()) == null)
-                continue;
-            if (hasFilter && !part.getName().toLowerCase().contains(filterText))
-                continue;
-            if (ebwizMode) {
-                SpellPart spellPart = ArsMagicaAPI.getSpellRegistry().getValue(part.getRegistryName());
-                if (!(spellPart instanceof SpellModifier)) continue;
-                SpellModifier mod = (SpellModifier) spellPart;
-                if (mod instanceof IEBWizExclusive) { /* always count EBWiz-exclusive in EBWiz mode */ }
-                else {
-                    EnumSet<SpellModifiers> aspects = mod.getAspectsModified();
-                    if (!aspects.contains(SpellModifiers.RANGE) && !aspects.contains(SpellModifiers.DURATION)) continue;
-                }
-            } else {
-                SpellPart spellPart = ArsMagicaAPI.getSpellRegistry().getValue(part.getRegistryName());
-                if (spellPart instanceof IEBWizExclusive) continue; // hide EBWiz-exclusive in normal mode
+    @Nullable
+    private SpellRecipeStats computeStats() {
+        List<SpellPart> recipe = new ArrayList<>();
+        for (int i = 0; i < container.getCurrentRecipeSize(); i++) {
+            recipe.add(container.getRecipeItemAt(i));
+        }
+        List<List<SpellPart>> groups = new ArrayList<>();
+        for (int g = 0; g < container.getNumStageGroups(); g++) {
+            List<SpellPart> group = new ArrayList<>();
+            for (int n = 0; n < container.getShapeGroupSize(g); n++) {
+                group.add(container.getShapeGroupPartAt(g, n));
             }
-            count++;
+            groups.add(group);
         }
-        return count;
+        try {
+            return SpellRecipeStats.compute(recipe, groups, usingPlayer);
+        } catch (RuntimeException e) {
+            // A part with broken cost data must not take the whole screen down.
+            ArsMagica.LOGGER.warn("Could not work out spell stats on the Inscription Table", e);
+            return null;
+        }
     }
 
-    private void refreshScrollbar() {
-        String filter = searchBar.getText();
-        boolean ebwizMode = isEBWizMode();
-        if (filter.equals(scrollbarFilter) && ebwizMode == scrollbarEBWizMode)
+    private void updateStatus() {
+        statusLines.clear();
+        statusTooltip.clear();
+        String body;
+        if (isEBWizMode()) {
+            statusKind = StatusKind.NEUTRAL;
+            statusHeader = I18n.format("am2.gui.status.ebwiz");
+            boolean needsBook = !usingPlayer.capabilities.isCreativeMode && container.isEBWizPreserveMode() && !container.slotIsBook(1);
+            body = I18n.format(needsBook ? "am2.gui.status.ebwizNeedBook" : "am2.gui.status.ebwizHint");
+        } else if (isRecipeEmpty()) {
+            statusKind = StatusKind.NEUTRAL;
+            statusHeader = I18n.format("am2.gui.status.empty");
+            body = I18n.format("am2.gui.status.emptyHint");
+        } else if (!result.valid) {
+            statusKind = StatusKind.ERROR;
+            statusHeader = I18n.format("am2.gui.status.invalid");
+            body = result.message;
+        } else {
+            statusKind = StatusKind.OK;
+            boolean bookIn = container.slotIsBook(0);
+            statusHeader = I18n.format(bookIn ? "am2.gui.status.readyBook" : "am2.gui.status.ready");
+            if (bookIn) {
+                statusTooltip.addAll(fontRenderer.listFormattedStringToWidth(I18n.format("am2.gui.bookOut"), 200));
+            }
+            if (stats != null) {
+                statusLines.add(formatMana(stats));
+                statusLines.add(I18n.format("am2.gui.status.burnout", formatRange(stats.burnoutMin, stats.burnoutMax)));
+                statusLines.add(I18n.format("am2.gui.status.affinity", stats.mainAffinity != null
+                        ? stats.mainAffinity.getLocalizedName() : I18n.format("am2.gui.status.affinityNone")));
+                if (!stats.affinityShares.isEmpty()) {
+                    if (!statusTooltip.isEmpty()) statusTooltip.add("");
+                    statusTooltip.add(I18n.format("am2.gui.status.affinities"));
+                    for (java.util.Map.Entry<am2.api.affinity.Affinity, Float> share : stats.affinityShares.entrySet()) {
+                        statusTooltip.add(String.format(Locale.ROOT, "\u00a77%s: %d%%", share.getKey().getLocalizedName(), Math.round(share.getValue() * 100)));
+                    }
+                }
+            }
             return;
-        scrollbarFilter = filter;
-        scrollbarEBWizMode = ebwizMode;
-        recalculateScrollbar();
+        }
+        List<String> wrapped = fontRenderer.listFormattedStringToWidth(body == null ? "" : body, STATUS_W - 10);
+        if (wrapped.size() > STATUS_LINES) {
+            statusTooltip.addAll(fontRenderer.listFormattedStringToWidth(body, 200));
+            wrapped = new ArrayList<>(wrapped.subList(0, STATUS_LINES));
+            String last = wrapped.get(STATUS_LINES - 1);
+            wrapped.set(STATUS_LINES - 1, fontRenderer.trimStringToWidth(last, STATUS_W - 10 - fontRenderer.getStringWidth("...")) + "...");
+        }
+        statusLines.addAll(wrapped);
     }
 
-    private void recalculateScrollbar() {
-        String filterText = searchBar.getText().toLowerCase();
-        boolean hasFilter = !filterText.isEmpty() && !filterText.equals(defaultSearchLabel.toLowerCase());
+    private static String formatMana(SpellRecipeStats s) {
+        String mana = formatRange(s.manaMin, s.manaMax);
+        boolean sameAsBase = Math.abs(s.manaMin - s.baseManaMin) < 0.05f && Math.abs(s.manaMax - s.baseManaMax) < 0.05f;
+        return sameAsBase
+                ? I18n.format("am2.gui.status.mana", mana)
+                : I18n.format("am2.gui.status.manaBase", mana, formatRange(s.baseManaMin, s.baseManaMax));
+    }
 
-        int filteredCount;
+    private static String formatRange(float min, float max) {
+        return Math.abs(max - min) < 0.05f ? formatNumber(min) : formatNumber(min) + "-" + formatNumber(max);
+    }
+
+    private static String formatNumber(float value) {
+        return value < 10 ? String.format(Locale.ROOT, "%.1f", value) : String.valueOf(Math.round(value));
+    }
+
+    private ValidationResult getCachedValidationResult() {
+        int hash = container.getCurrentRecipeSize();
+        for (int i = 0; i < container.getCurrentRecipeSize(); i++) {
+            SpellPart part = container.getRecipeItemAt(i);
+            hash = hash * 31 + (part != null ? part.hashCode() : 0);
+        }
+        hash = hash * 31 + container.getNumStageGroups();
+        for (int g = 0; g < container.getNumStageGroups(); g++) {
+            hash = hash * 31 + container.getShapeGroupSize(g);
+            for (int n = 0; n < container.getShapeGroupSize(g); n++) {
+                SpellPart part = container.getShapeGroupPartAt(g, n);
+                hash = hash * 31 + (part != null ? part.hashCode() : 0);
+            }
+        }
+        if (cachedResult == null || lastRecipeHash != hash) {
+            cachedResult = container.validateCurrentDefinition();
+            lastRecipeHash = hash;
+        }
+        return cachedResult;
+    }
+
+    // =====================================================================
+    // Palette contents
+    // =====================================================================
+
+    private List<SpellPart> paletteParts() {
+        List<SpellPart> parts = new ArrayList<>();
+        boolean ebwiz = isEBWizMode();
+        String search = searchBar.getText().trim().toLowerCase(Locale.ROOT);
+        if (!ebwiz && (filter == Filter.ALL || filter == Filter.SHAPES)) addParts(parts, knownShapes, search, false);
+        if (!ebwiz && (filter == Filter.ALL || filter == Filter.COMPONENTS)) addParts(parts, knownComponents, search, false);
+        if (ebwiz || filter == Filter.ALL || filter == Filter.MODIFIERS) addParts(parts, knownModifiers, search, ebwiz);
+        return parts;
+    }
+
+    private static void addParts(List<SpellPart> out, List<String> ids, String search, boolean ebwiz) {
+        for (String id : ids) {
+            Skill skill = Skill.fromName(id);
+            if (skill == null) continue;
+            SpellPart part = ArsMagicaAPI.getSpellRegistry().getValue(skill.getRegistryName());
+            // "None" is the placeholder for missing parts, never something a player can place.
+            if (part == null || part instanceof MissingShape || part instanceof MissingModifier) continue;
+            if (ebwiz ? !isEBWizUsable(part) : part instanceof IEBWizExclusive) continue;
+            if (!search.isEmpty() && !skill.getName().toLowerCase(Locale.ROOT).contains(search)) continue;
+            out.add(part);
+        }
+    }
+
+    /** In EBWiz mode only range and duration modifiers (and EBWiz-only ones) can be used. */
+    private static boolean isEBWizUsable(SpellPart part) {
+        if (!(part instanceof SpellModifier)) return false;
+        if (part instanceof IEBWizExclusive) return true;
+        EnumSet<SpellModifiers> aspects = ((SpellModifier) part).getAspectsModified();
+        return aspects.contains(SpellModifiers.RANGE) || aspects.contains(SpellModifiers.DURATION);
+    }
+
+    private boolean isValidAddition(SpellPart part) {
         if (isEBWizMode()) {
-            filteredCount = countFilteredSkills(knownModifiers, filterText, hasFilter);
-        } else {
-            filteredCount = countFilteredSkills(knownShapes, filterText, hasFilter)
-                    + countFilteredSkills(knownComponents, filterText, hasFilter)
-                    + countFilteredSkills(knownModifiers, filterText, hasFilter);
+            return isEBWizUsable(part) && container.modifierCanBeAdded((SpellModifier) part);
         }
-
-        int totalRows = (filteredCount + ICONS_PER_ROW - 1) / ICONS_PER_ROW;
-        int scrollableRows = Math.max(0, totalRows - VISIBLE_ROWS);
-
-        scrollBar.setMaximum(scrollableRows);
-        scrollBar.enabled = scrollableRows > 0;
-        scrollBar.visible = scrollableRows > 0;
-
-        // Always clamp the offset to the new valid range
-        if (spellPartScrollOffset > scrollableRows) {
-            spellPartScrollOffset = scrollableRows;
-        }
-
-        // Force update the slider position after filter change
-        updateSliderValue();
-
-        // If scrolling is disabled, reset to top
-        if (!scrollBar.enabled) {
-            spellPartScrollOffset = 0;
-            scrollBar.setSliderValue(0);
-        }
-    }
-
-    @Override
-    protected void drawGuiContainerBackgroundLayer(float f, int i, int j) {
-        mc.renderEngine.bindTexture(background);
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-        drawTexturedModalRect(l, i1, 0, 0, xSize, 165);
-        drawTexturedModalRect(l + 22, i1 + 165, 0, 165, 176, 87);
-
-
-        if (!isEBWizMode()) {
-            int offsetX = l + shapeGroupX;
-            for (int sg = 0; sg < TileEntityInscriptionTable.getMaxStageGroups(); ++sg) {
-                if (sg >= ((ContainerInscriptionTable) this.inventorySlots).getNumStageGroups())
-                    GL11.glColor3f(0.5f, 0.5f, 0.5f);
-                drawTexturedModalRect(offsetX + (sg * (shapeGroupWidth + shapeGroupPadding)), i1 + shapeGroupY, 176, 165, 37, 37);
-            }
-        }
-
-        GL11.glColor3f(1f, 1f, 1f);
-
-        if (isEBWizPreserveSlotEnabled()) {
-            if (isEBWizMode()) {
-                // Two centred slots: primary shifted left, secondary to its right.
-                drawTexturedModalRect(l + 90,  i1 + 73, 220, 0, 18, 18);
-                drawTexturedModalRect(l + 112, i1 + 73, 220, 0, 18, 18);
-            } else {
-                // Only the primary slot, centred at the normal position.
-                drawTexturedModalRect(l + 101, i1 + 73, 220, 0, 18, 18);
-            }
-        } else {
-            drawTexturedModalRect(l + 101, i1 + 73, 220, 0, 18, 18);
-        }
-
-        // Draw scrollbar rail background
-        if (scrollBar != null && scrollBar.enabled) {
-            int scrollX = l + 188;
-            int scrollY = i1 + IIconYStart_upper;
-            // Draw a darker shaded background for the scrollbar rail
-            drawRect(scrollX, scrollY, scrollX + 12, scrollY + 50, 0xAA000000);
-        }
-
-        lastMouseX = i - l;
-        lastMouseY = j - i1;
-    }
-
-    @Override
-    protected void drawGuiContainerForegroundLayer(int par1, int par2) {
-        super.drawGuiContainerForegroundLayer(par1, par2);
-
-        ArrayList<String> label = new ArrayList<String>();
-
-        int l = (width - xSize) / 2;
-        int i1 = (height - ySize) / 2;
-
-        this.zLevel = 0.0F;
-
-        GL11.glEnable(GL11.GL_ALPHA_TEST);
-
-        drawBookIcon();
-        drawWritableBookSlotHint();
-        boolean hovering = false;
-        if (drawAvailableParts(label)) {
-            hovering = true;
-            lowerHover = false;
-        }
-        if (drawCurrentRecipe(label, l, i1)) {
-            hovering = true;
-            lowerHover = true;
-        }
-        searchBar.drawTextBox();
-        nameBar.drawTextBox();
-
-        if (result.valid) {
-            if (((ContainerInscriptionTable) this.inventorySlots).slotHasStack(0)) {
-                if (((ContainerInscriptionTable) this.inventorySlots).slotIsBook(0)) {
-                    Minecraft.getMinecraft().fontRenderer.drawSplitString(I18n.format("am2.gui.bookOut"), 225, 5, 100, 0xFF7700);
-                } else if (!isEBWizMode()) {
-                    resetSpellButton.visible = true;
-                } else {
-                    resetSpellButton.visible = false;
-                }
-
-            } else {
-                resetSpellButton.visible = false;
-            }
-            createSpellButton.enabled = true;
-        } else {
-            if (((ContainerInscriptionTable) this.inventorySlots).slotHasStack(0) && !((ContainerInscriptionTable) this.inventorySlots).slotIsBook(0) && !isEBWizMode()) {
-                resetSpellButton.visible = true;
-            } else {
-                resetSpellButton.visible = false;
-            }
-            Minecraft.getMinecraft().fontRenderer.drawSplitString(result.message, 225, 5, 100, 0xFF7700);
-            // In EBWiz mode the recipe is empty by design.
-            // Creative: always enabled when in EBWiz mode.
-            // Survival: enabled only when all required items are present.
-            if (isEBWizMode()) {
-                if (usingPlayer.capabilities.isCreativeMode) {
-                    createSpellButton.enabled = true;
-                } else {
-                    ContainerInscriptionTable cont = (ContainerInscriptionTable) this.inventorySlots;
-                    boolean hasBook = cont.slotHasStack(0);
-                    // In preserve mode the writable-book placeholder must also be present (container slot 1)
-                    boolean hasPlaceholder = !isEBWizPreserveMode() || cont.slotIsBook(1);
-                    createSpellButton.enabled = hasBook && hasPlaceholder;
-                }
-            } else {
-                createSpellButton.enabled = false;
-            }
-        }
-
-        if (!dragging) {
-            if (hovering) {
-                drawHoveringText(label, lastMouseX, lastMouseY, Minecraft.getMinecraft().fontRenderer);
-            } else {
-                hoveredItem = null;
-                hoveredIcon = null;
-            }
-        } else {
-            GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-            drawDraggedItem();
-        }
-
-    }
-
-    private void drawBookIcon() {
-        // Don't draw the ghost if something is already in the slot.
-        if (this.inventorySlots.getSlot(0).getHasStack()) return;
-
-        int bookX = this.inventorySlots.getSlot(0).xPos;
-        int bookY = this.inventorySlots.getSlot(0).yPos;
-
-        TextureAtlasSprite icon = Minecraft.getMinecraft().getRenderItem().getItemModelMesher().getParticleIcon(Items.WRITABLE_BOOK);
-
-        if (AMGuiHelper.instance.getFastTicker() < 20)
-            GL11.glColor4f(1.0f, 1.0f, 1.0f, 0.4f);
-        else
-            GL11.glColor4f(1.0f, 1.0f, 1.0f, 0.7f);
-        AMGuiHelper.DrawIconAtXY(icon, bookX, bookY, this.zLevel, 16, 16, true);
-        GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-    }
-
-    /**
-     * When the EBWiz preserve-book feature is active, draws a ghost writable-book
-     * icon over the secondary slot to hint that a writable book should be placed there.
-     * Only drawn when the slot is empty and the table is in EBWiz mode.
-     */
-    private void drawWritableBookSlotHint() {
-        if (!isEBWizPreserveSlotEnabled()) return;
-        if (!isEBWizMode()) return;
-        // The secondary slot (inventorySlots index 1) holds the writable book in preserve mode.
-        if (this.inventorySlots.getSlot(1).getHasStack()) return;
-
-        int slotX = this.inventorySlots.getSlot(1).xPos;
-        int slotY = this.inventorySlots.getSlot(1).yPos;
-
-        TextureAtlasSprite icon = Minecraft.getMinecraft().getRenderItem().getItemModelMesher().getParticleIcon(Items.WRITABLE_BOOK);
-        float alpha = AMGuiHelper.instance.getFastTicker() < 20 ? 0.4f : 0.7f;
-        GL11.glColor4f(1.0f, 1.0f, 1.0f, alpha);
-        AMGuiHelper.DrawIconAtXY(icon, slotX, slotY, this.zLevel, 16, 16, true);
-        GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-    }
-
-    private boolean drawCurrentRecipe(ArrayList<String> labelText, int l, int i1) {
-
-        iconX = IIconXStart_lower;
-        iconY = IIconYStart_lower;
-
-        boolean hovering = false;
-        int index = 0;
-
-        //main recipe
-        for (int i = 0; i < ((ContainerInscriptionTable) this.inventorySlots).getCurrentRecipeSize(); ++i) {
-            SpellPart part = ((ContainerInscriptionTable) this.inventorySlots).getRecipeItemAt(i);
-            if (part == new MissingShape())
-                continue;
-            String name = SpellRegistryHelper.getSkillFromPart(part).getName();
-
-            if (drawIcon(part, false)) {
-                labelText.add(name);
-                hovering = true;
-                lowerHoverIndex = index;
-                lowerHoverShapeGroup = -1;
-            }
-            index++;
-        }
-
-        //shape groups
-        if (!isEBWizMode())
-        for (int i = 0; i < ((ContainerInscriptionTable) this.inventorySlots).getNumStageGroups(); ++i) {
-            for (int n = 0; n < ((ContainerInscriptionTable) this.inventorySlots).getShapeGroupSize(i); ++n) {
-                SpellPart part = ((ContainerInscriptionTable) this.inventorySlots).getShapeGroupPartAt(i, n);
-                String name = SpellRegistryHelper.getSkillFromPart(part).getName();
-
-                int SGX = shapeGroupX + ((shapeGroupWidth + shapeGroupPadding) * i) + 1;
-                int SGY = shapeGroupY;
-
-                iconX = SGX + (n % 2) * IIconStep;
-                iconY = SGY + (int) Math.floor(n / 2) * IIconStep;
-
-                if (drawIcon(part, false)) {
-                    labelText.add(name);
-                    hovering = true;
-                    lowerHoverIndex = n;
-                    lowerHoverShapeGroup = i;
-                }
-            }
-        }
-        return hovering;
-    }
-
-    private boolean drawAvailableParts(ArrayList<String> labelText) {
-
-        iconX = IIconXStart_upper;
-        iconY = IIconYStart_upper - (spellPartScrollOffset * IIconStep);
-
-        boolean b = drawPartIcons(labelText);
-
-        return b;
-    }
-
-    private boolean drawPartIcons(ArrayList<String> labelText) {
-        boolean hovering = false;
-        boolean ebwizMode = isEBWizMode();
-        if (!ebwizMode) {
-            hovering |= drawIconSet(knownShapes, labelText);
-            hovering |= drawIconSet(knownComponents, labelText);
-        }
-        hovering |= drawIconSet(knownModifiers, labelText);
-        return hovering;
-    }
-
-    private boolean drawIconSet(ArrayList<String> ids, ArrayList<String> labelText) {
-        boolean hovering = false;
-        boolean ebwizMode = isEBWizMode();
-        for (String i : ids) {
-            Skill part = Skill.fromName(i);
-
-            if (part == null || ArsMagicaAPI.getSpellRegistry().getValue(part.getRegistryName()) == null)// && SkillTreeManager.instance.isSkillDisabled(part))
-                continue;
-
-            SpellPart spellPart = ArsMagicaAPI.getSpellRegistry().getValue(part.getRegistryName());
-
-            // EBWiz mode filtering
-            if (ebwizMode) {
-                if (!(spellPart instanceof SpellModifier)) continue;
-                SpellModifier mod = (SpellModifier) spellPart;
-                if (!(mod instanceof IEBWizExclusive)) {
-                    EnumSet<SpellModifiers> aspects = mod.getAspectsModified();
-                    if (!aspects.contains(SpellModifiers.RANGE) && !aspects.contains(SpellModifiers.DURATION)) continue;
-                }
-            } else {
-                // Normal mode: hide EBWiz-exclusive modifiers
-                if (spellPart instanceof IEBWizExclusive) continue;
-            }
-
-            String name = part.getName();
-
-            String filterText = searchBar.getText().toLowerCase();
-            if (!filterText.isEmpty() && !filterText.equals(defaultSearchLabel.toLowerCase()) && !name.toLowerCase().contains(filterText)) {
-                continue;
-            }
-
-            // Skip rendering icons that are outside the visible area but continue iterating
-            if (iconY < IIconYStart_upper || iconY > IIconMaxY_upper) {
-                // Still need to advance position for proper layout
-                iconX += IIconStep;
-                if (iconX >= 175) {
-                    iconX = IIconXStart_upper;
-                    iconY += 17;
-                }
-                continue;
-            }
-
-            if (drawIcon(spellPart)) {
-                hovering = true;
-                labelText.add(name);
-            }
-        }
-        return hovering;
-    }
-
-    private boolean spellPartIsValidAddition(SpellPart part) {
-        if (isEBWizMode()) {
-            if (!(part instanceof SpellModifier)) return false;
-            SpellModifier mod = (SpellModifier) part;
-            if (mod instanceof IEBWizExclusive) return ((ContainerInscriptionTable) this.inventorySlots).modifierCanBeAdded(mod);
-            EnumSet<SpellModifiers> aspects = mod.getAspectsModified();
-            if (aspects.contains(SpellModifiers.RANGE) || aspects.contains(SpellModifiers.DURATION))
-                return ((ContainerInscriptionTable) this.inventorySlots).modifierCanBeAdded(mod);
-            return false;
-        }
-        // Normal mode: EBWiz-exclusive modifiers can't be added
         if (part instanceof IEBWizExclusive) return false;
         boolean hasShape = false;
-        for (int i = 0; i < ((ContainerInscriptionTable) this.inventorySlots).getNumStageGroups(); ++i) {
-            for (int n = 0; n < ((ContainerInscriptionTable) this.inventorySlots).getShapeGroupSize(i); ++n) {
-                SpellPart groupPart = ((ContainerInscriptionTable) this.inventorySlots).getShapeGroupPartAt(i, n);
-                if (groupPart instanceof SpellShape) {
+        for (int g = 0; g < container.getNumStageGroups() && !hasShape; ++g) {
+            for (int n = 0; n < container.getShapeGroupSize(g); ++n) {
+                if (container.getShapeGroupPartAt(g, n) instanceof SpellShape) {
                     hasShape = true;
                     break;
                 }
             }
         }
-        if (!hasShape && !(part instanceof SpellShape))
-            return false;
-        if (part instanceof SpellShape && ((ContainerInscriptionTable) this.inventorySlots).shapeIsAlreadyUsed(part))
-            return false;
+        if (!hasShape && !(part instanceof SpellShape)) return false;
+        if (part instanceof SpellShape && container.shapeIsAlreadyUsed(part)) return false;
         if (part instanceof SpellComponent) {
-            int index = ((ContainerInscriptionTable) this.inventorySlots).getCurrentRecipeSize() - 1;
-            while (index >= 0 && !(((ContainerInscriptionTable) this.inventorySlots).getRecipeItemAt(index) instanceof SpellShape)) {
-                SpellPart curPart = ((ContainerInscriptionTable) this.inventorySlots).getRecipeItemAt(index--);
-                if (curPart instanceof SpellComponent && SpellRegistryHelper.getSkillFromPart(curPart).getID() == SpellRegistryHelper.getSkillFromPart(part).getID()) {
+            int index = container.getCurrentRecipeSize() - 1;
+            while (index >= 0 && !(container.getRecipeItemAt(index) instanceof SpellShape)) {
+                SpellPart current = container.getRecipeItemAt(index--);
+                if (current instanceof SpellComponent && SpellRegistryHelper.getSkillFromPart(current).getID().equals(SpellRegistryHelper.getSkillFromPart(part).getID())) {
                     return false;
                 }
             }
         }
         if (part instanceof SpellModifier) {
-            return ((ContainerInscriptionTable) this.inventorySlots).modifierCanBeAdded((SpellModifier) part);
+            return container.modifierCanBeAdded((SpellModifier) part);
         }
         return true;
     }
 
-    private boolean drawIcon(SpellPart part) {
-        return drawIcon(part, true);
+    /** Parts per palette row: four in the grid, one in the list. */
+    private static int paletteColumns() {
+        return listView ? 1 : GRID_COLS;
     }
 
-    private boolean drawIcon(SpellPart part, boolean allowDarken) {
-
-        boolean hovering = false;
-        TextureAtlasSprite shapeIcon = SpellIconManager.INSTANCE.getSprite(SpellRegistryHelper.getSkillFromPart(part).getID());
-
-        if (shapeIcon == null)
-            return false;
-
-        if (!currentSpellDefIsReadOnly()) {
-            if (!spellPartIsValidAddition(part) && allowDarken) {
-                GL11.glColor3f(0.3f, 0.3f, 0.3f);
-            } else {
-                GL11.glColor3f(1.0f, 1.0f, 1.0f);
-            }
-        } else {
-            GL11.glColor3f(1.0f, 0.7f, 0.7f);
-        }
-
-        AMGuiHelper.DrawIconAtXY(shapeIcon, iconX, iconY, this.zLevel, 16, 16, false);
-
-        if (!dragging) {
-            if (lastMouseX > iconX && lastMouseX < iconX + 16) {
-                if (lastMouseY > iconY && lastMouseY < iconY + 16) {
-                    hoveredItem = part;
-                    hoveredIcon = shapeIcon;
-                    hovering = true;
-                }
-            }
-        }
-
-        iconX += IIconStep;
-        if (iconX >= 175) {
-            iconX = IIconXStart_upper;
-            iconY += 17;
-        }
-
-        return hovering;
+    private int paletteRows(int partCount) {
+        return (partCount + paletteColumns() - 1) / paletteColumns();
     }
 
-    private void drawDraggedItem() {
-        AMGuiHelper.DrawIconAtXY(hoveredIcon, lastMouseX - 8, lastMouseY - 8, this.zLevel, 16, 16, false);
+    private int maxPaletteScroll() {
+        return Math.max(0, paletteRows(paletteParts().size()) - GRID_ROWS);
+    }
+
+    private int maxRecipeSize() {
+        return Math.max(0, ArsMagica.config.getMaxRecipeSize());
+    }
+
+    private int maxRecipeScroll() {
+        int rows = (maxRecipeSize() + RECIPE_COLS - 1) / RECIPE_COLS;
+        return Math.max(0, rows - RECIPE_ROWS);
+    }
+
+    private int maxGroups() {
+        return Math.max(0, TileEntityInscriptionTable.getMaxStageGroups());
+    }
+
+    private int maxGroupScroll() {
+        return Math.max(0, maxGroups() - VISIBLE_GROUPS);
+    }
+
+    // =====================================================================
+    // Hit tests (coordinates relative to the GUI)
+    // =====================================================================
+
+    private static boolean inRect(int x, int y, int rx, int ry, int rw, int rh) {
+        return x >= rx && x < rx + rw && y >= ry && y < ry + rh;
+    }
+
+    /** Index into {@link #paletteParts()} under the mouse, or -1. */
+    private int paletteIndexAt(int x, int y, int partCount) {
+        if (!inRect(x, y, GRID_X, GRID_Y, GRID_COLS * STEP, GRID_ROWS * STEP)) return -1;
+        int col = listView ? 0 : (x - GRID_X) / STEP;
+        int row = (y - GRID_Y) / STEP + paletteScroll;
+        int index = row * paletteColumns() + col;
+        return index < partCount ? index : -1;
+    }
+
+    /** Main recipe slot index under the mouse (may be past the current recipe), or -1. */
+    private int recipeSlotAt(int x, int y) {
+        if (!inRect(x, y, RECIPE_SLOT_X, RECIPE_SLOT_Y, RECIPE_COLS * STEP, RECIPE_ROWS * STEP)) return -1;
+        int col = (x - RECIPE_SLOT_X) / STEP;
+        int row = (y - RECIPE_SLOT_Y) / STEP + recipeScroll;
+        int index = row * RECIPE_COLS + col;
+        return index < maxRecipeSize() ? index : -1;
+    }
+
+    /** Shape group whose box is under the mouse, or -1. */
+    private int groupAt(int x, int y) {
+        if (isEBWizMode()) return -1;
+        for (int i = 0; i < VISIBLE_GROUPS; i++) {
+            int g = groupScroll + i;
+            if (g >= maxGroups()) break;
+            if (inRect(x, y, GROUP_X + i * GROUP_PITCH, GROUP_Y, GROUP_W, GROUP_H)) return g;
+        }
+        return -1;
+    }
+
+    /** Slot (0..3) inside {@code group}'s box under the mouse, or -1. */
+    private int groupSlotAt(int x, int y, int group) {
+        int boxX = GROUP_X + (group - groupScroll) * GROUP_PITCH;
+        for (int n = 0; n < GROUP_SLOTS; n++) {
+            if (inRect(x, y, boxX + GROUP_SLOT_DX + (n % 2) * STEP, GROUP_Y + GROUP_SLOT_DY + (n / 2) * STEP, STEP, STEP)) return n;
+        }
+        return -1;
+    }
+
+    // =====================================================================
+    // Drawing
+    // =====================================================================
+
+    private void blit(int x, int y, int u, int v, int w, int h) {
+        drawModalRectWithCustomSizedTexture(x, y, u, v, w, h, TEX_SIZE, TEX_SIZE);
     }
 
     @Override
-    protected void drawHoveringText(List<String> par1List, int par2, int par3, FontRenderer font) {
-        if (!par1List.isEmpty()) {
-            GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-            RenderHelper.disableStandardItemLighting();
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glDisable(GL11.GL_DEPTH_TEST);
-            int k = 0;
-            Iterator<String> iterator = par1List.iterator();
+    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        drawDefaultBackground();
+        relMouseX = mouseX - guiLeft;
+        relMouseY = mouseY - guiTop;
+        tooltip.clear();
+        super.drawScreen(mouseX, mouseY, partialTicks);
 
-            while (iterator.hasNext()) {
-                String s = (String) iterator.next();
-                int l = font.getStringWidth(s);
+        if (draggedPart != null) {
+            GlStateManager.disableDepth();
+            GlStateManager.color(1f, 1f, 1f, 1f);
+            AMGuiHelper.DrawIconAtXY(iconFor(draggedPart), mouseX - 8, mouseY - 8, 300f, 16, 16, false);
+            GlStateManager.enableDepth();
+        } else if (!tooltip.isEmpty()) {
+            drawHoveringText(tooltip, mouseX, mouseY);
+        }
+        renderHoveredToolTip(mouseX, mouseY);
+    }
 
-                if (l > k) {
-                    k = l;
+    @Override
+    protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+        GlStateManager.color(1f, 1f, 1f, 1f);
+        mc.getTextureManager().bindTexture(TEXTURE);
+        int l = guiLeft, t = guiTop;
+        boolean ebwiz = isEBWizMode();
+
+        blit(l, t, 0, 0, DESK_W, DESK_H);
+        blit(l + INV_X, t + INV_Y, U_INV, V_INV, INV_W, INV_H);
+        if (ebwiz) {
+            blit(l + BOOK_X, t + BOOK_Y, U_EBWIZ_BOOK, V_EBWIZ_BOOK, BOOK_W, BOOK_H);
+        }
+
+        // Palette tabs and scrollbar
+        if (!ebwiz) {
+            for (Filter f : Filter.values()) {
+                blit(l + TAB_X, t + TAB_Y + f.ordinal() * TAB_PITCH, f == filter ? U_TAB_SELECTED : U_TAB, V_TAB, TAB_SIZE, TAB_SIZE);
+            }
+        }
+        blit(l + TAB_X, t + VIEW_TAB_Y, listView ? U_TAB_SELECTED : U_TAB, V_TAB, TAB_SIZE, TAB_SIZE);
+        int maxScroll = maxPaletteScroll();
+        int thumbY = SCROLL_Y + (maxScroll == 0 ? 0 : (SCROLL_H - THUMB_H) * paletteScroll / maxScroll);
+        blit(l + SCROLL_X, t + thumbY, maxScroll > 0 ? U_THUMB : U_THUMB_OFF, V_THUMB, SCROLL_W, THUMB_H);
+
+        // Status box
+        blit(l + STATUS_X, t + STATUS_Y, statusKind.u, statusKind.v, STATUS_W, STATUS_H);
+        blit(l + STATUS_X + 3, t + STATUS_Y + 2, statusKind.iconU, V_STATUS_ICON, STATUS_ICON_SIZE, STATUS_ICON_SIZE);
+
+        if (ebwiz) {
+            blit(l + EBWIZ_PANEL_X, t + EBWIZ_PANEL_Y, U_EBWIZ_PANEL, V_EBWIZ_PANEL, EBWIZ_PANEL_W, EBWIZ_PANEL_H);
+            if (container.isEBWizPreserveMode()) {
+                blit(l + EBWIZ_SLOT_X - 1, t + EBWIZ_SLOT_Y - 1, U_VANILLA_SLOT, V_SLOT, STEP, STEP);
+            }
+        } else {
+            // Shape groups
+            for (int i = 0; i < VISIBLE_GROUPS; i++) {
+                int g = groupScroll + i;
+                if (g >= maxGroups()) break;
+                int boxX = l + GROUP_X + i * GROUP_PITCH;
+                boolean locked = g >= container.getNumStageGroups();
+                blit(boxX, t + GROUP_Y, U_GROUP, locked ? V_GROUP_LOCKED : V_GROUP, GROUP_W, GROUP_H);
+                if (locked) {
+                    blit(boxX + GROUP_SLOT_DX + STEP - LOCK_W / 2, t + GROUP_Y + (GROUP_H - LOCK_H) / 2, U_LOCK, V_LOCK, LOCK_W, LOCK_H);
+                } else {
+                    for (int n = 0; n < GROUP_SLOTS; n++) {
+                        blit(boxX + GROUP_SLOT_DX + (n % 2) * STEP, t + GROUP_Y + GROUP_SLOT_DY + (n / 2) * STEP, U_PARCH_SLOT, V_SLOT, STEP, STEP);
+                    }
                 }
             }
-
-            int i1 = par2 + 12;
-            int j1 = par3 - 12;
-            int k1 = 8;
-
-            if (par1List.size() > 1) {
-                k1 += 2 + (par1List.size() - 1) * 10;
+            if (maxGroupScroll() > 0) {
+                blit(l + GROUP_LEFT_X, t + GROUP_ARROW_Y, U_ARROW_LEFT, V_ARROW, ARROW_SIZE, ARROW_SIZE);
+                blit(l + GROUP_RIGHT_X, t + GROUP_ARROW_Y, U_ARROW_RIGHT, V_ARROW, ARROW_SIZE, ARROW_SIZE);
             }
+        }
 
-            if (i1 + k > this.width) {
-                i1 -= 28 + k;
+        // Main recipe
+        blit(l + RECIPE_X, t + RECIPE_Y, U_RECIPE, V_RECIPE, RECIPE_W, RECIPE_H);
+        for (int r = 0; r < RECIPE_ROWS; r++) {
+            for (int c = 0; c < RECIPE_COLS; c++) {
+                if ((recipeScroll + r) * RECIPE_COLS + c >= maxRecipeSize()) continue;
+                blit(l + RECIPE_SLOT_X + c * STEP, t + RECIPE_SLOT_Y + r * STEP, U_STONE_SLOT, V_STONE_SLOT, STEP, STEP);
             }
-
-            if (j1 + k1 + 6 > this.height) {
-                j1 = this.height - k1 - 6;
-            }
-
-            this.zLevel = 300.0F;
-            int l1 = -267386864;
-            this.drawGradientRect(i1 - 3, j1 - 4, i1 + k + 3, j1 - 3, l1, l1);
-            this.drawGradientRect(i1 - 3, j1 + k1 + 3, i1 + k + 3, j1 + k1 + 4, l1, l1);
-            this.drawGradientRect(i1 - 3, j1 - 3, i1 + k + 3, j1 + k1 + 3, l1, l1);
-            this.drawGradientRect(i1 - 4, j1 - 3, i1 - 3, j1 + k1 + 3, l1, l1);
-            this.drawGradientRect(i1 + k + 3, j1 - 3, i1 + k + 4, j1 + k1 + 3, l1, l1);
-            int i2 = 1347420415;
-            int j2 = (i2 & 16711422) >> 1 | i2 & -16777216;
-            this.drawGradientRect(i1 - 3, j1 - 3 + 1, i1 - 3 + 1, j1 + k1 + 3 - 1, i2, j2);
-            this.drawGradientRect(i1 + k + 2, j1 - 3 + 1, i1 + k + 3, j1 + k1 + 3 - 1, i2, j2);
-            this.drawGradientRect(i1 - 3, j1 - 3, i1 + k + 3, j1 - 3 + 1, i2, i2);
-            this.drawGradientRect(i1 - 3, j1 + k1 + 2, i1 + k + 3, j1 + k1 + 3, j2, j2);
-
-            for (int k2 = 0; k2 < par1List.size(); ++k2) {
-                String s1 = (String) par1List.get(k2);
-                font.drawStringWithShadow(s1, i1, j1, -1);
-
-                if (k2 == 0) {
-                    j1 += 2;
-                }
-
-                j1 += 10;
-            }
-
-            this.zLevel = 0.0F;
-            GL11.glEnable(GL11.GL_LIGHTING);
-            GL11.glEnable(GL11.GL_DEPTH_TEST);
-            RenderHelper.enableStandardItemLighting();
-            GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        }
+        if (maxRecipeScroll() > 0) {
+            blit(l + RECIPE_ARROW_X, t + RECIPE_UP_Y, U_ARROW_UP, V_ARROW, ARROW_SIZE, ARROW_SIZE);
+            blit(l + RECIPE_ARROW_X, t + RECIPE_DOWN_Y, U_ARROW_DOWN, V_ARROW, ARROW_SIZE, ARROW_SIZE);
         }
     }
 
-    private boolean currentSpellDefIsReadOnly() {
-        return ((ContainerInscriptionTable) this.inventorySlots).currentSpellDefIsReadOnly();
-    }
+    @Override
+    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
+        boolean ebwiz = isEBWizMode();
+        int x = relMouseX, y = relMouseY;
 
-    // Fix inscription table: Add cached validation to improve performance
-    private ValidationResult getCachedValidationResult() {
-        ContainerInscriptionTable container = (ContainerInscriptionTable) this.inventorySlots;
+        String title = I18n.format("tile.arsmagica2:inscription_table.name");
+        fontRenderer.drawStringWithShadow(title, (DESK_W - fontRenderer.getStringWidth(title)) / 2f, 5, TITLE_COLOR);
 
-        // Build a comprehensive hash that includes all spell parts
-        int currentHash = container.getCurrentRecipeSize();
+        drawPalette(x, y, ebwiz);
 
-        // Hash main recipe parts
-        for (int i = 0; i < container.getCurrentRecipeSize(); i++) {
-            SpellPart part = container.getRecipeItemAt(i);
-            if (part != null) {
-                currentHash = currentHash * 31 + part.hashCode();
-            }
+        // Text fields
+        searchBar.drawTextBox();
+        if (searchBar.getText().isEmpty() && !searchBar.isFocused()) {
+            fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.search"), SEARCH_X + 4, SEARCH_Y + 1, 0x808080);
+        }
+        nameBar.drawTextBox();
+        if (nameBar.getText().isEmpty() && !nameBar.isFocused()) {
+            fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.name"), NAME_X, NAME_Y, HINT_COLOR);
         }
 
-        // Hash shape groups
-        currentHash = currentHash * 31 + container.getNumStageGroups();
-        for (int i = 0; i < container.getNumStageGroups(); i++) {
-            currentHash = currentHash * 31 + container.getShapeGroupSize(i);
-            for (int j = 0; j < container.getShapeGroupSize(i); j++) {
-                SpellPart part = container.getShapeGroupPartAt(i, j);
-                if (part != null) {
-                    currentHash = currentHash * 31 + part.hashCode();
+        drawStatus(x, y);
+
+        if (ebwiz) {
+            drawEBWizPanel();
+        } else {
+            drawShapeGroups(x, y);
+        }
+        drawRecipe(x, y, ebwiz);
+
+        drawBookGhost(container.getSlot(0), true);
+        if (container.isEBWizPreserveMode()) {
+            drawBookGhost(container.getSlot(1), false);
+        }
+        GlStateManager.color(1f, 1f, 1f, 1f);
+    }
+
+    private void drawPalette(int x, int y, boolean ebwiz) {
+        List<SpellPart> parts = paletteParts();
+
+        if (!ebwiz) {
+            for (Filter f : Filter.values()) {
+                int tx = TAB_X, ty = TAB_Y + f.ordinal() * TAB_PITCH;
+                GlStateManager.color(1f, 1f, 1f, 1f);
+                if (f.iconSkill == null) {
+                    mc.getTextureManager().bindTexture(TEXTURE);
+                    blit(tx + 3, ty + 3, U_ALL_GLYPH, V_ALL_GLYPH, ALL_GLYPH_SIZE, ALL_GLYPH_SIZE);
+                } else {
+                    AMGuiHelper.DrawIconAtXY(SpellIconManager.INSTANCE.getSprite(f.iconSkill), tx + 2, ty + 2, zLevel, 14, 14, false);
+                }
+                if (inRect(x, y, tx, ty, TAB_SIZE, TAB_SIZE)) {
+                    tooltip.add(I18n.format(f.langKey));
                 }
             }
         }
-
-        if (cachedResult == null || lastRecipeHash != currentHash) {
-            cachedResult = container.validateCurrentDefinition();
-            lastRecipeHash = currentHash;
+        GlStateManager.color(1f, 1f, 1f, 1f);
+        mc.getTextureManager().bindTexture(TEXTURE);
+        blit(TAB_X + 3, VIEW_TAB_Y + 3, U_LIST_GLYPH, V_LIST_GLYPH, ALL_GLYPH_SIZE, ALL_GLYPH_SIZE);
+        if (inRect(x, y, TAB_X, VIEW_TAB_Y, TAB_SIZE, TAB_SIZE)) {
+            tooltip.add(I18n.format(listView ? "am2.gui.view.grid" : "am2.gui.view.list"));
         }
 
-        return cachedResult;
+        boolean readOnly = isReadOnly();
+        int columns = paletteColumns();
+        int first = paletteScroll * columns;
+        int last = Math.min(parts.size(), first + columns * GRID_ROWS);
+        for (int i = first; i < last; i++) {
+            SpellPart part = parts.get(i);
+            int slot = i - first;
+            int ix = GRID_X + (slot % columns) * STEP + 1;
+            int iy = GRID_Y + (slot / columns) * STEP + 1;
+            boolean valid = readOnly || isValidAddition(part);
+            if (readOnly) {
+                GlStateManager.color(1f, 0.7f, 0.7f, 1f);
+            } else if (!valid) {
+                GlStateManager.color(0.3f, 0.3f, 0.3f, 1f);
+            } else {
+                GlStateManager.color(1f, 1f, 1f, 1f);
+            }
+            AMGuiHelper.DrawIconAtXY(iconFor(part), ix, iy, zLevel, 16, 16, false);
+            if (listView) {
+                String name = nameOf(part);
+                if (fontRenderer.getStringWidth(name) > LIST_TEXT_W) {
+                    name = fontRenderer.trimStringToWidth(name, LIST_TEXT_W - fontRenderer.getStringWidth("...")) + "...";
+                }
+                int color = readOnly ? LIST_TEXT_READONLY_COLOR : valid ? LIST_TEXT_COLOR : LIST_TEXT_DIM_COLOR;
+                fontRenderer.drawString(name, LIST_TEXT_X, iy + 4, color);
+            }
+        }
+        GlStateManager.color(1f, 1f, 1f, 1f);
+
+        int hovered = paletteIndexAt(x, y, parts.size());
+        if (hovered >= 0) {
+            tooltip.add(nameOf(parts.get(hovered)));
+        }
     }
 
-    // Fix inscription table: Add null-safe spell part validation
-    private boolean isSpellPartValid(SpellPart part) {
-        if (part == null) return false;
+    private void drawStatus(int x, int y) {
+        fontRenderer.drawString(statusHeader, STATUS_X + 15, STATUS_Y + 3, statusKind.headerColor);
+        int textColor = isEBWizMode() ? EBWIZ_TEXT_COLOR : LABEL_COLOR;
+        for (int i = 0; i < statusLines.size() && i < STATUS_LINES; i++) {
+            fontRenderer.drawString(statusLines.get(i), STATUS_X + 5, STATUS_Y + 14 + i * 9, textColor);
+        }
+        if (!statusTooltip.isEmpty() && inRect(x, y, STATUS_X, STATUS_Y, STATUS_W, STATUS_H)) {
+            tooltip.addAll(statusTooltip);
+        }
+    }
 
-        try {
-            return spellPartIsValidAddition(part);
-        } catch (Exception e) {
-            System.err.println("Error validating spell part: " + e.getMessage());
-            return false;
+    private void drawShapeGroups(int x, int y) {
+        fontRenderer.drawString(I18n.format("am2.gui.shapeGroups"), LABEL_X, GROUP_LABEL_Y, LABEL_COLOR);
+        int hintX = LABEL_X + fontRenderer.getStringWidth(I18n.format("am2.gui.shapeGroups")) + 6;
+        fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.shapeGroupsHint"), hintX, GROUP_LABEL_Y, HINT_COLOR);
+
+        int unlocked = container.getNumStageGroups();
+        int hoveredGroup = groupAt(x, y);
+        for (int i = 0; i < VISIBLE_GROUPS; i++) {
+            int g = groupScroll + i;
+            if (g >= maxGroups()) break;
+            int boxX = GROUP_X + i * GROUP_PITCH;
+            boolean locked = g >= unlocked;
+            String numeral = toRoman(g + 1);
+            fontRenderer.drawString(numeral, boxX + 2 + (15 - fontRenderer.getStringWidth(numeral)) / 2, GROUP_Y + 16, locked ? HINT_COLOR : LABEL_COLOR);
+            if (locked) {
+                if (g == hoveredGroup) {
+                    tooltip.add(I18n.format("am2.gui.lockedGroup"));
+                    String hint = upgradeHint(g);
+                    tooltip.addAll(fontRenderer.listFormattedStringToWidth("\u00a77" + hint, 200));
+                }
+                continue;
+            }
+            int size = container.getShapeGroupSize(g);
+            for (int n = 0; n < size && n < GROUP_SLOTS; n++) {
+                SpellPart part = container.getShapeGroupPartAt(g, n);
+                drawPlacedIcon(part, boxX + GROUP_SLOT_DX + (n % 2) * STEP + 1, GROUP_Y + GROUP_SLOT_DY + (n / 2) * STEP + 1);
+            }
+            if (g == hoveredGroup) {
+                int n = groupSlotAt(x, y, g);
+                if (n >= 0 && n < size) {
+                    addPlacedTooltip(container.getShapeGroupPartAt(g, n));
+                }
+            }
+        }
+    }
+
+    /** Which upgrade unlocks shape group {@code group}; tables start with two groups. */
+    private String upgradeHint(int group) {
+        int tier = group - 2;
+        if (tier >= 0 && tier < 3) {
+            String item = new ItemStack(AMItems.inscription_upgrade, 1, tier).getDisplayName();
+            return I18n.format("am2.gui.lockedGroupHint", item);
+        }
+        return I18n.format("am2.gui.lockedGroupGeneric");
+    }
+
+    private void drawRecipe(int x, int y, boolean ebwiz) {
+        fontRenderer.drawString(I18n.format(ebwiz ? "am2.gui.ebwizModifiers" : "am2.gui.mainRecipe"), RECIPE_X, RECIPE_LABEL_Y,
+                ebwiz ? EBWIZ_TEXT_COLOR : LABEL_COLOR);
+        int size = container.getCurrentRecipeSize();
+        int first = recipeScroll * RECIPE_COLS;
+        int last = Math.min(size, first + RECIPE_COLS * RECIPE_ROWS);
+        for (int i = first; i < last; i++) {
+            int slot = i - first;
+            drawPlacedIcon(container.getRecipeItemAt(i), RECIPE_SLOT_X + (slot % RECIPE_COLS) * STEP + 1, RECIPE_SLOT_Y + (slot / RECIPE_COLS) * STEP + 1);
+        }
+        int hovered = recipeSlotAt(x, y);
+        if (hovered >= 0 && hovered < size) {
+            addPlacedTooltip(container.getRecipeItemAt(hovered));
+        }
+    }
+
+    private void drawPlacedIcon(@Nullable SpellPart part, int x, int y) {
+        if (part == null) return;
+        if (isReadOnly()) {
+            GlStateManager.color(1f, 0.7f, 0.7f, 1f);
+        } else {
+            GlStateManager.color(1f, 1f, 1f, 1f);
+        }
+        AMGuiHelper.DrawIconAtXY(iconFor(part), x, y, zLevel, 16, 16, false);
+        GlStateManager.color(1f, 1f, 1f, 1f);
+    }
+
+    private void addPlacedTooltip(@Nullable SpellPart part) {
+        if (part == null) return;
+        tooltip.add(nameOf(part));
+        if (!isReadOnly()) {
+            tooltip.add("\u00a77" + I18n.format("am2.gui.clickToRemove"));
+        }
+    }
+
+    private void drawEBWizPanel() {
+        ItemStack book = container.getSlot(0).getStack();
+        int px = EBWIZ_PANEL_X, py = EBWIZ_PANEL_Y;
+        ResourceLocation icon = EBWizardryCompatBootstrap.getEBWizSpellBookIcon(book);
+        if (icon != null) {
+            GlStateManager.color(1f, 1f, 1f, 1f);
+            mc.getTextureManager().bindTexture(icon);
+            drawModalRectWithCustomSizedTexture(px + 6, py + 6, 0, 0, 16, 16, 16, 16);
+        }
+        String name = EBWizardryCompatBootstrap.getEBWizSpellBookDisplayName(book);
+        if (name == null || name.isEmpty()) name = book.getDisplayName();
+        int textX = px + 30;
+        int textW = EBWIZ_SLOT_X - 6 - textX;
+        fontRenderer.drawString(fontRenderer.trimStringToWidth(name, textW), textX, py + 6, EBWIZ_TEXT_COLOR);
+        String description = EBWizardryCompatBootstrap.getEBWizSpellBookDescription(book);
+        if (description != null && !description.isEmpty()) {
+            List<String> lines = fontRenderer.listFormattedStringToWidth(description, textW);
+            for (int i = 0; i < lines.size() && i < 3; i++) {
+                String line = lines.get(i);
+                if (i == 2 && lines.size() > 3) {
+                    line = fontRenderer.trimStringToWidth(line, textW - fontRenderer.getStringWidth("...")) + "...";
+                }
+                fontRenderer.drawString(line, textX, py + 17 + i * 9, EBWIZ_HINT_COLOR);
+            }
+        }
+    }
+
+    /** Pulsing writable-book outline in an empty book slot. */
+    private void drawBookGhost(net.minecraft.inventory.Slot slot, boolean always) {
+        if (slot.getHasStack() || (!always && !slot.isEnabled())) return;
+        TextureAtlasSprite icon = mc.getRenderItem().getItemModelMesher().getParticleIcon(Items.WRITABLE_BOOK);
+        float alpha = AMGuiHelper.instance.getFastTicker() < 20 ? 0.4f : 0.7f;
+        GlStateManager.color(1f, 1f, 1f, alpha);
+        AMGuiHelper.DrawIconAtXY(icon, slot.xPos, slot.yPos, zLevel, 16, 16, true);
+        GlStateManager.color(1f, 1f, 1f, 1f);
+    }
+
+    @Nullable
+    private static TextureAtlasSprite iconFor(SpellPart part) {
+        return SpellIconManager.INSTANCE.getSprite(SpellRegistryHelper.getSkillFromPart(part).getID());
+    }
+
+    private static String nameOf(SpellPart part) {
+        return SpellRegistryHelper.getSkillFromPart(part).getName();
+    }
+
+    private static String toRoman(int number) {
+        int[] values = {10, 9, 5, 4, 1};
+        String[] symbols = {"X", "IX", "V", "IV", "I"};
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < values.length; i++) {
+            while (number >= values[i]) {
+                sb.append(symbols[i]);
+                number -= values[i];
+            }
+        }
+        return sb.toString();
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    /**
+     * GuiTextField always draws its text with a drop shadow, which smears dark ink on the light
+     * page. This font renderer turns the shadowed calls into plain ones.
+     */
+    private static final class ShadowlessFontRenderer extends net.minecraft.client.gui.FontRenderer {
+
+        private ShadowlessFontRenderer(Minecraft mc) {
+            super(mc.gameSettings, new ResourceLocation("textures/font/ascii.png"), mc.renderEngine, mc.fontRenderer.getUnicodeFlag());
+            setBidiFlag(mc.fontRenderer.getBidiFlag());
+        }
+
+        static ShadowlessFontRenderer create(Minecraft mc) {
+            ShadowlessFontRenderer font = new ShadowlessFontRenderer(mc);
+            font.onResourceManagerReload(mc.getResourceManager());
+            return font;
+        }
+
+        @Override
+        public int drawStringWithShadow(String text, float x, float y, int color) {
+            return drawString(text, x, y, color, false);
+        }
+    }
+
+    // =====================================================================
+    // Input
+    // =====================================================================
+
+    @Override
+    protected void actionPerformed(GuiButton button) {
+        if (button == createSpellButton && (usingPlayer.capabilities.isCreativeMode || isEBWizMode())) {
+            container.giveSpellToPlayer(usingPlayer);
+        } else if (button == clearPartsButton) {
+            container.clearRecipeParts();
+            updateControls();
+        }
+    }
+
+    @Override
+    protected void mouseClicked(int mouseX, int mouseY, int button) throws IOException {
+        super.mouseClicked(mouseX, mouseY, button);
+        int x = mouseX - guiLeft, y = mouseY - guiTop;
+
+        searchBar.mouseClicked(x, y, button);
+        nameBar.mouseClicked(x, y, button);
+        if (button == 1 && inRect(x, y, SEARCH_X, SEARCH_Y, SEARCH_W, SEARCH_H)) {
+            searchBar.setText("");
+            paletteScroll = 0;
+        }
+        if (button != 0 && button != 1) return;
+        boolean ebwiz = isEBWizMode();
+
+        if (inRect(x, y, TAB_X, VIEW_TAB_Y, TAB_SIZE, TAB_SIZE)) {
+            listView = !listView;
+            paletteScroll = 0;
+            return;
+        }
+        if (!ebwiz) {
+            for (Filter f : Filter.values()) {
+                if (inRect(x, y, TAB_X, TAB_Y + f.ordinal() * TAB_PITCH, TAB_SIZE, TAB_SIZE)) {
+                    filter = f;
+                    paletteScroll = 0;
+                    return;
+                }
+            }
+        }
+        if (inRect(x, y, SCROLL_X, SCROLL_Y, SCROLL_W, SCROLL_H) && maxPaletteScroll() > 0) {
+            draggingScrollbar = true;
+            scrollPaletteTo(y);
+            return;
+        }
+        if (!ebwiz && maxGroupScroll() > 0) {
+            if (inRect(x, y, GROUP_LEFT_X, GROUP_ARROW_Y, ARROW_SIZE, ARROW_SIZE)) {
+                groupScroll = clamp(groupScroll - 1, 0, maxGroupScroll());
+                return;
+            }
+            if (inRect(x, y, GROUP_RIGHT_X, GROUP_ARROW_Y, ARROW_SIZE, ARROW_SIZE)) {
+                groupScroll = clamp(groupScroll + 1, 0, maxGroupScroll());
+                return;
+            }
+        }
+        if (maxRecipeScroll() > 0) {
+            if (inRect(x, y, RECIPE_ARROW_X, RECIPE_UP_Y, ARROW_SIZE, ARROW_SIZE)) {
+                recipeScroll = clamp(recipeScroll - 1, 0, maxRecipeScroll());
+                return;
+            }
+            if (inRect(x, y, RECIPE_ARROW_X, RECIPE_DOWN_Y, ARROW_SIZE, ARROW_SIZE)) {
+                recipeScroll = clamp(recipeScroll + 1, 0, maxRecipeScroll());
+                return;
+            }
+        }
+
+        List<SpellPart> parts = paletteParts();
+        int paletteIndex = paletteIndexAt(x, y, parts.size());
+        if (paletteIndex >= 0) {
+            SpellPart part = parts.get(paletteIndex);
+            if (!isReadOnly() && isValidAddition(part)) {
+                draggedPart = part;
+            }
+            return;
+        }
+        if (isReadOnly()) return;
+
+        int recipeIndex = recipeSlotAt(x, y);
+        if (recipeIndex >= 0 && recipeIndex < container.getCurrentRecipeSize()) {
+            if (container.getRecipeItemAt(recipeIndex) instanceof SpellShape) {
+                // Removing a shape also removes the parts of its stage
+                int count = 0;
+                int index = recipeIndex + 1;
+                while (index < container.getCurrentRecipeSize() && !(container.getRecipeItemAt(index) instanceof SpellShape)) {
+                    count++;
+                    index++;
+                }
+                container.removeMultipleRecipeParts(recipeIndex, count);
+            } else {
+                container.removeSingleRecipePart(recipeIndex);
+            }
+            updateControls();
+            return;
+        }
+
+        int group = groupAt(x, y);
+        if (group >= 0 && group < container.getNumStageGroups()) {
+            int n = groupSlotAt(x, y, group);
+            if (n >= 0 && n < container.getShapeGroupSize(group)) {
+                if (container.getShapeGroupPartAt(group, n) instanceof SpellShape) {
+                    int count = 0;
+                    int index = n + 1;
+                    while (index < container.getShapeGroupSize(group) && !(container.getShapeGroupPartAt(group, index) instanceof SpellShape)) {
+                        count++;
+                        index++;
+                    }
+                    container.removeMultipleRecipePartsFromGroup(group, n, count);
+                } else {
+                    container.removeSingleRecipePartFromGroup(group, n);
+                }
+                updateControls();
+            }
+        }
+    }
+
+    @Override
+    protected void mouseReleased(int mouseX, int mouseY, int state) {
+        super.mouseReleased(mouseX, mouseY, state);
+        draggingScrollbar = false;
+        if (draggedPart == null) return;
+
+        int x = mouseX - guiLeft, y = mouseY - guiTop;
+        SpellPart part = draggedPart;
+        draggedPart = null;
+        if (inRect(x, y, RECIPE_X, RECIPE_Y, RECIPE_W, RECIPE_H)) {
+            container.addRecipePart(part);
+            updateControls();
+            return;
+        }
+        int group = groupAt(x, y);
+        if (group >= 0 && group < container.getNumStageGroups()) {
+            container.addRecipePartToGroup(group, part);
+            updateControls();
+        }
+    }
+
+    @Override
+    protected void mouseClickMove(int mouseX, int mouseY, int button, long timeSinceLastClick) {
+        super.mouseClickMove(mouseX, mouseY, button, timeSinceLastClick);
+        if (draggingScrollbar) {
+            scrollPaletteTo(mouseY - guiTop);
+        }
+    }
+
+    private void scrollPaletteTo(int y) {
+        int max = maxPaletteScroll();
+        float fraction = (y - SCROLL_Y - THUMB_H / 2f) / (SCROLL_H - THUMB_H);
+        paletteScroll = clamp(Math.round(fraction * max), 0, max);
+    }
+
+    @Override
+    public void handleMouseInput() throws IOException {
+        super.handleMouseInput();
+        int wheel = Mouse.getEventDWheel();
+        if (wheel == 0) return;
+        int direction = wheel > 0 ? -1 : 1;
+        int x = Mouse.getEventX() * width / mc.displayWidth - guiLeft;
+        int y = height - Mouse.getEventY() * height / mc.displayHeight - 1 - guiTop;
+
+        if (maxRecipeScroll() > 0 && inRect(x, y, RECIPE_X, RECIPE_Y, RECIPE_W, RECIPE_H)) {
+            recipeScroll = clamp(recipeScroll + direction, 0, maxRecipeScroll());
+        } else if (!isEBWizMode() && maxGroupScroll() > 0 && inRect(x, y, GROUP_X, GROUP_Y, VISIBLE_GROUPS * GROUP_PITCH, GROUP_H)) {
+            groupScroll = clamp(groupScroll + direction, 0, maxGroupScroll());
+        } else {
+            paletteScroll = clamp(paletteScroll + direction, 0, maxPaletteScroll());
+        }
+    }
+
+    @Override
+    protected void keyTyped(char typedChar, int keyCode) throws IOException {
+        if (searchBar.textboxKeyTyped(typedChar, keyCode)) {
+            paletteScroll = clamp(paletteScroll, 0, maxPaletteScroll());
+        } else if (nameBar.textboxKeyTyped(typedChar, keyCode)) {
+            container.setSpellName(nameBar.getText());
+        } else {
+            super.keyTyped(typedChar, keyCode);
         }
     }
 }

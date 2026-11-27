@@ -3,14 +3,12 @@ package am2.common.items;
 import am2.ArsMagica;
 import am2.client.particles.AMParticle;
 import am2.common.compat.electroblob.EBWizardryCompatBootstrap;
-import am2.common.enchantments.AMEnchantmentHelper;
 import am2.common.entity.EntityWinterGuardianArm;
 import am2.common.extensions.EntityExtension;
 import am2.common.registry.AMPotions;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -23,7 +21,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -102,13 +99,5 @@ public class ItemWinterGuardianArm extends Item {
         }
         EntityExtension.For(player).deductMana(250f);
         return true;
-    }
-
-    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
-    @Override
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (isInCreativeTab(tab)) {
-            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
-        }
     }
 }

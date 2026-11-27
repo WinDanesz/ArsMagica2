@@ -48,12 +48,24 @@ public class SlotInscriptionTable extends Slot {
             // Fallback: player took the binding directly without pressing "create" – just clear the recipe.
             ((TileEntityInscriptionTable) this.inventory).clearCurrentRecipe();
         } else if (par2ItemStack.getItem() == Items.WRITTEN_BOOK) {
-            par2ItemStack = ((TileEntityInscriptionTable) this.inventory).writeRecipeAndDataToBook(par2ItemStack, par1EntityPlayer, "Spell Recipe");
-        } else {
+            par2ItemStack = writeRecipe(par1EntityPlayer, par2ItemStack);
+        } else if (((TileEntityInscriptionTable) this.inventory).currentSpellDefIsReadOnly()) {
+            // Taking out a spell that was only placed to look at its parts: forget those parts.
+            // A spell just made at this desk keeps its parts here, like a written recipe does.
             ((TileEntityInscriptionTable) this.inventory).clearCurrentRecipe();
         }
         super.onTake(par1EntityPlayer, par2ItemStack);
         return par2ItemStack;
+    }
+
+    /**
+     * Writes the desk's spell into a recipe book being taken out. Shift-clicking moves the book without
+     * {@link #onTake}, so the container calls this before moving it; a book that is already written is left alone.
+     */
+    public ItemStack writeRecipe(EntityPlayer player, ItemStack stack) {
+        if (stack.getItem() != Items.WRITTEN_BOOK || EBWizardryCompatBootstrap.isEBWizBindingBook(stack))
+            return stack;
+        return ((TileEntityInscriptionTable) this.inventory).writeRecipeAndDataToBook(stack, player, "Spell Recipe");
     }
 
     @Override

@@ -867,12 +867,8 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
             // Raw name for the Crafting Altar, so it doesn't suggest "Spell Recipe of <name>" for the spell
             bookstack.getTagCompound().setString(SPELL_NAME_TAG, this.currentSpellName != null ? this.currentSpellName : "");
 
-            this.currentRecipe.clear();
-            for (ArrayList<SpellPart> list : this.shapeGroups)
-                list.clear();
-            this.currentSpellName = "";
-            this.spellNameEditedLocally = false;
-
+            // The spell parts and name stay on the desk, so similar spells can be written one after another.
+            // The Clear button empties them.
             bookstack.getTagCompound().setBoolean("spellFinalized", true);
 
             //world.playSound(getPos().getX(), getPos().getY(), getPos().getZ(), "arsmagica2:misc.inscriptiontable.takebook", 1.0f, 1.0f, true);
@@ -908,6 +904,20 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
         }
 
         return outputData;
+    }
+
+    /**
+     * Removes every spell part from the main recipe and the shape groups, keeping the spell name.
+     * Does nothing while the desk is showing a spell placed in the book slot.
+     */
+    public void clearSpellParts() {
+        if (this.currentSpellIsReadOnly) return;
+        this.currentRecipe.clear();
+        for (ArrayList<SpellPart> group : this.shapeGroups)
+            group.clear();
+        this.countModifiers();
+        if (this.world.isRemote)
+            this.sendDataToServer();
     }
 
     public void clearCurrentRecipe() {

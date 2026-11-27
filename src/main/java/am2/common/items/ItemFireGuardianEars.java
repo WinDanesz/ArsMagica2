@@ -3,7 +3,6 @@ package am2.common.items;
 import am2.client.utils.ModelLibrary;
 import am2.common.armor.ArsMagicaArmorMaterial;
 import am2.common.compat.baubles.IBaubleItem;
-import am2.common.enchantments.AMEnchantmentHelper;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
@@ -53,6 +52,11 @@ public class ItemFireGuardianEars extends AMArmor implements IBaubleItem {
     }
 
     @Override
+    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
+        super.getSubItems(tab, items);
+    }
+
+    @Override
     public void onArmorTick(World world, EntityPlayer player, ItemStack stack) {
         super.onArmorTick(world, player, stack);
         applyFireResistance(player);
@@ -76,13 +80,5 @@ public class ItemFireGuardianEars extends AMArmor implements IBaubleItem {
 
     private void applyFireResistance(EntityLivingBase entity) {
         entity.addPotionEffect(new PotionEffect(MobEffects.FIRE_RESISTANCE, 80, 0));
-    }
-
-    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
-    @Override
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (isInCreativeTab(tab)) {
-            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
-        }
     }
 }

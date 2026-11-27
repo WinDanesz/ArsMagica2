@@ -647,6 +647,23 @@ public final class EBWizardryCompatHandler {
         return spell.getDisplayName();
     }
 
+    /** The description of the spell in an EBWiz spell book, or an empty string. Client side only. */
+    public static String getEBWizSpellBookDescription(ItemStack stack) {
+        if (!isEBWizSpellBookItem(stack)) return "";
+        Spell spell = Spell.byMetadata(stack.getMetadata());
+        if (spell == null || spell == Spells.none) return "";
+        return spell.getDescription();
+    }
+
+    /** The icon texture of the spell in an EBWiz spell book, or {@code null}. */
+    @Nullable
+    public static ResourceLocation getEBWizSpellBookIcon(ItemStack stack) {
+        if (!isEBWizSpellBookItem(stack)) return null;
+        Spell spell = Spell.byMetadata(stack.getMetadata());
+        if (spell == null || spell == Spells.none) return null;
+        return spell.getIcon();
+    }
+
     // -------------------------------------------------------------------------
     // Affinity weight helpers (also used by ItemEBWizSpellBinding)
     // -------------------------------------------------------------------------

@@ -38,6 +38,11 @@ public class CommandArsMagica extends CommandBase {
     }
 
     @Override
+    public List<String> getAliases() {
+        return Lists.newArrayList("am2");
+    }
+
+    @Override
     public String getUsage(ICommandSender sender) {
         return "commands.am2.usage";
     }
@@ -134,7 +139,7 @@ public class CommandArsMagica extends CommandBase {
     }
 
     private void handleInfuseXP(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
-        if (args.length < 2) throw new WrongUsageException("/am infusexp <amount> - Adds infused XP to the held armor item");
+        if (args.length < 2) throw new WrongUsageException("/am2 infusexp <amount> - Adds infused XP to the held armor item");
         EntityPlayer player = getCommandSenderAsPlayer(sender);
         ItemStack heldItem = player.getHeldItemMainhand();
         if (heldItem.isEmpty()) throw new CommandException("You must be holding an item");

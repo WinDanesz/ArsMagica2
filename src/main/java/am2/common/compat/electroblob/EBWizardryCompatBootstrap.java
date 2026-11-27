@@ -530,6 +530,26 @@ public final class EBWizardryCompatBootstrap {
     }
 
     /**
+     * Returns the description of the spell in an EBWiz {@code ItemSpellBook}, or an empty
+     * string if the stack is not a valid EBWiz spell book or EBWiz is not loaded.
+     * Client side only.
+     */
+    public static String getEBWizSpellBookDescription(ItemStack stack) {
+        if (!Loader.isModLoaded(MODID)) return "";
+        return EBWizardryCompatHandler.getEBWizSpellBookDescription(stack);
+    }
+
+    /**
+     * Returns the icon texture of the spell in an EBWiz {@code ItemSpellBook}, or {@code null}
+     * if the stack is not a valid EBWiz spell book or EBWiz is not loaded.
+     */
+    @Nullable
+    public static ResourceLocation getEBWizSpellBookIcon(ItemStack stack) {
+        if (!Loader.isModLoaded(MODID)) return null;
+        return EBWizardryCompatHandler.getEBWizSpellBookIcon(stack);
+    }
+
+    /**
      * Returns the appropriate {@code spellbook} {@link Item} to register:
      * {@link ItemSpellBookEBWiz} when EBWiz is present (so that EBWiz's
      * {@code EntityUtils.isCasting} recognises the spell book), or the plain
