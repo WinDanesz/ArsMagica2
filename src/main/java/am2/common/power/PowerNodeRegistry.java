@@ -50,8 +50,7 @@ public class PowerNodeRegistry {
     }
 
     private PowerNodeRegistry() {
-        ChunkCoordComparator comparator = new ChunkCoordComparator();
-        powerNodes = new TreeMap<ChunkPos, HashMap<BlockPos, PowerNodeEntry>>(comparator);
+        powerNodes = new TreeMap<ChunkPos, HashMap<BlockPos, PowerNodeEntry>>(CHUNK_ORDER);
     }
 
     private TreeMap<ChunkPos, HashMap<BlockPos, PowerNodeEntry>> powerNodes;
@@ -449,21 +448,7 @@ public class PowerNodeRegistry {
         return powerNodes.containsKey(chunk.getPos());
     }
 
-    private class ChunkCoordComparator implements Comparator<ChunkPos> {
-
-        @Override
-        public int compare(ChunkPos a, ChunkPos b) {
-            if (a.x == b.x && a.z == b.z)
-                return 0;
-
-            if (a.x > b.x)
-                return 1;
-            else if (a.z > b.z)
-                return 1;
-            return -1;
-        }
-
-    }
+    static final Comparator<ChunkPos> CHUNK_ORDER = Comparator.<ChunkPos>comparingInt(c -> c.x).thenComparingInt(c -> c.z);
 
 //	private class IPowerNodeComparer implements Comparator<IPowerNode<?>>{
 //
