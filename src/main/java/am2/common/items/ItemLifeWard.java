@@ -2,12 +2,15 @@ package am2.common.items;
 
 import am2.ArsMagica;
 import am2.common.compat.baubles.IBaubleItem;
+import am2.common.enchantments.AMEnchantmentHelper;
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -75,4 +78,11 @@ public class ItemLifeWard extends Item implements IBaubleItem {
         super.addInformation(stack, world, tooltip, flag);
     }
 
+    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
+    @Override
+    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
+        if (isInCreativeTab(tab)) {
+            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
+        }
+    }
 }
