@@ -40,6 +40,7 @@ Add /am respec command returning spent occulus points and unlearning skills
 - feat: More compendium entries
 - feat: New Crystal Marker model (texture by Foreck)
 - feat: New name for Mana Drain block -> Draining Well. Fixed item texture of Draining Well, and added new texture for the block.
+- fix: The magic XP bar and its XP text are now centred above the hotbar at every window size and GUI scale, instead of drifting off-centre on anything other than one particular screen size. Positions you moved yourself in the HUD customisation screen are kept, and Reset puts them back to centred
 - fix: Soulbound items worn in Baubles slots or held in the offhand now stay with you when you die, instead of dropping
 - fix: Leaving the End after dying no longer gives you a second copy of the Soulbound items you kept from that death
 - fix: Guardian boss drops in the creative tab (Arcane Spellbook, Nature Scythe, Winter Arm, Air Sled, Earth Armor, Ender Boots, Fire Ears, Life Ward, Lightning Charm, Water Orbs) are now Soulbound, like the ones the bosses drop

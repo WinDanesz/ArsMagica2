@@ -1186,7 +1186,8 @@ public class AMConfig extends Configuration {
         this.armorPositionHead = new AMVector2(this.get(CATEGORY_UI, this.KEY_ArmorPositionHeadX, 0.004166666883975267).getDouble(0.004166666883975267), this.get(CATEGORY_UI, this.KEY_ArmorPositionHeadY, 0.5176470875740051).getDouble(0.5176470875740051));
         this.armorPositionLegs = new AMVector2(this.get(CATEGORY_UI, this.KEY_ArmorPositionLegsX, 0.004166666883975267).getDouble(0.004166666883975267), this.get(CATEGORY_UI, this.KEY_ArmorPositionLegsY, 0.5960784554481506).getDouble(0.5960784554481506));
         this.armorPositionBoots = new AMVector2(this.get(CATEGORY_UI, this.KEY_ArmorPositionBootsX, 0.004166666883975267).getDouble(0.004166666883975267), this.get(CATEGORY_UI, this.KEY_ArmorPositionBootsY, 0.6352941393852234).getDouble(0.6352941393852234));
-        this.xpBarPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_XPBarPositionX, 0.31041666865348816).getDouble(0.31041666865348816), this.get(CATEGORY_UI, this.KEY_XPBarPositionY, 0.7843137383460999).getDouble(0.7843137383460999));
+        this.xpBarPosition = this.loadAutoPosition(this.KEY_XPBarPositionX, this.KEY_XPBarPositionY, LEGACY_XP_BAR_POSITION,
+                "Position of the magic XP bar as a fraction of the screen size. -1 = centred above the hotbar (default).");
         this.contingencyPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_ContingencyPositionX, 0.0020833334419876337).getDouble(0.0020833334419876337), this.get(CATEGORY_UI, this.KEY_ContingencyPositionY, 0.9333333373069763).getDouble(0.9333333373069763));
 
         this.manaNumericPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_ManaNumericPositionX, 0.7437499761581421).getDouble(0.7437499761581421), this.get(CATEGORY_UI, this.KEY_ManaNumericPositionY, 0.8941176533699036).getDouble(0.8941176533699036));
@@ -1195,7 +1196,8 @@ public class AMConfig extends Configuration {
         this.manaBarHeight = this.get(CATEGORY_UI, this.KEY_ManaBarHeight, 10).getInt();
         this.burnoutBarWidth = this.get(CATEGORY_UI, this.KEY_BurnoutBarWidth, 100).getInt();
         this.burnoutBarHeight = this.get(CATEGORY_UI, this.KEY_BurnoutBarHeight, 10).getInt();
-        this.XPNumericPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_XPNumericPositionX, 0.47083333134651184).getDouble(0.47083333134651184), this.get(CATEGORY_UI, this.KEY_XPNumericPositionY, 0.7450980544090271).getDouble(0.7450980544090271));
+        this.XPNumericPosition = this.loadAutoPosition(this.KEY_XPNumericPositionX, this.KEY_XPNumericPositionY, LEGACY_XP_NUMERIC_POSITION,
+                "Position of the magic XP text as a fraction of the screen size. -1 = centred over the XP bar (default).");
         this.SpellBookPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_SpellBookPositionX, 0.0).getDouble(0.0), this.get(CATEGORY_UI, this.KEY_SpellBookPositionY, 0.0).getDouble(0.0));
         this.manaShieldingPosition = new AMVector2(this.get(CATEGORY_UI, this.KEY_ManaShieldingPositionX, 0.7104166746139526).getDouble(0.7104166746139526), this.get(CATEGORY_UI, this.KEY_ManaShieldingPositionY, 0.9352226853370667).getDouble(0.9352226853370667));
         this.showHudMinimally = this.get(CATEGORY_UI, this.KEY_ShowHudMinimally, false, "Set this to true to only show the AM HUD when a spell is equipped").getBoolean(false);
@@ -2810,11 +2812,11 @@ public class AMConfig extends Configuration {
                 new AMVector2(0.004166666883975267, 0.5568627715110779),
                 new AMVector2(0.004166666883975267, 0.5960784554481506),
                 new AMVector2(0.004166666883975267, 0.6352941393852234),
-                new AMVector2(0.31041666865348816, 0.7843137383460999),
+                autoPosition(),
                 new AMVector2(0.0020833334419876337, 0.9333333373069763),
                 new AMVector2(0.7437499761581421, 0.8941176533699036),
                 new AMVector2(0.21041665971279144, 0.9058823585510254),
-                new AMVector2(0.47083333134651184, 0.7450980544090271),
+                autoPosition(),
                 new AMVector2(0.0, 0.0),
                 new AMVector2(0.7104166746139526, 0.9352226853370667),
                 true, false, false, true, false, this.showHudBars,
@@ -2941,6 +2943,30 @@ public class AMConfig extends Configuration {
 
     public void setSkillTreeSecondaryTierCap(int skillTreeLock) {
         this.secondarySkillTreeTierCap = skillTreeLock;
+    }
+
+    // The old XP bar / XP text defaults: pixel positions from a 480x255 GUI-scaled screen stored as
+    // screen fractions, so they were only centred at that one size. A config still holding them
+    // exactly was never moved by the player, so it is read as "auto" instead.
+    private static final AMVector2 LEGACY_XP_BAR_POSITION = new AMVector2(0.31041666865348816, 0.7843137383460999);
+    private static final AMVector2 LEGACY_XP_NUMERIC_POSITION = new AMVector2(0.47083333134651184, 0.7450980544090271);
+
+    /** A HUD position that the renderer works out itself (anchored to the hotbar) instead of a screen fraction. */
+    public static AMVector2 autoPosition() {
+        return new AMVector2(-1, -1);
+    }
+
+    public static boolean isAutoPosition(AMVector2 position) {
+        return position.x < 0 || position.y < 0;
+    }
+
+    private AMVector2 loadAutoPosition(String keyX, String keyY, AMVector2 legacyDefault, String comment) {
+        double x = this.get(CATEGORY_UI, keyX, -1.0, comment).getDouble(-1.0);
+        double y = this.get(CATEGORY_UI, keyY, -1.0, comment).getDouble(-1.0);
+        if (Math.abs(x - legacyDefault.x) < 1.0E-6 && Math.abs(y - legacyDefault.y) < 1.0E-6) {
+            return autoPosition();
+        }
+        return new AMVector2(x, y);
     }
 
     private void updateAMVector2(String keyX, String keyY, AMVector2 value) {

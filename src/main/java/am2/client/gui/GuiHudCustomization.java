@@ -3,6 +3,7 @@ package am2.client.gui;
 import am2.ArsMagica;
 import am2.api.math.AMVector2;
 import am2.client.gui.controls.GuiButtonVariableDims;
+import am2.common.config.AMConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -74,6 +75,10 @@ public class GuiHudCustomization extends GuiScreen {
     private boolean doOrbBlackBg;
     private boolean doOrbAffinityColor;
     private boolean showOptions;
+    // True while the XP bar / XP text are still on their automatic (hotbar-anchored) position;
+    // cleared once the player drags that element, so other drags don't freeze it to a screen fraction.
+    private boolean xpBarAuto;
+    private boolean xpNumericAuto;
 
     private GuiButtonVariableDims dragTarget;
     private AMVector2 dragOffset;
@@ -106,6 +111,8 @@ public class GuiHudCustomization extends GuiScreen {
         doShowOrbs = hudStyle == HUD_STYLE_ORBS;
         doOrbBlackBg = ArsMagica.config.showOrbBlackBackground();
         doOrbAffinityColor = ArsMagica.config.showOrbAffinityColor();
+        xpBarAuto = AMConfig.isAutoPosition(ArsMagica.config.getXPBarPosition());
+        xpNumericAuto = AMConfig.isAutoPosition(ArsMagica.config.getXPNumericPosition());
 
         manaButton = new GuiButtonVariableDims(0, 0, 0, "").setDimensions(ArsMagica.config.getManaBarWidth(), ArsMagica.config.getManaBarHeight()).setBorderOnly(true);
         burnoutButton = new GuiButtonVariableDims(1, 0, 0, "").setDimensions(ArsMagica.config.getBurnoutBarWidth(), ArsMagica.config.getBurnoutBarHeight()).setBorderOnly(true);
@@ -200,11 +207,13 @@ public class GuiHudCustomization extends GuiScreen {
         initButtonAndSnapData(armorChest, ArsMagica.config.getArmorPositionChest());
         initButtonAndSnapData(armorLegs, ArsMagica.config.getArmorPositionLegs());
         initButtonAndSnapData(armorBoots, ArsMagica.config.getArmorPositionBoots());
-        initButtonAndSnapData(xpBar, ArsMagica.config.getXPBarPosition());
+        AMVector2 xpBarPos = AMIngameGUI.getXPBarPosition(screenWidth, screenHeight);
+        initButtonAtPixel(xpBar, xpBarPos.iX, xpBarPos.iY);
         initButtonAndSnapData(contingency, ArsMagica.config.getContingencyPosition());
         initButtonAndSnapData(manaNumeric, ArsMagica.config.getManaNumericPosition());
         initButtonAndSnapData(burnoutNumeric, ArsMagica.config.getBurnoutNumericPosition());
-        initButtonAndSnapData(XPNumeric, ArsMagica.config.getXPNumericPosition());
+        AMVector2 xpNumericPos = AMIngameGUI.getXPNumericPosition(screenWidth, screenHeight, XPNumeric.getDimensions().iX);
+        initButtonAtPixel(XPNumeric, xpNumericPos.iX, xpNumericPos.iY);
         initButtonAndSnapData(spellBook, ArsMagica.config.getSpellBookPosition());
         initButtonAndSnapData(manaShielding, ArsMagica.config.getManaShieldingPosition());
 
@@ -271,8 +280,10 @@ public class GuiHudCustomization extends GuiScreen {
     }
 
     private void initButtonAndSnapData(GuiButtonVariableDims button, AMVector2 position) {
-        int xPos = (int) (position.x * screenWidth);
-        int yPos = (int) (screenHeight * position.y);
+        initButtonAtPixel(button, (int) (position.x * screenWidth), (int) (screenHeight * position.y));
+    }
+
+    private void initButtonAtPixel(GuiButtonVariableDims button, int xPos, int yPos) {
         int snap = 0;
 
         if (xPos < width / 2)
@@ -340,6 +351,15 @@ public class GuiHudCustomization extends GuiScreen {
             }
 
             updateButtonPosition(dragTarget, newX, newY);
+            if (dragTarget == xpBar) {
+                xpBarAuto = false;
+                if (xpNumericAuto) {
+                    // auto XP text stays centred over the bar while it moves
+                    XPNumeric.setPosition(xpBar.x + xpBar.getDimensions().iX / 2 - XPNumeric.getDimensions().iX / 2, xpBar.y - 10);
+                }
+            } else if (dragTarget == XPNumeric) {
+                xpNumericAuto = false;
+            }
             storeGuiPositions();
         } else {
             dragTarget = null;
@@ -358,11 +378,11 @@ public class GuiHudCustomization extends GuiScreen {
                 getSnapVector(armorChest),
                 getSnapVector(armorLegs),
                 getSnapVector(armorBoots),
-                getSnapVector(xpBar),
+                xpBarAuto ? AMConfig.autoPosition() : getSnapVector(xpBar),
                 getSnapVector(contingency),
                 getSnapVector(manaNumeric),
                 getSnapVector(burnoutNumeric),
-                getSnapVector(XPNumeric),
+                xpNumericAuto ? AMConfig.autoPosition() : getSnapVector(XPNumeric),
                 getSnapVector(spellBook),
                 getSnapVector(manaShielding),
                 doShowBuffs,

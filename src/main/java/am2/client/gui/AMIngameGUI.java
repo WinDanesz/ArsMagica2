@@ -14,6 +14,7 @@ import am2.common.affinity.abilities.AbilityRimeguard;
 import am2.common.affinity.abilities.AbilityTailwind;
 import am2.client.texture.SpellIconManager;
 import am2.common.armor.ArmorHelper;
+import am2.common.config.AMConfig;
 import am2.common.blocks.BlockManaBattery;
 import am2.common.compat.electroblob.EBWizardryCompatBootstrap;
 import am2.common.compat.electroblob.EBWizardryCompatHandler;
@@ -1051,12 +1052,36 @@ public class AMIngameGUI extends Gui {
 //		}
 //	}
 
+    public static final int XP_BAR_WIDTH = 182;
+    public static final int XP_BAR_HEIGHT = 5;
+    // Bar top sits 55px above the screen bottom: clear of the hotbar, vanilla XP bar, health and armour rows.
+    private static final int XP_BAR_BOTTOM_OFFSET = 55;
+    private static final int XP_NUMERIC_GAP = 10;
+
+    /** Top-left of the magic XP bar: centred above the hotbar unless the player has moved it. */
+    public static AMVector2 getXPBarPosition(int screenWidth, int screenHeight) {
+        AMVector2 configured = ArsMagica.config.getXPBarPosition();
+        if (AMConfig.isAutoPosition(configured))
+            return new AMVector2(screenWidth / 2 - XP_BAR_WIDTH / 2, screenHeight - XP_BAR_BOTTOM_OFFSET);
+        return new AMVector2(Math.round(configured.x * screenWidth), Math.round(configured.y * screenHeight));
+    }
+
+    /** Top-left of the XP text: centred over the XP bar (wherever it is) unless the player has moved it. */
+    public static AMVector2 getXPNumericPosition(int screenWidth, int screenHeight, int textWidth) {
+        AMVector2 configured = ArsMagica.config.getXPNumericPosition();
+        if (AMConfig.isAutoPosition(configured)) {
+            AMVector2 bar = getXPBarPosition(screenWidth, screenHeight);
+            return new AMVector2(bar.iX + XP_BAR_WIDTH / 2 - textWidth / 2, bar.iY - XP_NUMERIC_GAP);
+        }
+        return new AMVector2(Math.round(configured.x * screenWidth), Math.round(configured.y * screenHeight));
+    }
+
     public void RenderMagicXP(int i, int j) {
         IEntityExtension props = EntityExtension.For(Minecraft.getMinecraft().player);
         if (props.getCurrentLevel() > 0) {
             GlStateManager.enableBlend();
-            AMVector2 position = this.getShiftedVector(ArsMagica.config.getXPBarPosition(), i, j);
-            AMVector2 dimensions = new AMVector2(182, 5);
+            AMVector2 position = getXPBarPosition(i, j);
+            AMVector2 dimensions = new AMVector2(XP_BAR_WIDTH, XP_BAR_HEIGHT);
             Minecraft.getMinecraft().renderEngine.bindTexture(mc_gui);
             GlStateManager.color(0.5f, 0.5f, 1.0f, ArsMagica.config.showXPAlways() ? 1.0f : AMGuiHelper.instance.getMagicXPBarAlpha());
 
@@ -1073,7 +1098,7 @@ public class AMIngameGUI extends Gui {
 
             if (ArsMagica.config.getShowNumerics() && (ArsMagica.config.showXPAlways() || AMGuiHelper.instance.getMagicXPBarAlpha() > 0)) {
                 String xpStr = I18n.format("am2.gui.xp") + ": " + +(int) (props.getCurrentXP() * 100) + "/" + (int) (props.getMaxXP() * 100);
-                AMVector2 numericPos = this.getShiftedVector(ArsMagica.config.getXPNumericPosition(), i, j);
+                AMVector2 numericPos = getXPNumericPosition(i, j, Minecraft.getMinecraft().fontRenderer.getStringWidth(xpStr));
                 Minecraft.getMinecraft().fontRenderer.drawString(xpStr, numericPos.iX, numericPos.iY, 0x999999);
             }
         }
