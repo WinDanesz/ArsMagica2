@@ -43,6 +43,7 @@ public class AMPotions {
     public static final Potion spell_reflect = placeholder();
     public static final Potion swift_swim = placeholder();
     public static final Potion temporal_anchor = placeholder();
+    public static final Potion thorns = placeholder();
     public static final Potion true_sight = placeholder();
     public static final Potion water_breathing = placeholder();
     public static final Potion watery_grave = placeholder();
@@ -86,6 +87,7 @@ public class AMPotions {
         registerPotion(registry, "spell_reflect", new BuffEffectSpellReflect(false, 0xadffff).setIconIndex(4, 3));
         registerPotion(registry, "swift_swim", new BuffEffectSwiftSwim(false, 0x3b3bff).setIconIndex(4, 7));
         registerPotion(registry, "temporal_anchor", new BuffEffectTemporalAnchor(false, 0xa2a2a2).setIconIndex(3, 4));
+        registerPotion(registry, "thorns", new BuffEffectThorns(false, 0x4f9a2c).setIconIndex(1, 2));
         registerPotion(registry, "true_sight", new BuffEffectTrueSight(false, 0xc400ff).setIconIndex(2, 4));
         registerPotion(registry, "water_breathing", new BuffEffectWaterBreathing(false, 0x0000ff).setIconIndex(2, 0));
         registerPotion(registry, "watery_grave", new PotionWateryGrave(true, 0x0000a2).setIconIndex(4, 0));

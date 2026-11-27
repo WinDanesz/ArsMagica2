@@ -289,7 +289,8 @@ For a while after casting, whenever a creature hurts you, the rest of the spell 
 - Thorns retaliates at most **once a second**. This cooldown is shared by all attackers, so a crowd hitting you still gets one retaliation per second.
 - Damage dealt by a retaliation never sets off another Thorns, so two wizards with Thorns can't bounce a spell back and forth.
 - It only answers creatures: falling, fire and other damage with no attacker do nothing. Blocked hits that deal no damage don't count either.
-- Thorns lasts **30 seconds**, longer with [Duration](/spellcrafting/modifiers#duration). Recasting it replaces the active Thorns. It survives relogging.
+- While it lasts you carry the **Thorns** effect, which shows the time left: **30 seconds**, longer with [Duration](/spellcrafting/modifiers#duration). It costs mana once, when cast; retaliations are free.
+- Drinking milk or being hit by [Dispel](/spellcrafting/components-defense#dispel) removes the effect and ends Thorns early. Recasting it replaces the active Thorns, and dying ends it.
 
 Unlike [Contingency: Damage](/spellcrafting/shapes#contingency-damage), which fires once and is gone, Thorns keeps answering every attack until it runs out. It is not a contingency, so you can have both active at once.
 

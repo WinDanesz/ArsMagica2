@@ -7,6 +7,7 @@ import am2.api.spell.SpellData;
 import am2.api.spell.SpellModifiers;
 import am2.api.spell.SpellShape;
 import am2.common.registry.AMItems;
+import am2.common.registry.AMPotions;
 import am2.common.registry.AMSounds;
 import am2.common.registry.Affinities;
 import am2.common.spell.SpellCastResult;
@@ -18,6 +19,7 @@ import net.minecraft.init.Items;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.SoundCategory;
@@ -33,13 +35,13 @@ import java.util.EnumSet;
  * cooldown per caster (config {@code thorns_cooldown}), whoever the attackers are, and damage dealt by a retaliation
  * never sets off another Thorns.
  *
- * <p>The active spell lives in the entity's persistent data, so it survives relogging until it expires.
+ * <p>The {@link AMPotions#thorns} effect shows that Thorns is active and decides how long it lasts; removing it ends
+ * Thorns. The spell to cast back and the cooldown live in the entity's persistent data next to it.
  */
 public class Thorns extends SpellShape {
 
     private static final String TAG = "am2_thorns";
     private static final String TAG_SPELL = "Spell";
-    private static final String TAG_EXPIRES = "Expires";
     private static final String TAG_READY = "Ready";
 
     /** Set while a retaliation runs, so the damage it deals can't set off Thorns again (server thread only). */
@@ -52,9 +54,10 @@ public class Thorns extends SpellShape {
         int duration = (int) spell.getModifiedValue(ArsMagica.config.getThornsDefaultDuration(), SpellModifiers.DURATION, Operation.MULTIPLY, world, caster, owner);
         NBTTagCompound tag = new NBTTagCompound();
         tag.setTag(TAG_SPELL, spell.copy().writeToNBT(new NBTTagCompound()));
-        tag.setLong(TAG_EXPIRES, world.getTotalWorldTime() + duration);
-        // Recasting replaces the active Thorns, cooldown included
+        // Recasting replaces the active Thorns, duration and cooldown included
         owner.getEntityData().setTag(TAG, tag);
+        owner.removePotionEffect(AMPotions.thorns);
+        owner.addPotionEffect(new PotionEffect(AMPotions.thorns, duration, 0));
         return SpellCastResult.SUCCESS;
     }
 
@@ -63,12 +66,13 @@ public class Thorns extends SpellShape {
         if (retaliating || owner.world.isRemote) return;
         NBTTagCompound data = owner.getEntityData();
         if (!data.hasKey(TAG, Constants.NBT.TAG_COMPOUND)) return;
-        NBTTagCompound tag = data.getCompoundTag(TAG);
-        long now = owner.world.getTotalWorldTime();
-        if (now >= tag.getLong(TAG_EXPIRES)) {
+        // The Thorns effect is what keeps it going: once it runs out or is removed (milk, Dispel), Thorns is over
+        if (!owner.isPotionActive(AMPotions.thorns)) {
             data.removeTag(TAG);
             return;
         }
+        NBTTagCompound tag = data.getCompoundTag(TAG);
+        long now = owner.world.getTotalWorldTime();
         if (now < tag.getLong(TAG_READY)) return;
         Entity source0 = source.getTrueSource();
         if (!(source0 instanceof EntityLivingBase) || source0 == owner || !source0.isEntityAlive()) return;
