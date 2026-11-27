@@ -49,6 +49,7 @@ Add /am respec command returning spent occulus points and unlearning skills
 - fix: Spell books no longer lose their Soulbound enchantment, and Dig's Silk Touch / Fortune no longer stays on the spell that cast it
 - fix: Keystones no longer turn every rune into a black rune when saved, which locked players out of their own Keystone Receptacles. Locked receptacles can now be broken in creative mode
 - fix: AM Spell books no longer directly accept and convert EbWizardry spells into AM spell items. Craft those books into spell items using the Inscription Table -> Crafting Altar
+- fix: The Inscription Table's spell part scrollbar no longer stays hidden after clearing a search by clicking the search box, and it now updates when switching to or from an EbWizardry spell book
 - fix: Changed Fire affinity's water weakness: now it deals damage like it did in 1.7.10 instead of reducing max hp
 - fix: Changed Water affinity's fire weakness: now it deals damage like it did in 1.7.10 instead of reducing max hp
 - fix: Corrected more affinity buff/debuff quirks, updated compendium docs to be more concrete.

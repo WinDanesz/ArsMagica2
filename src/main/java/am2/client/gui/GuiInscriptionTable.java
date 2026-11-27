@@ -96,6 +96,9 @@ public class GuiInscriptionTable extends GuiContainer {
     private GuiSlideControl scrollBar;
 
     private int spellPartScrollOffset = 0;
+    // Filter text and mode the scrollbar was last sized for; null forces a recalculation.
+    private String scrollbarFilter = null;
+    private boolean scrollbarEBWizMode = false;
 
     private String defaultSearchLabel = "\2477\247o" + I18n.format("am2.gui.search");
     private String defaultNameLabel = "\2477\247o" + I18n.format("am2.gui.name");
@@ -155,20 +158,14 @@ public class GuiInscriptionTable extends GuiContainer {
 
         this.buttonList.add(resetSpellButton);
 
-        // Initialize scrollbar for spell parts
-        int totalParts = knownShapes.size() + knownComponents.size() + knownModifiers.size();
-        int totalRows = (totalParts + ICONS_PER_ROW - 1) / ICONS_PER_ROW;
-        int scrollableRows = Math.max(0, totalRows - VISIBLE_ROWS);
-
-        scrollBar = new GuiSlideControl(2, l + 188, i1 + IIconYStart_upper, 50, "", 0, 0, scrollableRows);
+        // Initialize scrollbar for spell parts; its range is set by refreshScrollbar() below
+        scrollBar = new GuiSlideControl(2, l + 188, i1 + IIconYStart_upper, 50, "", 0, 0, 1);
         scrollBar.setVertical();
         scrollBar.setButtonOnly();
         scrollBar.setOverrideTexture(background);
         scrollBar.setButtonProperties(184, 193, 190, 193, 6, 15);
         scrollBar.setScale(1.0f);
         scrollBar.setNoDynamicDisplay(true);
-        scrollBar.enabled = scrollableRows > 0;
-        scrollBar.visible = scrollableRows > 0;
 
         this.buttonList.add(scrollBar);
 
@@ -184,6 +181,8 @@ public class GuiInscriptionTable extends GuiContainer {
         }
 
         searchBar.setText(defaultSearchLabel);
+        scrollbarFilter = null;
+        refreshScrollbar();
 
         // Ensure slot 0 is at the correct position on first render (no flicker).
         if (isEBWizPreserveSlotEnabled()) {
@@ -373,7 +372,7 @@ public class GuiInscriptionTable extends GuiContainer {
     @Override
     protected void keyTyped(char par1, int par2) throws IOException {
         if (searchBar.textboxKeyTyped(par1, par2)) {
-            recalculateScrollbar();
+            refreshScrollbar();
         } else if (nameBar.textboxKeyTyped(par1, par2)) {
             ((ContainerInscriptionTable) this.inventorySlots).setSpellName(nameBar.getText());
         } else {
@@ -419,6 +418,10 @@ public class GuiInscriptionTable extends GuiContainer {
             cachedResult = result;
         }
         wasEBWizMode = ebwizNow;
+
+        // The search text can also change by clicking (clearing it, or restoring the placeholder),
+        // and EBWiz mode changes which parts are listed, so re-size the scrollbar when either changes.
+        refreshScrollbar();
 
         // In EBWiz mode the result is always valid; refresh so the button is
         // never stuck greyed-out from a previous non-EBWiz validation.
@@ -493,6 +496,16 @@ public class GuiInscriptionTable extends GuiContainer {
             count++;
         }
         return count;
+    }
+
+    private void refreshScrollbar() {
+        String filter = searchBar.getText();
+        boolean ebwizMode = isEBWizMode();
+        if (filter.equals(scrollbarFilter) && ebwizMode == scrollbarEBWizMode)
+            return;
+        scrollbarFilter = filter;
+        scrollbarEBWizMode = ebwizMode;
+        recalculateScrollbar();
     }
 
     private void recalculateScrollbar() {
