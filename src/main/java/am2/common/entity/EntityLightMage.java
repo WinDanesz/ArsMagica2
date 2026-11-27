@@ -130,6 +130,13 @@ public class EntityLightMage extends EntityCreature {
     }
 
     @Override
+    public void onLivingUpdate() {
+        // Vanilla only advances the swing animation for EntityMob and EntityPlayer.
+        this.updateArmSwingProgress();
+        super.onLivingUpdate();
+    }
+
+    @Override
     public boolean isAIDisabled() {
         return false;
     }

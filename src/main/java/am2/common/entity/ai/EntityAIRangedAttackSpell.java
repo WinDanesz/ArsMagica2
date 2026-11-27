@@ -172,6 +172,7 @@ public class EntityAIRangedAttackSpell extends EntityAIBase {
         if (entityHost.getAttackTarget() == null)
             return;
         entityHost.faceEntity(entityHost.getAttackTarget(), 180, 180);
+        entityHost.swingArm(EnumHand.MAIN_HAND);
 
         IEntityExtension ext = EntityExtension.For(entityHost);
         float manaBefore = ext.getCurrentMana();
@@ -186,10 +187,6 @@ public class EntityAIRangedAttackSpell extends EntityAIBase {
         LOGGER.info("[{}] POST-CAST mana: {}/{}  (cast={})", entityHost.getName(), manaAfter, manaMax, success);
 
         onSpellCast(spellStack, success);
-
-        if (success) {
-            entityHost.swingArm(EnumHand.MAIN_HAND);
-        }
     }
 
     protected ItemStack chooseSpell() {
