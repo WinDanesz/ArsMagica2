@@ -87,6 +87,17 @@ public class NPCSpells {
     public final ItemStack druid_RootWave;
     public final ItemStack druid_WolfSummon;
 
+    // Mage tricks (see am2.common.entity.ai.MageTrick)
+    public final ItemStack lightTrick_ward;
+    public final ItemStack lightTrick_frostBurst;
+    public final ItemStack lightTrick_radiance;
+    public final ItemStack lightTrick_snare;
+    public final ItemStack darkTrick_siphon;
+    public final ItemStack darkTrick_vanish;
+    public final ItemStack darkTrick_hex;
+    public final ItemStack darkTrick_silence;
+    public final ItemStack darkTrick_manaLeech;
+
     private NPCSpells() {
         lightMage_DiminishedAttack = createSpell(Lists.newArrayList(Projectile(), PhysicalDamage()));
         lightMage_NormalAttack = createSpell(Lists.newArrayList(Projectile(), FrostDamage(), Slow()));
@@ -118,6 +129,16 @@ public class NPCSpells {
         druid_RockThrow = createSpell(Lists.newArrayList(Projectile(), PhysicalDamage()));
         druid_RootWave = createSpell(Lists.newArrayList(Wave(), Radius(), Entangle(), PhysicalDamage()));
         druid_WolfSummon = createSpell(Lists.newArrayList(Self(), Summon()));
+
+        lightTrick_ward = createSpell(Lists.newArrayList(Self(), Shield()));
+        lightTrick_frostBurst = createSpell(Lists.newArrayList(Projectile(), AoE(), FrostDamage(), Slow(), Radius()));
+        lightTrick_radiance = createSpell(Lists.newArrayList(Projectile(), AoE(), Heal(), Radius()));
+        lightTrick_snare = createSpell(Lists.newArrayList(Projectile(), Entangle()));
+        darkTrick_siphon = createSpell(Lists.newArrayList(Projectile(), LifeDrain()));
+        darkTrick_vanish = createSpell(Lists.newArrayList(Self(), Invisibility()));
+        darkTrick_hex = createSpell(Lists.newArrayList(Projectile(), Wither(), Nauseate()));
+        darkTrick_silence = createSpell(Lists.newArrayList(Projectile(), Silence()));
+        darkTrick_manaLeech = createSpell(Lists.newArrayList(Projectile(), ManaDrain()));
         ISpellCaster druidWolfSpell = SpellCaster.of(druid_WolfSummon);
         if (druidWolfSpell != null) {
             druidWolfSpell.getCommonStoredData().setString(ItemCrystalPhylactery.TAG_SUMMON_TYPE, "minecraft:wolf");
@@ -190,6 +211,18 @@ public class NPCSpells {
 
     private SpellPart Slow() {
         return ArsMagicaAPI.getSpellRegistry().getValue(new ResourceLocation("arsmagica2", "slow"));
+    }
+
+    private SpellPart Shield() {
+        return ArsMagicaAPI.getSpellRegistry().getValue(new ResourceLocation("arsmagica2", "shield"));
+    }
+
+    private SpellPart Wither() {
+        return ArsMagicaAPI.getSpellRegistry().getValue(new ResourceLocation("arsmagica2", "wither"));
+    }
+
+    private SpellPart Invisibility() {
+        return ArsMagicaAPI.getSpellRegistry().getValue(new ResourceLocation("arsmagica2", "invisibility"));
     }
 
     private SpellPart Entangle() {

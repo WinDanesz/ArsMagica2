@@ -37,6 +37,16 @@ The mana creeper is a variant on the normal creeper, but instead of a violent ex
 
 Light magi are part of the white council. They are powerful mages who have dedicated themselves to the forces of light. They will heal friendly players and assist them in combat against the various enemies that plague the world of Minecraft. They have a special distaste for Dark Mages.
 
+**Tricks:** besides its attack spell, every Light Mage knows one trick, two if it carries a lightning tome and three if it carries a nature tome. It uses a trick whenever the moment calls for it:
+
+- **Mend:** heals itself when below half health.
+- **Cleanse:** dispels harmful effects on itself.
+- **Blink:** blinks away from anything that gets too close.
+- **Ward:** shields itself when a fight starts.
+- **Frost Burst:** a burst of frost that chills and slows everything around its target. It holds back while a player or another Light Mage is nearby.
+- **Radiance:** a burst of healing light that mends the living around an undead target and sears the undead.
+- **Snare:** entangles a target that keeps its distance.
+
 **Drops:**
 
 - <img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_black.png" alt="Black Rune"/>**Black Rune** (×0–2, 50% chance)
@@ -46,6 +56,17 @@ Light magi are part of the white council. They are powerful mages who have dedic
 ## Dark Mage
 
 Dark magi are part of the Black Court. They are sinister casters who are capable of terrifying feats of magic. These feats come at a price though, dark magi are reviled and twisted beings. They will fight anything living except the undead (which tehnically aren't "living" anyways) and creepers. They will go out of their way to fight a Light Mage.
+
+**Tricks:** besides its attack spell, every Dark Mage knows one trick, two if it carries a lightning tome and three if it carries a nature tome. It uses a trick whenever the moment calls for it:
+
+- **Siphon:** drains its target's life to heal itself when hurt.
+- **Vanish:** turns invisible when badly hurt.
+- **Shadowstep:** teleports behind a distant target, or out of a beating.
+- **Hex:** curses its target with Wither and Nausea.
+- **Silence:** silences players and Light Mages so they can't cast.
+- **Mana Leech:** drains a player's or Light Mage's mana.
+
+Silencing a mage also stops its tricks.
 
 **Drops:**
 

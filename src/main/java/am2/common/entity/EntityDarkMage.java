@@ -1,7 +1,10 @@
 package am2.common.entity;
 
 import am2.ArsMagica;
+import am2.common.entity.ai.EntityAIMageTricks;
 import am2.common.entity.ai.EntityAIRangedAttackSpell;
+import am2.common.entity.ai.MageTrick;
+import am2.common.entity.ai.MageTrickBook;
 import am2.common.entity.ai.selectors.DarkMageEntitySelector;
 import am2.common.extensions.EntityExtension;
 import am2.common.registry.AMItems;
@@ -35,6 +38,8 @@ public class EntityDarkMage extends EntityMob {
 
     public static final DataParameter<Integer> MAGE_SKIN = EntityDataManager.createKey(EntityDarkMage.class, DataSerializers.VARINT);
     public static final DataParameter<Integer> MAGE_BOOK = EntityDataManager.createKey(EntityDarkMage.class, DataSerializers.VARINT);
+
+    private final MageTrickBook tricks = new MageTrickBook(MageTrick.Faction.DARK);
 
     public EntityDarkMage(World world) {
         super(world);
@@ -89,6 +94,7 @@ public class EntityDarkMage extends EntityMob {
         this.tasks.addTask(7, new EntityAILookIdle(this));
         this.tasks.addTask(5, new EntityAIWander(this, this.MovementSpeed()));
         this.tasks.addTask(1, new EntityAIAvoidEntity<EntityManaVortex>(this, EntityManaVortex.class, 10, this.MovementSpeed(), this.ActionSpeed()));
+        this.tasks.addTask(1, new EntityAIMageTricks(this, this.tricks));
 
         this.tasks.addTask(3, new EntityAIRangedAttackSpell(this, this.MovementSpeed(), 40, NPCSpells.getInstance().darkMage_DiminishedAttack));
         this.tasks.addTask(4, new EntityAIAttackMelee(this, this.MovementSpeed(), false));
@@ -138,6 +144,7 @@ public class EntityDarkMage extends EntityMob {
             this.dataManager.set(MAGE_SKIN, par1nbtTagCompound.getInteger("am2_dm_skin"));
         if (par1nbtTagCompound.hasKey("am2_dm_book"))
             this.dataManager.set(MAGE_BOOK, par1nbtTagCompound.getInteger("am2_dm_book"));
+        this.tricks.readFromNBT(par1nbtTagCompound);
     }
 
     @Override
@@ -145,6 +152,20 @@ public class EntityDarkMage extends EntityMob {
         super.writeEntityToNBT(par1nbtTagCompound);
         par1nbtTagCompound.setInteger("am2_dm_skin", this.dataManager.get(MAGE_SKIN));
         par1nbtTagCompound.setInteger("am2_dm_book", this.dataManager.get(MAGE_BOOK));
+        this.tricks.writeToNBT(par1nbtTagCompound);
+    }
+
+    public MageTrickBook getTricks() {
+        return this.tricks;
+    }
+
+    @Override
+    public void onLivingUpdate() {
+        super.onLivingUpdate();
+        // Rolled on the first tick rather than at spawn so spawn eggs and old saves get tricks too.
+        // By now getCanSpawnHere has picked the mage's tier (MAGE_BOOK; -1 once disarmed).
+        if (!this.world.isRemote && !this.tricks.isRolled())
+            this.tricks.roll(this.dataManager.get(MAGE_BOOK), this.rand);
     }
 
     private int getAverageNearbyPlayerMagicLevel() {

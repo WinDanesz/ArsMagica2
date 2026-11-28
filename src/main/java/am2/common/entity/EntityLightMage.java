@@ -2,7 +2,10 @@ package am2.common.entity;
 
 import am2.ArsMagica;
 import am2.common.entity.ai.EntityAIAllyManaLink;
+import am2.common.entity.ai.EntityAIMageTricks;
 import am2.common.entity.ai.EntityAIRangedAttackSpell;
+import am2.common.entity.ai.MageTrick;
+import am2.common.entity.ai.MageTrickBook;
 import am2.common.entity.ai.selectors.LightMageEntitySelector;
 import am2.common.extensions.EntityExtension;
 import am2.common.extensions.SkillData;
@@ -48,6 +51,8 @@ public class EntityLightMage extends EntityCreature {
     public static final DataParameter<Integer> MAGE_SKIN = EntityDataManager.createKey(EntityLightMage.class, DataSerializers.VARINT);
     public static final DataParameter<Integer> MAGE_BOOK = EntityDataManager.createKey(EntityLightMage.class, DataSerializers.VARINT);
 
+    private final MageTrickBook tricks = new MageTrickBook(MageTrick.Faction.LIGHT);
+
     public EntityLightMage(World world) {
         super(world);
         setSize(0.6F, 1.8F);
@@ -86,6 +91,7 @@ public class EntityLightMage extends EntityCreature {
         this.tasks.addTask(7, new EntityAILookIdle(this));
         this.tasks.addTask(5, new EntityAIWander(this, MovementSpeed()));
         this.tasks.addTask(1, new EntityAIAvoidEntity<EntityManaVortex>(this, EntityManaVortex.class, 10, MovementSpeed(), ActionSpeed()));
+        this.tasks.addTask(1, new EntityAIMageTricks(this, tricks));
 
         this.tasks.addTask(3, new EntityAIAllyManaLink(this));
 
@@ -106,6 +112,7 @@ public class EntityLightMage extends EntityCreature {
             this.dataManager.set(MAGE_SKIN, par1nbtTagCompound.getInteger("am2_lm_skin"));
         if (par1nbtTagCompound.hasKey("am2_lm_book"))
             this.dataManager.set(MAGE_BOOK, par1nbtTagCompound.getInteger("am2_lm_book"));
+        tricks.readFromNBT(par1nbtTagCompound);
     }
 
     @Override
@@ -114,6 +121,11 @@ public class EntityLightMage extends EntityCreature {
 
         par1nbtTagCompound.setInteger("am2_lm_skin", this.dataManager.get(MAGE_SKIN));
         par1nbtTagCompound.setInteger("am2_lm_book", this.dataManager.get(MAGE_BOOK));
+        tricks.writeToNBT(par1nbtTagCompound);
+    }
+
+    public MageTrickBook getTricks() {
+        return tricks;
     }
 
     @Override
@@ -134,6 +146,10 @@ public class EntityLightMage extends EntityCreature {
         // Vanilla only advances the swing animation for EntityMob and EntityPlayer.
         this.updateArmSwingProgress();
         super.onLivingUpdate();
+        // Rolled on the first tick rather than at spawn so spawn eggs, summons and old saves get tricks too.
+        // By now getCanSpawnHere has picked the mage's tier (MAGE_BOOK).
+        if (!this.world.isRemote && !tricks.isRolled())
+            tricks.roll(this.dataManager.get(MAGE_BOOK), this.rand);
     }
 
     @Override
@@ -237,8 +253,10 @@ public class EntityLightMage extends EntityCreature {
                 this.dataManager.set(MAGE_BOOK, 2);
             }
             if (levelRand > 30) {
+                // Augmented mages keep the normal attack as a fallback, as in the original, but stay marked augmented.
                 this.tasks.addTask(3, new EntityAIRangedAttackSpell(this, MovementSpeed(), 40, NPCSpells.getInstance().lightMage_NormalAttack));
-                this.dataManager.set(MAGE_BOOK, 1);
+                if (levelRand <= 60)
+                    this.dataManager.set(MAGE_BOOK, 1);
             }
         }
         return isValidLightLevel() && super.getCanSpawnHere();
