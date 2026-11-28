@@ -53,7 +53,7 @@ public class EntityDarkMage extends EntityMob {
     protected void entityInit() {
         super.entityInit();
         this.dataManager.register(MAGE_BOOK, 0);
-        this.dataManager.register(MAGE_SKIN, this.rand.nextInt(13) + 1);
+        this.dataManager.register(MAGE_SKIN, this.rand.nextInt(16) + 1);
     }
 
     public void disarm() {
