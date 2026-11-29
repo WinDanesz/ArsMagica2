@@ -166,6 +166,8 @@ public class GuiInscriptionTable extends GuiContainer {
 
     private GuiTextField searchBar;
     private GuiTextField nameBar;
+    /** Default name offered for the current parts, shown in the empty name field; empty when there is none. */
+    private String suggestedName = "";
     private GuiButtonVariableDims createSpellButton;
     private GuiButtonVariableDims clearPartsButton;
 
@@ -316,6 +318,7 @@ public class GuiInscriptionTable extends GuiContainer {
             createSpellButton.enabled = result.valid;
         }
         clearPartsButton.enabled = !isReadOnly() && container.hasRecipeParts();
+        suggestedName = ebwiz || isReadOnly() ? "" : container.getSuggestedSpellName();
 
         paletteScroll = clamp(paletteScroll, 0, maxPaletteScroll());
         recipeScroll = clamp(recipeScroll, 0, maxRecipeScroll());
@@ -694,8 +697,17 @@ public class GuiInscriptionTable extends GuiContainer {
             fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.search"), SEARCH_X + 4, SEARCH_Y + 1, 0x808080);
         }
         nameBar.drawTextBox();
-        if (nameBar.getText().isEmpty() && !nameBar.isFocused()) {
-            fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.name"), NAME_X, NAME_Y, HINT_COLOR);
+        if (nameBar.getText().isEmpty()) {
+            if (!suggestedName.isEmpty()) {
+                // Left empty, the spell gets this name; Tab copies it into the field to edit.
+                String hint = fontRenderer.trimStringToWidth(suggestedName, NAME_W);
+                fontRenderer.drawString("\u00a7o" + hint, NAME_X, NAME_Y, HINT_COLOR);
+                if (x >= NAME_X && x < NAME_X + NAME_W && y >= NAME_Y - 2 && y < NAME_Y + NAME_H) {
+                    tooltip.add(I18n.format("am2.gui.suggestedName.tooltip"));
+                }
+            } else if (!nameBar.isFocused()) {
+                fontRenderer.drawString("\u00a7o" + I18n.format("am2.gui.name"), NAME_X, NAME_Y, HINT_COLOR);
+            }
         }
 
         drawStatus(x, y);
@@ -1126,6 +1138,9 @@ public class GuiInscriptionTable extends GuiContainer {
     protected void keyTyped(char typedChar, int keyCode) throws IOException {
         if (searchBar.textboxKeyTyped(typedChar, keyCode)) {
             paletteScroll = clamp(paletteScroll, 0, maxPaletteScroll());
+        } else if (keyCode == Keyboard.KEY_TAB && nameBar.isFocused() && nameBar.getText().isEmpty() && !suggestedName.isEmpty()) {
+            nameBar.setText(suggestedName);
+            container.setSpellName(nameBar.getText());
         } else if (nameBar.textboxKeyTyped(typedChar, keyCode)) {
             container.setSpellName(nameBar.getText());
         } else {

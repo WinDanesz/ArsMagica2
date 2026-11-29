@@ -263,6 +263,10 @@ public class ContainerInscriptionTable extends Container {
         table.setSpellName(name);
     }
 
+    public String getSuggestedSpellName() {
+        return table.getSuggestedSpellName();
+    }
+
     public void giveSpellToPlayer(EntityPlayer player) {
         table.createSpellForPlayer(player);
     }

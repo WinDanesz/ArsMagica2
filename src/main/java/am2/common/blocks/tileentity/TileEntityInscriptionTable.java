@@ -21,6 +21,7 @@ import am2.common.power.PowerTypes;
 import am2.common.registry.AMBlocks;
 import am2.common.registry.AMItems;
 import am2.common.spell.SpellCaster;
+import am2.common.spell.SpellNameSuggester;
 import am2.common.spell.SpellValidator;
 import am2.common.spell.modifier.IEBWizExclusive;
 import am2.common.utils.KeyValuePair;
@@ -679,7 +680,7 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
                         caster.getBaseManaCost(caster.getCurrentShapeGroup()));
             }
 
-            stack.getTagCompound().setString("suggestedName", this.currentSpellName);
+            stack.getTagCompound().setString("suggestedName", this.getEffectiveSpellName());
             stack.getTagCompound().setString("creatorName", player.getName());
 
             // Fix for creative mode: Replace the book in the slot with the spell item
@@ -863,9 +864,10 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
             }
             bookstack.getTagCompound().setString("spell_mod_version", ArsMagica.instance.getVersion());
 
-            bookstack.setStackDisplayName(formatSpellRecipeName(this.currentSpellName));
+            String spellName = this.getEffectiveSpellName();
+            bookstack.setStackDisplayName(formatSpellRecipeName(spellName));
             // Raw name for the Crafting Altar, so it doesn't suggest "Spell Recipe of <name>" for the spell
-            bookstack.getTagCompound().setString(SPELL_NAME_TAG, this.currentSpellName != null ? this.currentSpellName : "");
+            bookstack.getTagCompound().setString(SPELL_NAME_TAG, spellName);
 
             // The spell parts and name stay on the desk, so similar spells can be written one after another.
             // The Clear button empties them.
@@ -1008,8 +1010,9 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
         if (stack.isEmpty() || stack.getItem() != Items.WRITTEN_BOOK) return;
         if (stack.hasTagCompound() && stack.getTagCompound().getBoolean("spellFinalized")) return;
 
-        if (this.currentSpellName != null && !this.currentSpellName.isEmpty()) {
-            stack.setStackDisplayName(I18n.translateToLocalFormatted("am2.tooltip.spellRecipeOf", this.currentSpellName));
+        String spellName = this.getEffectiveSpellName();
+        if (!spellName.isEmpty()) {
+            stack.setStackDisplayName(I18n.translateToLocalFormatted("am2.tooltip.spellRecipeOf", spellName));
         } else {
             stack.setStackDisplayName(I18n.translateToLocalFormatted("am2.tooltip.unfinishedSpellRecipe"));
         }
@@ -1046,6 +1049,17 @@ public class TileEntityInscriptionTable extends TileEntity implements IInventory
 
     public String getSpellName() {
         return this.currentSpellName != null ? this.currentSpellName : "";
+    }
+
+    /** The default name offered for the current parts, e.g. "Fire Projectile"; empty when there is nothing to name. */
+    public String getSuggestedSpellName() {
+        return SpellNameSuggester.suggest(this.shapeGroups, this.currentRecipe);
+    }
+
+    /** The typed spell name, or the suggested one when the name was left empty. */
+    public String getEffectiveSpellName() {
+        String name = this.getSpellName();
+        return name.isEmpty() ? this.getSuggestedSpellName() : name;
     }
 
     public void reverseEngineerSpell(ItemStack stack) {

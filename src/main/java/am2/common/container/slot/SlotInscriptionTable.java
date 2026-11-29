@@ -86,7 +86,7 @@ public class SlotInscriptionTable extends Slot {
             ItemStack stack2 = new ItemStack(Items.WRITTEN_BOOK);
             if (stack.hasTagCompound())
                 stack2.setTagCompound(stack.getTagCompound());
-            String spellName = ((TileEntityInscriptionTable) this.inventory).getSpellName();
+            String spellName = ((TileEntityInscriptionTable) this.inventory).getEffectiveSpellName();
             stack2.setStackDisplayName(!spellName.isEmpty()
                     ? TileEntityInscriptionTable.formatSpellRecipeName(spellName)
                     : I18n.translateToLocalFormatted("am2.tooltip.unfinishedSpellRecipe"));
