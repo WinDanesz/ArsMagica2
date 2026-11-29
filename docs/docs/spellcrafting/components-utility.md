@@ -37,6 +37,7 @@ Each component has a base mana cost, which the spell's shapes multiply, and one 
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_harvest_plants.png" alt="Harvest"/> | [Harvest](/spellcrafting/components-utility#harvest) | <span class="am-tag am-tier-green">Green</span> | Utility | 60 | <span class="am-tag am-aff-nature">Nature</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_invisibility.png" alt="Invisibility"/> | [Invisibility](/spellcrafting/components-utility#invisibility) | <span class="am-tag am-tier-green">Green</span> | Utility | 80 | <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mark.png" alt="Mark"/> | [Mark](/spellcrafting/components-utility#mark) | <span class="am-tag am-tier-green">Green</span> | Utility | 5 | <span class="am-tag am-aff-none">None</span> |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mend.png" alt="Mend"/> | [Mend](/spellcrafting/components-utility#mend) | <span class="am-tag am-tier-green">Green</span> | Utility | 350 | <span class="am-tag am-aff-earth">Earth</span> <span class="am-tag am-aff-life">Life</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_recall.png" alt="Recall"/> | [Recall](/spellcrafting/components-utility#recall) | <span class="am-tag am-tier-green">Green</span> | Utility | 500 | <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_rift.png" alt="Rift Storage"/> | [Rift Storage](/spellcrafting/components-utility#rift-storage) | <span class="am-tag am-tier-green">Green</span> | Utility | 90 | <span class="am-tag am-aff-none">None</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_telekinesis.png" alt="Telekinesis"/> | [Telekinesis](/spellcrafting/components-utility#telekinesis) | <span class="am-tag am-tier-green">Green</span> | Utility | 6 | <span class="am-tag am-aff-arcane">Arcane</span> |
@@ -359,6 +360,25 @@ You can magically mark a location, which you can recall to from almost anywhere.
 **Crafting Altar ingredients:**
 
 <ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_red.png" alt="Red Rune"/>Red Rune</li><li>Map</li></ul>
+
+## Mend
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mend.png" alt="Mend"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Utility tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-utility#place-block">Place Block</a></td></tr><tr><th>Mana cost</th><td>350</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-earth">Earth</span> <span class="am-tag am-aff-life">Life</span></td></tr><tr><th>Modified by</th><td><a href="/ArsMagica2/spellcrafting/modifiers#healing">Healing</a></td></tr></tbody></table>
+
+With a little earth and a little life, you can undo wear and tear. Mend only works in a **channeled** spell, one that starts with [Channel](/spellcrafting/shapes#channel), [Beam](/spellcrafting/shapes#beam) or [Cone](/spellcrafting/shapes#cone), and the Inscription Table refuses any other. It drinks mana quickly.
+
+While you keep channeling, each pulse (every 10 ticks by default) repairs 2.5% of one damaged item's maximum durability, about 5% a second. Healing modifiers increase that.
+
+- **Channel** mends the items in your own hands.
+- **Beam** and **Cone** mend a random held or worn piece of whoever you hit.
+
+Only items that are actually damaged are picked, and items that can't be repaired at an anvil are not affected.
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_earth.png" alt="Earth Essence"/>Earth Essence</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_life.png" alt="Life Essence"/>Life Essence</li><li>Anvil</li></ul>
 
 ## Recall
 

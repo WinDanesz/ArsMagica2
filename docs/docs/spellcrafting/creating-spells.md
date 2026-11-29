@@ -23,6 +23,9 @@ Some shapes change how chaining works:
 
 - **Principum** shapes (the contingencies, Thorns, Rune, Glyph) need another shape after them, since they only decide *when* the rest of the spell fires.
 - **Terminus** shapes end the chain; any shapes after them are ignored.
+  A shape carrying the [Barrage](/spellcrafting/modifiers#barrage) modifier counts as Terminus too, and the Inscription Table won't write shapes after it.
+
+Some components only work while channeled. [Mend](/spellcrafting/components-utility#mend) needs the spell to start with a channeled shape ([Channel](/spellcrafting/shapes#channel), [Beam](/spellcrafting/shapes#beam) or [Cone](/spellcrafting/shapes#cone)), and the Inscription Table won't write the spell otherwise.
 
 ### Shape groups
 
@@ -37,6 +40,8 @@ Shape groups hold only shapes and modifiers, up to four parts each. The Inscript
 3. Drag shapes and modifiers into the brown **shape group** squares if you want shape groups.
 4. Drag the parts of the spell, in order, into the **spell grammar** row at the bottom. It can hold shapes, components and modifiers.
 5. Name the spell and write it. The book becomes a **spell recipe**.
+
+Taking the recipe out leaves the spell's parts and name on the table, so you can write a similar spell straight away. Press **Clear**, to the right of the spell grammar row, to remove every part.
 
 Read the recipe book: it recaps the spell, lists every ingredient and the etherium it needs, and shows the spell's affinity breakdown.
 

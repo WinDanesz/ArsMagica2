@@ -38,6 +38,7 @@ Each component has a base mana cost, which the spell's shapes multiply, and one 
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_chrono_anchor.png" alt="Chrono Anchor"/> | [Chrono Anchor](/spellcrafting/components-defense#chrono-anchor) | <span class="am-tag am-tier-red">Red</span> | Defense | 80 | <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_flight.png" alt="Flight"/> | [Flight](/spellcrafting/components-defense#flight) | <span class="am-tag am-tier-red">Red</span> | Defense | 80 | <span class="am-tag am-aff-air">Air</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_grounding.png" alt="Grounding"/> | [Grounding](/spellcrafting/components-defense#grounding) | <span class="am-tag am-tier-red">Red</span> | Defense | 80 | <span class="am-tag am-aff-earth">Earth</span> |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_purloin.png" alt="Purloin"/> | [Purloin](/spellcrafting/components-defense#purloin) | <span class="am-tag am-tier-red">Red</span> | Defense | 250 | <span class="am-tag am-aff-ender">Ender</span> <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_reflect.png" alt="Reflect"/> | [Reflect](/spellcrafting/components-defense#reflect) | <span class="am-tag am-tier-red">Red</span> | Defense | 1440 | <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/> | [Mana Link](/spellcrafting/components-defense#mana-link) | <span class="am-tag am-tier-silver">Silver</span> | Defense | 0 | <span class="am-tag am-aff-lightning">Lightning</span> <span class="am-tag am-aff-ender">Ender</span> <span class="am-tag am-aff-arcane">Arcane</span> |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_shield.png" alt="Mana Shield"/> | [Mana Shield](/spellcrafting/components-defense#mana-shield) | <span class="am-tag am-tier-silver">Silver</span> | Defense | 0 | <span class="am-tag am-aff-arcane">Arcane</span> |
@@ -382,6 +383,18 @@ Gravity itself tightened its grip. The target can no longer fly: creative-mode f
 **Crafting Altar ingredients:**
 
 <ul class="am-reagents"><li>Feather</li><li>Anvil</li></ul>
+
+## Purloin
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_purloin.png" alt="Purloin"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Defense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/components-defense#dispel">Dispel</a></td></tr><tr><th>Mana cost</th><td>250</td></tr><tr><th>Affinity</th><td><span class="am-tag am-aff-ender">Ender</span> <span class="am-tag am-aff-arcane">Arcane</span></td></tr><tr><th>Modified by</th><td>None</td></tr></tbody></table>
+
+Why brew your own potions when others have already done the work? Purloin takes the target's strongest helpful effect (the highest level, then the one with the most time left) and gives it to you with whatever time it had left, up to five minutes. Harmful and instant effects are left where they are. Taking Flight or Levitation from a player also takes away their flying.
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_ender.png" alt="Ender Essence"/>Ender Essence</li><li>Glass Bottle</li><li>Ender Pearl</li></ul>
 
 ## Reflect
 

@@ -37,7 +37,7 @@ All of these can be changed in **Options → Controls → Ars Magica 2**.
 | Command | Permission | What it does |
 |---|---|---|
 | `/amuicfg` | everyone | Opens the HUD layout editor (client side). |
-| `/am magiclevel <level> [target]` | operator | Sets the magic level (and mana) of you or a target. `/am2` works too. |
+| `/am magiclevel <level> [target]` | operator | Sets the magic level (and mana) of you or a target. |
 | `/am setmana <amount> [target]` | operator | Sets current mana, capped at the maximum. |
 | `/am infusexp <amount>` | operator | Adds infused XP to the armor piece in your main hand (for [imbuements](/mechanics/armor-and-imbuements)). |
 | `/am unlockcompendium <all\|entryId> [player]` | operator | Unlocks Arcane Compendium entries. |

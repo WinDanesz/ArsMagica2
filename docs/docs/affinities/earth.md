@@ -22,6 +22,7 @@ Casting these components shifts you towards Earth affinity.
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity_well.png" alt="Gravity Well"/> [Gravity Well](/spellcrafting/components-defense#gravity-well)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_grounding.png" alt="Grounding"/> [Grounding](/spellcrafting/components-defense#grounding)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_knockback.png" alt="Knockback"/> [Knockback](/spellcrafting/components-offense#knockback)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mend.png" alt="Mend"/> [Mend](/spellcrafting/components-utility#mend)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_physical_damage.png" alt="Physical Damage"/> [Physical Damage](/spellcrafting/components-offense#physical-damage)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_place_block.png" alt="Place Block"/> [Place Block](/spellcrafting/components-utility#place-block)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_plow.png" alt="Plow"/> [Plow](/spellcrafting/components-utility#plow)

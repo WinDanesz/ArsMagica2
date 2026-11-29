@@ -23,6 +23,7 @@ Casting these components shifts you towards Arcane affinity.
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_link.png" alt="Mana Link"/> [Mana Link](/spellcrafting/components-defense#mana-link)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mana_shield.png" alt="Mana Shield"/> [Mana Shield](/spellcrafting/components-defense#mana-shield)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_metamorphosis.png" alt="Metamorphosis"/> [Metamorphosis](/spellcrafting/components-offense#metamorphosis)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_purloin.png" alt="Purloin"/> [Purloin](/spellcrafting/components-defense#purloin)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_recall.png" alt="Recall"/> [Recall](/spellcrafting/components-utility#recall)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_reflect.png" alt="Reflect"/> [Reflect](/spellcrafting/components-defense#reflect)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_reveal.png" alt="Reveal"/> [Reveal](/spellcrafting/components-utility#reveal)

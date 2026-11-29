@@ -15,8 +15,10 @@ Modifiers **change an aspect of a spell**: more damage, longer duration, bigger 
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity.png" alt="Gravity"/> | [Gravity](/spellcrafting/modifiers#gravity) | <span class="am-tag am-tier-blue">Blue</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_target_non_solid.png" alt="Target Non-Solid Blocks"/> | [Target Non-Solid Blocks](/spellcrafting/modifiers#target-non-solid-blocks) | <span class="am-tag am-tier-blue">Blue</span> | Utility |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravitate.png" alt="Gravitate"/> | [Gravitate](/spellcrafting/modifiers#gravitate) | <span class="am-tag am-tier-green">Green</span> | Defense |  |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_homing.png" alt="Homing"/> | [Homing](/spellcrafting/modifiers#homing) | <span class="am-tag am-tier-green">Green</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/> | [Mining Power](/spellcrafting/modifiers#mining-power) | <span class="am-tag am-tier-green">Green</span> | Utility |  |  |
 | <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_rune_procs.png" alt="Rune Procs"/> | [Rune Procs](/spellcrafting/modifiers#rune-procs) | <span class="am-tag am-tier-green">Green</span> | Defense |  |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_barrage.png" alt="Barrage"/> | [Barrage](/spellcrafting/modifiers#barrage) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_damage.png" alt="Damage"/> | [Damage](/spellcrafting/modifiers#damage) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_duration.png" alt="Duration"/> | [Duration](/spellcrafting/modifiers#duration) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
 | <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_healing.png" alt="Healing"/> | [Healing](/spellcrafting/modifiers#healing) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
@@ -105,6 +107,18 @@ You have learned to weave gravitational attraction into your zone and puddle spe
 
 <ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_earth.png" alt="Earth Essence"/>Earth Essence</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_water.png" alt="Water Essence"/>Water Essence</li><li>Compass</li></ul>
 
+## Homing
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_homing.png" alt="Homing"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-green">Green</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/modifiers#bounce">Bounce</a></td></tr><tr><th>Modifies</th><td>Homing</td></tr></tbody></table>
+
+Your projectiles have learned to hunt. A [Projectile](/spellcrafting/shapes#projectile) with Homing locks on to the nearest creature ahead of it, within 12 blocks and in plain sight, and curves toward it. It never chases you, your summons or your pets, and it picks a new target if the first one dies or gets away. Each extra Homing modifier makes it turn more sharply.
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_air.png" alt="Air Essence"/>Air Essence</li><li>Eye of Ender</li><li>Arrow</li></ul>
+
 ## Mining Power
 
 <img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/>
@@ -128,6 +142,26 @@ Increases the number of times a rune can apply its effect before being destroyed
 **Crafting Altar ingredients:**
 
 <ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_arcane.png" alt="Arcane Essence"/>Arcane Essence</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_blue.png" alt="Blue Rune"/>Blue Rune</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_white.png" alt="White Rune"/>White Rune</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_purple.png" alt="Purple Rune"/>Purple Rune</li><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/rune_black.png" alt="Black Rune"/>Black Rune</li></ul>
+
+## Barrage
+
+<img class="am-entry-icon am-spell-icon" src="/ArsMagica2/img/icons/spell_barrage.png" alt="Barrage"/>
+
+<table class="am-facts"><tbody><tr><th>Occulus</th><td>Offense tree, <span class="am-tag am-tier-red">Red</span></td></tr><tr><th>Requires</th><td><a href="/ArsMagica2/spellcrafting/modifiers#homing">Homing</a></td></tr><tr><th>Mana multiplier</th><td>×1.5 each</td></tr><tr><th>Modifies</th><td>Barrage, Damage</td></tr></tbody></table>
+
+Why fire one projectile when you could fire a handful? A [Projectile](/spellcrafting/shapes#projectile) with Barrage fires a horizontal fan of smaller projectiles, two more for each Barrage modifier: three, five, or seven at most (more than three Barrage modifiers add nothing).
+
+- Each creature can only be hit **once per volley**; the rest of the volley flies through it.
+- Every Barrage modifier multiplies the spell's damage by 0.65: each projectile deals 65% with one, about 42% with two and about 27% with three.
+- Every projectile carries the other projectile modifiers, such as Bounce, Piercing and Gravity.
+- With [Homing](/spellcrafting/modifiers#homing), the projectiles spread out over different targets instead of all chasing the same one.
+- A volley **ends the spell**: like a Terminus shape, no shapes can come after a Barrage Projectile, and the Inscription Table refuses spells that try.
+
+A barrage is for crowds: against a single foe it deals less than a normal Projectile.
+
+**Crafting Altar ingredients:**
+
+<ul class="am-reagents"><li><img class="am-icon-sm" src="/ArsMagica2/img/icons/essence_air.png" alt="Air Essence"/>Air Essence</li><li>Dispenser</li><li>Arrow</li></ul>
 
 ## Damage
 

@@ -25,6 +25,7 @@ Casting these components shifts you towards Ender affinity.
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_night_vision.png" alt="Night Vision"/> [Night Vision](/spellcrafting/components-utility#night-vision)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_phase_shift.png" alt="Phase Shift"/> [Phase Shift](/spellcrafting/components-utility#phase-shift)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_place_block.png" alt="Place Block"/> [Place Block](/spellcrafting/components-utility#place-block)
+- <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_purloin.png" alt="Purloin"/> [Purloin](/spellcrafting/components-defense#purloin)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_random_teleport.png" alt="Random Teleport"/> [Random Teleport](/spellcrafting/components-utility#random-teleport)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_silence.png" alt="Silence"/> [Silence](/spellcrafting/components-offense#silence)
 - <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_summon.png" alt="Summon"/> [Summon](/spellcrafting/components-defense#summon)

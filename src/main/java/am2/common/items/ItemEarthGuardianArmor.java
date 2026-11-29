@@ -2,10 +2,12 @@ package am2.common.items;
 
 import am2.client.utils.ModelLibrary;
 import am2.common.armor.ArsMagicaArmorMaterial;
+import am2.common.enchantments.AMEnchantmentHelper;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -13,6 +15,7 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -65,4 +68,11 @@ public class ItemEarthGuardianArmor extends AMArmor {
         return 16;
     }
 
+    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
+    @Override
+    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
+        if (isInCreativeTab(tab)) {
+            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
+        }
+    }
 }

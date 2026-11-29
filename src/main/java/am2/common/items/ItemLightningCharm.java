@@ -1,9 +1,11 @@
 package am2.common.items;
 
 import am2.api.math.AMVector3;
+import am2.common.enchantments.AMEnchantmentHelper;
 import am2.common.utils.MathUtilities;
 import am2.common.compat.baubles.IBaubleItem;
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -14,6 +16,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.text.translation.I18n;
 import net.minecraft.world.World;
@@ -123,5 +126,13 @@ public class ItemLightningCharm extends Item implements IBaubleItem {
         tooltip.add(I18n.translateToLocalFormatted(isActive(stack) ? "am2.tooltip.lightning_charm.active" : "am2.tooltip.lightning_charm.inactive"));
         tooltip.add(I18n.translateToLocalFormatted("am2.tooltip.lightning_charm.toggle_hint"));
         super.addInformation(stack, world, tooltip, flag);
+    }
+
+    /** Boss drops are soulbound when looted, so the creative tab and JEI show them soulbound too. */
+    @Override
+    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
+        if (isInCreativeTab(tab)) {
+            items.add(AMEnchantmentHelper.soulbindStack(new ItemStack(this)));
+        }
     }
 }
