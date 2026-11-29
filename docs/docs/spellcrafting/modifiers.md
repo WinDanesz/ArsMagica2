@@ -9,31 +9,31 @@ Modifiers **change an aspect of a spell**: more damage, longer duration, bigger 
 
 | | Name | Tier | Tree | Mana | Affinity |
 |---|---|---|---|---|---|
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_bounce.png" alt="Bounce"/> | [Bounce](/spellcrafting/modifiers#bounce) | <span class="am-tag am-tier-blue">Blue</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_colour.png" alt="Colour"/> | [Colour](/spellcrafting/modifiers#colour) | <span class="am-tag am-tier-blue">Blue</span> | Talent |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_feather_touch.png" alt="Feather Touch"/> | [Feather Touch](/spellcrafting/modifiers#feather-touch) | <span class="am-tag am-tier-blue">Blue</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity.png" alt="Gravity"/> | [Gravity](/spellcrafting/modifiers#gravity) | <span class="am-tag am-tier-blue">Blue</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_target_non_solid.png" alt="Target Non-Solid Blocks"/> | [Target Non-Solid Blocks](/spellcrafting/modifiers#target-non-solid-blocks) | <span class="am-tag am-tier-blue">Blue</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravitate.png" alt="Gravitate"/> | [Gravitate](/spellcrafting/modifiers#gravitate) | <span class="am-tag am-tier-green">Green</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_homing.png" alt="Homing"/> | [Homing](/spellcrafting/modifiers#homing) | <span class="am-tag am-tier-green">Green</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/> | [Mining Power](/spellcrafting/modifiers#mining-power) | <span class="am-tag am-tier-green">Green</span> | Utility |  |  |
-| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_rune_procs.png" alt="Rune Procs"/> | [Rune Procs](/spellcrafting/modifiers#rune-procs) | <span class="am-tag am-tier-green">Green</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_barrage.png" alt="Barrage"/> | [Barrage](/spellcrafting/modifiers#barrage) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_damage.png" alt="Damage"/> | [Damage](/spellcrafting/modifiers#damage) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_duration.png" alt="Duration"/> | [Duration](/spellcrafting/modifiers#duration) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_healing.png" alt="Healing"/> | [Healing](/spellcrafting/modifiers#healing) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_lunar.png" alt="Lunar"/> | [Lunar](/spellcrafting/modifiers#lunar) | <span class="am-tag am-tier-red">Red</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_piercing.png" alt="Piercing"/> | [Piercing](/spellcrafting/modifiers#piercing) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_radius.png" alt="Radius"/> | [Radius](/spellcrafting/modifiers#radius) | <span class="am-tag am-tier-red">Red</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_range.png" alt="Range"/> | [Range](/spellcrafting/modifiers#range) | <span class="am-tag am-tier-red">Red</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_solar.png" alt="Solar"/> | [Solar](/spellcrafting/modifiers#solar) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_speed.png" alt="Speed"/> | [Speed](/spellcrafting/modifiers#speed) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_tether.png" alt="Tether"/> | [Tether](/spellcrafting/modifiers#tether) | <span class="am-tag am-tier-red">Red</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_velocity_added.png" alt="Velocity Added"/> | [Velocity Added](/spellcrafting/modifiers#velocity-added) | <span class="am-tag am-tier-red">Red</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_buff_power.png" alt="Buff Power"/> | [Buff Power](/spellcrafting/modifiers#buff-power) | <span class="am-tag am-tier-silver">Silver</span> | Defense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_dismembering.png" alt="Dismembering"/> | [Dismembering](/spellcrafting/modifiers#dismembering) | <span class="am-tag am-tier-silver">Silver</span> | Offense |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_prosperity.png" alt="Prosperity"/> | [Prosperity](/spellcrafting/modifiers#prosperity) | <span class="am-tag am-tier-silver">Silver</span> | Utility |  |  |
-| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_ebwiz_blast.png" alt="Arcane Blast"/> | [Arcane Blast](/spellcrafting/modifiers#arcane-blast) | <span class="am-tag am-tier-silver">Silver</span> | Offense |  |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_bounce.png" alt="Bounce"/> | [Bounce](/spellcrafting/modifiers#bounce) | <span class="am-tag am-tier-blue">Blue</span> | Offense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_colour.png" alt="Colour"/> | [Colour](/spellcrafting/modifiers#colour) | <span class="am-tag am-tier-blue">Blue</span> | Talent | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_feather_touch.png" alt="Feather Touch"/> | [Feather Touch](/spellcrafting/modifiers#feather-touch) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravity.png" alt="Gravity"/> | [Gravity](/spellcrafting/modifiers#gravity) | <span class="am-tag am-tier-blue">Blue</span> | Offense | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_target_non_solid.png" alt="Target Non-Solid Blocks"/> | [Target Non-Solid Blocks](/spellcrafting/modifiers#target-non-solid-blocks) | <span class="am-tag am-tier-blue">Blue</span> | Utility | ×1 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_gravitate.png" alt="Gravitate"/> | [Gravitate](/spellcrafting/modifiers#gravitate) | <span class="am-tag am-tier-green">Green</span> | Defense | ×1.2 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_homing.png" alt="Homing"/> | [Homing](/spellcrafting/modifiers#homing) | <span class="am-tag am-tier-green">Green</span> | Offense | ×1.3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_mining_power.png" alt="Mining Power"/> | [Mining Power](/spellcrafting/modifiers#mining-power) | <span class="am-tag am-tier-green">Green</span> | Utility | ×1.25 |  |
+| <img class="am-icon-sm" src="/ArsMagica2/img/icons/spell_rune_procs.png" alt="Rune Procs"/> | [Rune Procs](/spellcrafting/modifiers#rune-procs) | <span class="am-tag am-tier-green">Green</span> | Defense | ×1.65 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_barrage.png" alt="Barrage"/> | [Barrage](/spellcrafting/modifiers#barrage) | <span class="am-tag am-tier-red">Red</span> | Offense | ×1.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_damage.png" alt="Damage"/> | [Damage](/spellcrafting/modifiers#damage) | <span class="am-tag am-tier-red">Red</span> | Offense | ×1.3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_duration.png" alt="Duration"/> | [Duration](/spellcrafting/modifiers#duration) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_healing.png" alt="Healing"/> | [Healing](/spellcrafting/modifiers#healing) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.2 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_lunar.png" alt="Lunar"/> | [Lunar](/spellcrafting/modifiers#lunar) | <span class="am-tag am-tier-red">Red</span> | Utility | ×1.4 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_piercing.png" alt="Piercing"/> | [Piercing](/spellcrafting/modifiers#piercing) | <span class="am-tag am-tier-red">Red</span> | Offense | ×1.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_radius.png" alt="Radius"/> | [Radius](/spellcrafting/modifiers#radius) | <span class="am-tag am-tier-red">Red</span> | Utility | ×2.5 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_range.png" alt="Range"/> | [Range](/spellcrafting/modifiers#range) | <span class="am-tag am-tier-red">Red</span> | Utility | ×1.2 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_solar.png" alt="Solar"/> | [Solar](/spellcrafting/modifiers#solar) | <span class="am-tag am-tier-red">Red</span> | Offense | ×1.4 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_speed.png" alt="Speed"/> | [Speed](/spellcrafting/modifiers#speed) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.15 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_tether.png" alt="Tether"/> | [Tether](/spellcrafting/modifiers#tether) | <span class="am-tag am-tier-red">Red</span> | Defense | ×1.75 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_velocity_added.png" alt="Velocity Added"/> | [Velocity Added](/spellcrafting/modifiers#velocity-added) | <span class="am-tag am-tier-red">Red</span> | Offense | ×1.3 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_buff_power.png" alt="Buff Power"/> | [Buff Power](/spellcrafting/modifiers#buff-power) | <span class="am-tag am-tier-silver">Silver</span> | Defense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_dismembering.png" alt="Dismembering"/> | [Dismembering](/spellcrafting/modifiers#dismembering) | <span class="am-tag am-tier-silver">Silver</span> | Offense | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_prosperity.png" alt="Prosperity"/> | [Prosperity](/spellcrafting/modifiers#prosperity) | <span class="am-tag am-tier-silver">Silver</span> | Utility | ×1.25 |  |
+| <img class="am-icon-sm am-spell-icon" src="/ArsMagica2/img/icons/spell_ebwiz_blast.png" alt="Arcane Blast"/> | [Arcane Blast](/spellcrafting/modifiers#arcane-blast) | <span class="am-tag am-tier-silver">Silver</span> | Offense | ×1.15 |  |
 
 ## Bounce
 

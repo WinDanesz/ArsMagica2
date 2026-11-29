@@ -37,6 +37,8 @@ const config: Config = {
     locales: ['en'],
   },
 
+  clientModules: ['./src/clientModules/skillTreeTooltip.ts'],
+
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap',
   ],

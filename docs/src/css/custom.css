@@ -333,6 +333,58 @@ article img.am-icon-sm.am-spell-icon {
 .am-node-red { --am-node-glow: #ff5a5a; }
 .am-node-silver { --am-node-glow: #e0e0e0; }
 
+/* Hover card for tree nodes (src/clientModules/skillTreeTooltip.ts), styled after Minecraft's item tooltip. */
+.am-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 320px;
+  padding: 6px 9px;
+  background: rgba(16, 0, 16, 0.94);
+  border: 2px solid #2a0a5c;
+  box-shadow: inset 0 0 0 1px #5000ff55, 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #e5dcf0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.am-tip-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.am-tip-name {
+  margin-bottom: 3px;
+  font-family: var(--am-pixel-font);
+  font-weight: 700;
+  color: #fff;
+}
+
+.am-tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.4rem;
+}
+
+.am-tip-label {
+  color: #a99cc0;
+}
+
+.am-tip .am-tag {
+  margin: 0.1rem 0;
+  font-size: 0.75rem;
+}
+
+.am-tip-note {
+  margin-top: 2px;
+  font-style: italic;
+  color: #a99cc0;
+}
+
 /* Skills that only exist with an optional mod installed. */
 .am-node-gated {
   outline: 2px dashed rgba(255, 255, 255, 0.55);
