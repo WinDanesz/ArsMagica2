@@ -257,6 +257,8 @@ Spawn control and base stats for different AM mobs.
 | `nature_elemental_spawn_rate` | `20` |  |
 | `water_elemental_max_health` | `20.0` | Water Elemental max HP. Default: 20 |
 | `water_elemental_spawn_rate` | `20` |  |
+| `witchwood_daylight_spawn_cap` | `3` | Daylight spawns in a Witchwood Forest stop while this many Witches and Dark Mages are already within 128 blocks of the nearest player. Default: 3 |
+| `witchwood_daylight_spawns` | `true` | Witches and Dark Mages can spawn in Witchwood Forests in daylight, not only in the dark. Default: true |
 
 ## Power (Etherium)
 

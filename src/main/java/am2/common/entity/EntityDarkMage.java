@@ -221,7 +221,8 @@ public class EntityDarkMage extends EntityMob {
                 this.dataManager.set(MAGE_BOOK, 1);
             }
         }
-        return super.getCanSpawnHere();
+        if (super.getCanSpawnHere()) return true;
+        return WitchwoodDaylightSpawns.isDaylitWitchwoodSpot(this) && WitchwoodDaylightSpawns.canSpawnInDaylight(this);
     }
 
     @Override

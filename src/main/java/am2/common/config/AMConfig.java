@@ -109,6 +109,8 @@ public class AMConfig extends Configuration {
     private final String KEY_DryadMaxHealth = "dryad_max_health";
     private final String KEY_DruidMaxHealth = "druid_max_health";
     private final String KEY_DarkMageArmor = "dark_mage_armor";
+    private final String KEY_WitchwoodDaylightSpawns = "witchwood_daylight_spawns";
+    private final String KEY_WitchwoodDaylightSpawnCap = "witchwood_daylight_spawn_cap";
     private final String KEY_EarthElementalArmor = "earth_elemental_armor";
     private final String KEY_HecateArmor = "hecate_armor";
     private final String KEY_IceElementalArmor = "ice_elemental_armor";
@@ -914,6 +916,8 @@ public class AMConfig extends Configuration {
     private double dryadMaxHealth;
     private double druidMaxHealth;
     private double darkMageArmor;
+    private boolean witchwoodDaylightSpawns;
+    private int witchwoodDaylightSpawnCap;
     private double earthElementalArmor;
     private double hecateArmor;
     private double iceElementalArmor;
@@ -1375,6 +1379,8 @@ public class AMConfig extends Configuration {
         this.dryadMaxHealth = this.get(CATEGORY_MOBS, this.KEY_DryadMaxHealth, 20.0, "Dryad max HP. Default: 20").getDouble(20.0);
         this.druidMaxHealth = this.get(CATEGORY_MOBS, this.KEY_DruidMaxHealth, 24.0, "Druid max HP. Default: 24").getDouble(24.0);
         this.darkMageArmor = this.get(CATEGORY_MOBS, this.KEY_DarkMageArmor, 5.0, "Dark Mage armor value. Default: 5").getDouble(5.0);
+        this.witchwoodDaylightSpawns = this.get(CATEGORY_MOBS, this.KEY_WitchwoodDaylightSpawns, true, "Witches and Dark Mages can spawn in Witchwood Forests in daylight, not only in the dark. Default: true").getBoolean(true);
+        this.witchwoodDaylightSpawnCap = this.get(CATEGORY_MOBS, this.KEY_WitchwoodDaylightSpawnCap, 3, "Daylight spawns in a Witchwood Forest stop while this many Witches and Dark Mages are already within 128 blocks of the nearest player. Default: 3", 0, 64).getInt(3);
         this.earthElementalArmor = this.get(CATEGORY_MOBS, this.KEY_EarthElementalArmor, 18.0, "Earth Elemental armor value. Default: 18").getDouble(18.0);
         this.hecateArmor = this.get(CATEGORY_MOBS, this.KEY_HecateArmor, 5.0, "Hecate armor value. Default: 5").getDouble(5.0);
         this.iceElementalArmor = this.get(CATEGORY_MOBS, this.KEY_IceElementalArmor, 12.0, "Ice Elemental armor value. Default: 12").getDouble(12.0);
@@ -3260,6 +3266,8 @@ public class AMConfig extends Configuration {
     public int getDruidTradeRareUsesMin() { return this.druidTradeRareUsesMin; }
     public int getDruidTradeRareUsesMax() { return this.druidTradeRareUsesMax; }
     public double getDarkMageArmor() { return this.darkMageArmor; }
+    public boolean witchwoodDaylightSpawns() { return this.witchwoodDaylightSpawns; }
+    public int getWitchwoodDaylightSpawnCap() { return this.witchwoodDaylightSpawnCap; }
     public double getEarthElementalArmor() { return this.earthElementalArmor; }
     public double getHecateArmor() { return this.hecateArmor; }
     public double getIceElementalArmor() { return this.iceElementalArmor; }
