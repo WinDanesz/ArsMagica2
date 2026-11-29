@@ -175,6 +175,7 @@ public class AMConfig extends Configuration {
     private final String KEY_LegendaryManaPotionRegenDuration = "legendary_mana_potion_regen_duration";
 
     private final String KEY_WitchwoodLeavesFall = "witchwood_leaf_particles";
+    private final String KEY_WitchwoodFog = "witchwood_volumetric_fog";
     private final String KEY_CandlesAreRovingLights = "candles_are_roving_lights";
     private final String KEY_ColoredSpellBookNames = "colored_spell_book_names";
     private final String KEY_AppropriationBlockBlacklist = "appropriation_block_blacklist";
@@ -640,6 +641,7 @@ public class AMConfig extends Configuration {
 
     private boolean forgeSmeltsVillagers;
     private boolean witchwoodLeafParticles;
+    private boolean witchwoodFog;
     private int everstoneRepairRate;
     private int manaMartiniDuration;
     private int manaCakeRegenDuration;
@@ -1219,6 +1221,7 @@ public class AMConfig extends Configuration {
 
         this.witchwoodForestID = this.get(CATEGORY_WORLDGEN, this.KEY_WitchwoodForestBiomeID, -1, "Sets the biome ID that Witchwood Forest will use. Default: -1 (automatic))").getInt();
         this.witchwoodLeafParticles = this.get(CATEGORY_GENERAL, this.KEY_WitchwoodLeavesFall, true, "Disable this if you experience low FPS in witchwood forests").getBoolean(true);
+        this.witchwoodFog = this.get(CATEGORY_GENERAL, this.KEY_WitchwoodFog, true, "Volumetric mist drifts through Witchwood Forests and can be seen from outside them. Client side only. Turns itself off with OptiFine shader packs; disable it if you experience low FPS near Witchwood Forests").getBoolean(true);
         this.enableWitchwoodForest = this.get(CATEGORY_WORLDGEN, this.KEY_EnableWitchwoodForest, true, "Disable this if you prefer the witchwood forest to not generate").getBoolean(true);
         this.witchwoodForestRarity = this.get(CATEGORY_WORLDGEN, this.KEY_WitchwoodForestRarity, 6, "Sets how rare witchwood forests are.  Lower is more rare.").getInt();
 
@@ -2367,6 +2370,10 @@ public class AMConfig extends Configuration {
 
     public boolean witchwoodLeafPFX() {
         return this.witchwoodLeafParticles;
+    }
+
+    public boolean witchwoodFog() {
+        return this.witchwoodFog;
     }
 
     public boolean colourblindMode() {

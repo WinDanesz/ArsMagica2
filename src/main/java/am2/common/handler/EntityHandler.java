@@ -36,7 +36,6 @@ import am2.common.utils.CloakUtils;
 import am2.common.utils.EntityUtils;
 import am2.common.utils.InventoryUtilities;
 import am2.common.utils.MathUtilities;
-import am2.common.world.BiomeWitchwoodForest;
 import am2.network.AMNetworkHandler;
 import am2.network.packets.*;
 import net.minecraft.client.Minecraft;
@@ -343,64 +342,6 @@ public class EntityHandler {
         }
     }
 
-    private float getWitchwoodFogFactor(Entity entity) {
-        if (!isInWitchwoodBiome(entity) || entity.isInWater()) return 0f;
-
-        double cameraY = entity.posY + entity.getEyeHeight();
-        double canopyY = getAverageWitchwoodCanopyHeight(entity);
-        double fadeStartAboveCanopy = 4.0;
-        double fadeRange = 20.0;
-
-        double fadeStartY = canopyY + fadeStartAboveCanopy;
-        if (cameraY <= fadeStartY) return 1.0f;
-        if (cameraY >= fadeStartY + fadeRange) return 0.0f;
-
-        double normalized = (cameraY - fadeStartY) / fadeRange;
-        return (float) MathHelper.clamp(1.0 - normalized, 0.0, 1.0);
-    }
-
-    private double getAverageWitchwoodCanopyHeight(Entity entity) {
-        int baseX = MathHelper.floor(entity.posX);
-        int baseZ = MathHelper.floor(entity.posZ);
-
-        int sampleCount = 0;
-        double total = 0;
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                BlockPos samplePos = new BlockPos(baseX + dx * 4, 0, baseZ + dz * 4);
-                total += entity.world.getHeight(samplePos).getY();
-                sampleCount++;
-            }
-        }
-        return sampleCount == 0 ? entity.posY : total / sampleCount;
-    }
-
-    private float getWitchwoodFogEndDistance(Entity entity, float farPlane) {
-        float fogFactor = getWitchwoodFogFactor(entity);
-        if (fogFactor <= 0f) return -1f;
-
-        float maxFogEnd = Math.max(24.0f, farPlane * 0.95f);
-        float minFogEnd = 16.0f;
-        return minFogEnd + (maxFogEnd - minFogEnd) * (1.0f - fogFactor);
-    }
-
-    private boolean isInWitchwoodBiome(Entity entity) {
-        if (entity == null || entity.world == null) return false;
-        return entity.world.getBiome(new BlockPos(entity.posX, entity.posY, entity.posZ)) == BiomeWitchwoodForest.instance;
-    }
-
-    private boolean isUnderground(Entity entity) {
-        BlockPos eyePos = new BlockPos(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ);
-        // Scan upward for an opaque solid block. Leaves and glass are NOT opaque cubes,
-        // so a tree canopy overhead will not trigger this; a cave ceiling will.
-        for (int dy = 1; dy <= 64; dy++) {
-            if (entity.world.getBlockState(eyePos.up(dy)).isOpaqueCube()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public void playerTick(EntityPlayer player) {
         EntityExtension ext = EntityExtension.For(player);
         IAffinityData affData = player.getCapability(AffinityData.INSTANCE, null);
@@ -463,64 +404,6 @@ public class EntityHandler {
         double lifeDepth = affData.getAffinityDepth(Affinities.life);
         ext.lowerHealCooldown((int) (Math.max(1, lifeDepth * 10F)));
         ext.lowerAffinityHealCooldown((int) (Math.max(1, lifeDepth * 10F)));
-    }
-
-    /** Tints the fog colour toward a purple-grey mist when inside the Witchwood biome.
-     *  Ground band gets the full purple; higher up gets a lighter overcast tint. */
-    @SubscribeEvent
-    @SideOnly(Side.CLIENT)
-    public void onFogColors(EntityViewRenderEvent.FogColors event) {
-        if (!isInWitchwoodBiome(event.getEntity())) return;
-        if (isUnderground(event.getEntity())) return;
-
-        float fogFactor = getWitchwoodFogFactor(event.getEntity());
-        if (fogFactor <= 0f) return;
-        float blend = fogFactor * 0.80f;
-
-        float mistR = 0.18f, mistG = 0.11f, mistB = 0.10f;
-        event.setRed(event.getRed()     * (1f - blend) + mistR * blend);
-        event.setGreen(event.getGreen() * (1f - blend) + mistG * blend);
-        event.setBlue(event.getBlue()   * (1f - blend) + mistB * blend);
-    }
-
-    /**
-     * Two-layer fog for the Witchwood biome:
-     *  - Ground band (0–7 blocks above feet): very dense, end = 8 % of render dist.
-     *  - Full biome sky haze: moderate persistent fog, end = 60 % of render dist,
-     *    which washes out the sun disc even at altitude.
-     */
-    @SubscribeEvent
-    @SideOnly(Side.CLIENT)
-    public void onRenderFog(EntityViewRenderEvent.RenderFogEvent event) {
-        if (!isInWitchwoodBiome(event.getEntity())) return;
-        if (isUnderground(event.getEntity())) return;
-
-        float fogEnd = getWitchwoodFogEndDistance(event.getEntity(), event.getFarPlaneDistance());
-        if (fogEnd <= 0f) return;
-        float fogStart = Math.max(0.0f, fogEnd * 0.05f);
-
-        GlStateManager.setFog(GlStateManager.FogMode.LINEAR);
-        GlStateManager.setFogStart(fogStart);
-        GlStateManager.setFogEnd(fogEnd);
-        GlStateManager.enableFog();
-    }
-
-    @SubscribeEvent
-    @SideOnly(Side.CLIENT)
-    public void onRenderLivingPre(RenderLivingEvent.Pre<?> event) {
-        Entity viewEntity = Minecraft.getMinecraft().getRenderViewEntity();
-        if (viewEntity == null) return;
-        if (!isInWitchwoodBiome(viewEntity) || isUnderground(viewEntity)) return;
-        if (event.getEntity() == viewEntity) return;
-
-        float farPlane = Minecraft.getMinecraft().gameSettings.renderDistanceChunks * 16.0f;
-        float fogEnd = getWitchwoodFogEndDistance(viewEntity, farPlane);
-        if (fogEnd <= 0f) return;
-
-        double maxDistSq = fogEnd * fogEnd;
-        if (event.getEntity().getDistanceSq(viewEntity) > maxDistSq) {
-            event.setCanceled(true);
-        }
     }
 
     @SubscribeEvent

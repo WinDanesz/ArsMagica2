@@ -17,6 +17,7 @@ import am2.client.commands.ConfigureAMUICommand;
 import am2.client.entity.render.LayerRimeguardFrost;
 import am2.client.gui.*;
 import am2.client.handlers.ClientTickHandler;
+import am2.client.render.WitchwoodFogRenderer;
 import am2.client.items.colorizers.*;
 import am2.client.models.ArsMagicaModelLoader;
 import am2.client.models.CullfaceModelLoader;
@@ -211,6 +212,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(new BakingHandler());
         MinecraftForge.EVENT_BUS.register(new Keybindings());
         MinecraftForge.EVENT_BUS.register(new AMIngameGUI());
+        MinecraftForge.EVENT_BUS.register(new WitchwoodFogRenderer());
 
         ArsMagica.config.clientInit();
 //		new AMSounds();
