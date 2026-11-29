@@ -17,6 +17,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.event.world.WorldEvent;
@@ -205,10 +206,14 @@ public class WitchwoodFogRenderer {
                 int packed = columns.get(key);
                 if (packed == -1) {
                     if (budget > 0) {
-                        budget--;
                         packed = lookUpColumn(world, cx * COLUMN + COLUMN / 2, cz * COLUMN + COLUMN / 2);
-                        if (packed != -1) columns.put(key, packed);
-                        else unloaded = true;
+                        // Unloaded columns are cheap to check, so only real lookups count against the budget.
+                        if (packed != -1) {
+                            columns.put(key, packed);
+                            budget--;
+                        } else {
+                            unloaded = true;
+                        }
                     } else {
                         pending = true;
                     }
@@ -235,8 +240,11 @@ public class WitchwoodFogRenderer {
      * The floor is only searched for under the Witchwood; elsewhere the top block stands in for it.
      */
     private static int lookUpColumn(World world, int x, int z) {
+        // isBlockLoaded is always true on the client: a chunk that hasn't arrived yet comes back as a
+        // blank chunk with no height and a guessed biome, which must not be cached.
+        Chunk chunk = world.getChunkProvider().getLoadedChunk(x >> 4, z >> 4);
+        if (chunk == null || chunk.isEmpty()) return -1;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, 64, z);
-        if (!world.isBlockLoaded(pos)) return -1;
         int top = MathHelper.clamp(world.getHeight(x, z), 0, 255);
         // Biomes are per column in 1.12, so the height doesn't matter here.
         if (world.getBiome(pos) != BiomeWitchwoodForest.instance) return (top << 8) | top;
