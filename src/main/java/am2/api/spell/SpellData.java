@@ -192,7 +192,9 @@ public class SpellData {
         if (shape == null || shape instanceof MissingShape)
             return SpellCastResult.MALFORMED_SPELL_STACK;
         exec++;
-        SpellCastResult result = shape.beginStackStage(this, caster, target, world, x, y, z, side, true, 0);
+        // Channeled shapes (Beam, Cone, Channel) apply their effect every N ticks of the cast.
+        int useCount = caster != null ? caster.getItemInUseMaxCount() : 0;
+        SpellCastResult result = shape.beginStackStage(this, caster, target, world, x, y, z, side, true, useCount);
         SoundEvent soundEvent = shape.getSoundForAffinity(this.getMainShift(), this, world);
         if (soundEvent != null)
             world.playSound(x, y, z, soundEvent, SoundCategory.AMBIENT, 0.5F, 0, false);

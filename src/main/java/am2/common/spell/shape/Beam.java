@@ -18,7 +18,6 @@ import am2.common.registry.Affinities;
 import am2.common.spell.SpellCastResult;
 import am2.common.utils.MathUtilities;
 import net.minecraft.client.Minecraft;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -52,46 +51,37 @@ public class Beam extends SpellShape {
         boolean targetWater = spell.isModifierPresent(SpellModifiers.TARGET_NONSOLID_BLOCKS);
         RayTraceResult mop = spell.raytrace(caster, world, range, true, targetWater);
 
-        SpellCastResult result = null;
-        Vec3d beamHitVec = null;
-        Vec3d spellVec = null;
-
+        boolean entityHit = mop != null && mop.typeOfHit == RayTraceResult.Type.ENTITY;
+        Vec3d beamHitVec;
+        Vec3d spellVec;
         if (mop == null) {
             beamHitVec = MathUtilities.extrapolateEntityLook(world, caster, range);
             spellVec = beamHitVec;
-        } else if (mop.typeOfHit == RayTraceResult.Type.ENTITY) {
-            if (shouldApplyEffectEntity) {
-                Entity e = mop.entityHit;
-                result = spell.applyComponentsToEntity(world, caster, e);
-                if (result != SpellCastResult.SUCCESS) {
-                    return result;
-                }
-            }
+        } else if (entityHit) {
             float rng = (float) mop.hitVec.distanceTo(new Vec3d(caster.posX, caster.posY, caster.posZ));
             beamHitVec = MathUtilities.extrapolateEntityLook(world, caster, rng);
             spellVec = beamHitVec;
         } else {
-            if (shouldApplyEffectBlock) {
-                result = spell.applyComponentsToGround(world, caster, mop.getBlockPos(), mop.sideHit, mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
-                if (result != SpellCastResult.SUCCESS) {
-                    return result;
-                }
-            }
             beamHitVec = mop.hitVec;
             spellVec = new Vec3d(mop.getBlockPos());
         }
 
-        if (world.isRemote && beamHitVec != null) {
+        // Drawn before the effects run, so a component that does nothing to this target
+        // (a damage component on a block, say) doesn't hide the beam.
+        if (world.isRemote) {
             spawnBeamParticles(spell, caster, target, world, beamHitVec);
         }
 
-        if (result != null && spellVec != null) {
-            boolean shouldExecute = mop.typeOfHit == RayTraceResult.Type.ENTITY ? shouldApplyEffectEntity : shouldApplyEffectBlock;
-            if (shouldExecute) {
-                return spell.execute(world, caster, target, spellVec.x, spellVec.y, spellVec.z, mop.sideHit);
-            }
+        if (mop == null || !(entityHit ? shouldApplyEffectEntity : shouldApplyEffectBlock)) {
+            return SpellCastResult.SUCCESS_REDUCE_MANA;
         }
-        return SpellCastResult.SUCCESS_REDUCE_MANA;
+        SpellCastResult result = entityHit
+                ? spell.applyComponentsToEntity(world, caster, mop.entityHit)
+                : spell.applyComponentsToGround(world, caster, mop.getBlockPos(), mop.sideHit, mop.hitVec.x, mop.hitVec.y, mop.hitVec.z);
+        if (result != SpellCastResult.SUCCESS) {
+            return result;
+        }
+        return spell.execute(world, caster, target, spellVec.x, spellVec.y, spellVec.z, mop.sideHit);
     }
 
     @SideOnly(Side.CLIENT)
