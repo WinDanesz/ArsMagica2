@@ -27,7 +27,11 @@ uniform float density;       // extinction per block inside a full bank
 uniform float maxDist;       // stop marching this far from the camera
 uniform vec2 slabY;          // lowest floor and highest ceiling with mist, absolute y
 
-const int STEPS = 40;
+// Steps scale with the length of the ray inside the slab: about one per 1.5 blocks, so a pixel
+// looking at a trunk three blocks away does a handful, not the full count.
+const int MAX_STEPS = 40;
+const float MIN_STEPS = 6.0;
+const float STEP_BLOCKS = 1.5;
 
 float mistAt(vec3 p) {
     vec2 uv = (p.xz + gridOffset) / gridSize;
@@ -84,12 +88,15 @@ void main() {
     }
     if (tExit <= tEnter) discard;
 
-    float stepLen = (tExit - tEnter) / float(STEPS);
+    float segment = tExit - tEnter;
+    float steps = clamp(ceil(segment / STEP_BLOCKS), MIN_STEPS, float(MAX_STEPS));
+    float stepLen = segment / steps;
     // Per-pixel offset turns banding from the coarse steps into fine, even grain.
     float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     float t = tEnter + stepLen * jitter;
     float transmittance = 1.0;
-    for (int i = 0; i < STEPS; i++) {
+    for (int i = 0; i < MAX_STEPS; i++) {
+        if (float(i) >= steps) break;
         float d = mistAt(camPos + dir * t);
         transmittance *= exp(-d * stepLen);
         if (transmittance < 0.02) {

@@ -52,7 +52,7 @@ import java.util.Random;
  * and visible from well outside the forest.
  * <p>
  * Turns itself off when the GPU can't do it (no framebuffers, shaders or OpenGL 3.0), when an
- * OptiFine shader pack is active, and when the shader fails to compile.
+ * OptiFine shader pack or OptiFine's Fast Render is on, and when the shader fails to compile.
  * This is the biome's only fog; vanilla distance fog is left alone.
  */
 @SideOnly(Side.CLIENT)
@@ -74,6 +74,8 @@ public class WitchwoodFogRenderer {
     private static final int NOISE_SIZE = 64;
     /** New grid columns looked up per frame, so walking into fresh terrain never hitches. */
     private static final int COLUMN_BUDGET = 512;
+    /** Ticks between retries for columns whose chunks aren't loaded (past render distance). */
+    private static final int UNLOADED_RETRY_TICKS = 20;
 
     /** Pale lavender grey: the mist in full daylight, before leaning toward the fog colour. */
     private static final float MIST_R = 0.70f, MIST_G = 0.66f, MIST_B = 0.74f;
@@ -89,7 +91,11 @@ public class WitchwoodFogRenderer {
     private final Long2IntOpenHashMap columns = new Long2IntOpenHashMap();
     private World cachedWorld;
     private int gridOriginX = Integer.MIN_VALUE, gridOriginZ = Integer.MIN_VALUE;
-    private boolean gridIncomplete = true;
+    /** Some loaded columns weren't looked up yet because the per-frame budget ran out. */
+    private boolean lookupsPending = true;
+    /** Some columns are in chunks that aren't loaded, usually beyond the render distance. */
+    private boolean waitingOnChunks;
+    private long lastChunkRetryTick;
     private boolean anyMist;
     private float slabMinY, slabMaxY;
 
@@ -105,9 +111,10 @@ public class WitchwoodFogRenderer {
 
     private float fogR = 0.18f, fogG = 0.11f, fogB = 0.10f;
     private long lastOptifineCheck;
-    private boolean optifineShaders;
+    private boolean optifineBlocks;
     private boolean optifineChecked;
     private java.lang.reflect.Field optifineShaderPackLoaded;
+    private java.lang.reflect.Method optifineIsFastRender;
 
     public WitchwoodFogRenderer() {
         columns.defaultReturnValue(-1);
@@ -137,7 +144,7 @@ public class WitchwoodFogRenderer {
         Entity view = mc.getRenderViewEntity();
         if (world == null || view == null) return;
         if (view.isInsideOfMaterial(Material.WATER) || view.isInsideOfMaterial(Material.LAVA)) return;
-        if (!supported() || optifineShadersActive(world.getTotalWorldTime())) return;
+        if (!supported() || optifineBlocksFog(world.getTotalWorldTime())) return;
 
         mc.profiler.startSection("am2-witchwood-fog");
         try {
@@ -148,7 +155,7 @@ public class WitchwoodFogRenderer {
             double feetY = view.lastTickPosY + (view.posY - view.lastTickPosY) * partialTicks;
             double feetZ = view.lastTickPosZ + (view.posZ - view.lastTickPosZ) * partialTicks;
 
-            updateGrid(world, feetX, feetZ);
+            updateGrid(world, feetX, feetZ, world.getTotalWorldTime());
             if (anyMist) {
                 render(mc, world, feetX, feetY, feetZ, partialTicks);
             }
@@ -168,15 +175,20 @@ public class WitchwoodFogRenderer {
         columns.clear();
         cachedWorld = world;
         gridOriginX = gridOriginZ = Integer.MIN_VALUE;
-        gridIncomplete = true;
+        lookupsPending = true;
+        waitingOnChunks = false;
         anyMist = false;
     }
 
-    private void updateGrid(World world, double feetX, double feetZ) {
+    private void updateGrid(World world, double feetX, double feetZ, long worldTick) {
         int originX = MathHelper.floor(feetX / COLUMN) - GRID / 2;
         int originZ = MathHelper.floor(feetZ / COLUMN) - GRID / 2;
         boolean moved = originX != gridOriginX || originZ != gridOriginZ;
-        if (!moved && !gridIncomplete) return;
+        // Unloaded chunks at the grid edge never load at low render distances, so only check
+        // on them once a second instead of rebuilding the grid every frame.
+        boolean retryChunks = waitingOnChunks && Math.abs(worldTick - lastChunkRetryTick) >= UNLOADED_RETRY_TICKS;
+        if (!moved && !lookupsPending && !retryChunks) return;
+        if (retryChunks) lastChunkRetryTick = worldTick;
         gridOriginX = originX;
         gridOriginZ = originZ;
 
@@ -184,20 +196,25 @@ public class WitchwoodFogRenderer {
         if (columns.size() > GRID * GRID * 4) columns.clear();
 
         int budget = COLUMN_BUDGET;
-        boolean incomplete = false;
+        boolean pending = false;
+        boolean unloaded = false;
         for (int gz = 0; gz < GRID; gz++) {
             for (int gx = 0; gx < GRID; gx++) {
                 int cx = originX + gx, cz = originZ + gz;
                 long key = ((long) cx << 32) | (cz & 0xFFFFFFFFL);
                 int packed = columns.get(key);
-                if (packed == -1 && budget > 0) {
-                    budget--;
-                    packed = lookUpColumn(world, cx * COLUMN + COLUMN / 2, cz * COLUMN + COLUMN / 2);
-                    if (packed != -1) columns.put(key, packed);
+                if (packed == -1) {
+                    if (budget > 0) {
+                        budget--;
+                        packed = lookUpColumn(world, cx * COLUMN + COLUMN / 2, cz * COLUMN + COLUMN / 2);
+                        if (packed != -1) columns.put(key, packed);
+                        else unloaded = true;
+                    } else {
+                        pending = true;
+                    }
                 }
                 int i = gz * GRID + gx;
                 if (packed == -1) {
-                    incomplete = true;
                     mask[i] = 0f;
                     floorY[i] = 63f;
                     ceilY[i] = 73f;
@@ -208,15 +225,21 @@ public class WitchwoodFogRenderer {
                 }
             }
         }
-        gridIncomplete = incomplete;
+        lookupsPending = pending;
+        waitingOnChunks = unloaded;
         buildGridTexture();
     }
 
-    /** Biome, canopy top and forest floor of one column, or -1 if its chunk isn't loaded. */
+    /**
+     * Biome, canopy top and forest floor of one column, or -1 if its chunk isn't loaded.
+     * The floor is only searched for under the Witchwood; elsewhere the top block stands in for it.
+     */
     private static int lookUpColumn(World world, int x, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, 64, z);
         if (!world.isBlockLoaded(pos)) return -1;
         int top = MathHelper.clamp(world.getHeight(x, z), 0, 255);
+        // Biomes are per column in 1.12, so the height doesn't matter here.
+        if (world.getBiome(pos) != BiomeWitchwoodForest.instance) return (top << 8) | top;
         int floor = top;
         for (int y = top; y > Math.max(0, top - 48); y--) {
             pos.setY(y);
@@ -228,9 +251,7 @@ public class WitchwoodFogRenderer {
             break;
         }
         floor = MathHelper.clamp(floor, 0, 255);
-        pos.setY(floor);
-        boolean witchwood = world.getBiome(pos) == BiomeWitchwoodForest.instance;
-        return (witchwood ? 1 << 16 : 0) | (top << 8) | floor;
+        return (1 << 16) | (top << 8) | floor;
     }
 
     private void buildGridTexture() {
@@ -380,11 +401,19 @@ public class WitchwoodFogRenderer {
         tessellator.draw();
 
         GL20.glUseProgram(0);
+        GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit + 2);
+        GlStateManager.bindTexture(0);
+        GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit + 3);
+        GlStateManager.bindTexture(0);
         GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit + 4);
         GL11.glBindTexture(GL12.GL_TEXTURE_3D, 0);
         GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
 
-        GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        // Restore all four factors: plain blendFunc would leave GlStateManager's cached alpha
+        // factors out of step with the real GL state.
+        GlStateManager.tryBlendFuncSeparate(
+                GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.disableBlend();
         GlStateManager.enableAlpha();
         GlStateManager.enableCull();
@@ -586,8 +615,11 @@ public class WitchwoodFogRenderer {
                 && GLContext.getCapabilities().OpenGL30;
     }
 
-    /** OptiFine shader packs replace the world framebuffer, so the depth copy would read nonsense. */
-    private boolean optifineShadersActive(long worldTick) {
+    /**
+     * OptiFine settings that break the fog: shader packs replace the world framebuffer, and Fast
+     * Render draws the world in a way the depth copy can't read, so either would give nonsense.
+     */
+    private boolean optifineBlocksFog(long worldTick) {
         if (!optifineChecked) {
             optifineChecked = true;
             try {
@@ -595,15 +627,24 @@ public class WitchwoodFogRenderer {
             } catch (Throwable ignored) {
                 optifineShaderPackLoaded = null; // no OptiFine, or a version without shaders
             }
+            try {
+                // OptiFine's Config class lives in the default package in 1.12.2.
+                optifineIsFastRender = Class.forName("Config").getMethod("isFastRender");
+            } catch (Throwable ignored) {
+                optifineIsFastRender = null;
+            }
         }
-        if (optifineShaderPackLoaded == null) return false;
-        if (Math.abs(worldTick - lastOptifineCheck) < 40) return optifineShaders;
+        if (optifineShaderPackLoaded == null && optifineIsFastRender == null) return false;
+        if (Math.abs(worldTick - lastOptifineCheck) < 20) return optifineBlocks;
         lastOptifineCheck = worldTick;
+        boolean blocks = false;
         try {
-            optifineShaders = optifineShaderPackLoaded.getBoolean(null);
+            if (optifineShaderPackLoaded != null) blocks = optifineShaderPackLoaded.getBoolean(null);
+            if (!blocks && optifineIsFastRender != null) blocks = (Boolean) optifineIsFastRender.invoke(null);
         } catch (Throwable ignored) {
-            optifineShaders = false;
+            blocks = false;
         }
-        return optifineShaders;
+        optifineBlocks = blocks;
+        return optifineBlocks;
     }
 }

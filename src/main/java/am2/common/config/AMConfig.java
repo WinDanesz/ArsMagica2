@@ -1221,7 +1221,7 @@ public class AMConfig extends Configuration {
 
         this.witchwoodForestID = this.get(CATEGORY_WORLDGEN, this.KEY_WitchwoodForestBiomeID, -1, "Sets the biome ID that Witchwood Forest will use. Default: -1 (automatic))").getInt();
         this.witchwoodLeafParticles = this.get(CATEGORY_GENERAL, this.KEY_WitchwoodLeavesFall, true, "Disable this if you experience low FPS in witchwood forests").getBoolean(true);
-        this.witchwoodFog = this.get(CATEGORY_GENERAL, this.KEY_WitchwoodFog, true, "Volumetric mist drifts through Witchwood Forests and can be seen from outside them. Client side only. Turns itself off with OptiFine shader packs; disable it if you experience low FPS near Witchwood Forests").getBoolean(true);
+        this.witchwoodFog = this.get(CATEGORY_GENERAL, this.KEY_WitchwoodFog, true, "Volumetric mist drifts through Witchwood Forests and can be seen from outside them. Client side only. Turns itself off with OptiFine shader packs or OptiFine's Fast Render; disable it if you experience low FPS near Witchwood Forests").getBoolean(true);
         this.enableWitchwoodForest = this.get(CATEGORY_WORLDGEN, this.KEY_EnableWitchwoodForest, true, "Disable this if you prefer the witchwood forest to not generate").getBoolean(true);
         this.witchwoodForestRarity = this.get(CATEGORY_WORLDGEN, this.KEY_WitchwoodForestRarity, 6, "Sets how rare witchwood forests are.  Lower is more rare.").getInt();
 
