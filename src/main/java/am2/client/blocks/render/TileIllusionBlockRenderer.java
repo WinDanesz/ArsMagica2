@@ -67,7 +67,6 @@ public class TileIllusionBlockRenderer extends TileEntitySpecialRenderer<TileEnt
         GlStateManager.pushMatrix();
         RenderHelper.disableStandardItemLighting();
         GlStateManager.translate(x, y, z);
-        GlStateManager.translate(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
         GlStateManager.enableBlend();
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
 
@@ -79,10 +78,18 @@ public class TileIllusionBlockRenderer extends TileEntitySpecialRenderer<TileEnt
                 .getDamageModel(baseModel, sprite, te.getMimicBlock(), te.getWorld(), te.getPos());
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buf = tessellator.getBuffer();
-        buf.begin(7, DefaultVertexFormats.BLOCK);
-        Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer()
-                .renderModel(te.getWorld(), damageModel, te.getMimicBlock(), te.getPos(), buf, true);
-        tessellator.draw();
+        // renderModel adds the block's world position to each vertex; cancelling it on the buffer
+        // happens in double precision, where a GL translate would leave float error that mangles
+        // and shakes the model far from spawn.
+        buf.setTranslation(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
+        try {
+            buf.begin(7, DefaultVertexFormats.BLOCK);
+            Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer()
+                    .renderModel(te.getWorld(), damageModel, te.getMimicBlock(), te.getPos(), buf, true);
+            tessellator.draw();
+        } finally {
+            buf.setTranslation(0, 0, 0);
+        }
 
         GlStateManager.disableBlend();
         GlStateManager.popMatrix();

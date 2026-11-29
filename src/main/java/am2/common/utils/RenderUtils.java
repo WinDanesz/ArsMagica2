@@ -174,11 +174,13 @@ public class RenderUtils {
     }
 
     public static void renderBlockModel(TileEntity te, IBakedModel model, IBlockState defaultState) {
+        Tessellator t = Tessellator.getInstance();
+        BufferBuilder builder = t.getBuffer();
         try {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
-            Tessellator t = Tessellator.getInstance();
-            BufferBuilder builder = t.getBuffer();
+            // renderModel adds the block's world position to each vertex; cancelling it on the buffer
+            // happens in double precision, where a GL translate would leave float error that mangles
+            // and shakes the model far from spawn.
+            builder.setTranslation(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
             builder.begin(7, DefaultVertexFormats.BLOCK);
             World world = te.getWorld();
             if (world == null)
@@ -188,9 +190,10 @@ public class RenderUtils {
                 state = defaultState;
             Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer().renderModel(world, model, state, te.getPos(), builder, true);
             t.draw();
-            GlStateManager.popMatrix();
-        } catch (Throwable t) {
-            LogHelper.error("Error rendering block model: " + t.toString());
+        } catch (Throwable e) {
+            LogHelper.error("Error rendering block model: " + e.toString());
+        } finally {
+            builder.setTranslation(0, 0, 0);
         }
     }
 

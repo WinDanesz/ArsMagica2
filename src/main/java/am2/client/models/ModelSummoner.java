@@ -161,10 +161,17 @@ public class ModelSummoner extends ModelBase {
         }
         Minecraft.getMinecraft().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
         Tessellator tesselator = Tessellator.getInstance();
-        GlStateManager.translate(-summoner.getPos().getX(), -summoner.getPos().getY(), -summoner.getPos().getZ());
-        tesselator.getBuffer().begin(7, DefaultVertexFormats.BLOCK);
-        Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer().renderModel(summoner.getWorld(), bakedModel, summoner.getWorld().getBlockState(summoner.getPos()), summoner.getPos(), tesselator.getBuffer(), false);
-        tesselator.draw();
+        // renderModel adds the block's world position to each vertex; cancelling it on the buffer
+        // happens in double precision, where a GL translate would leave float error that mangles
+        // and shakes the model far from spawn.
+        tesselator.getBuffer().setTranslation(-summoner.getPos().getX(), -summoner.getPos().getY(), -summoner.getPos().getZ());
+        try {
+            tesselator.getBuffer().begin(7, DefaultVertexFormats.BLOCK);
+            Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer().renderModel(summoner.getWorld(), bakedModel, summoner.getWorld().getBlockState(summoner.getPos()), summoner.getPos(), tesselator.getBuffer(), false);
+            tesselator.draw();
+        } finally {
+            tesselator.getBuffer().setTranslation(0, 0, 0);
+        }
         GlStateManager.enableLighting();
         GlStateManager.popMatrix();
     }

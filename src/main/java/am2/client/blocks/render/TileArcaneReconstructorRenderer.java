@@ -136,11 +136,13 @@ public class TileArcaneReconstructorRenderer extends TileEntitySpecialRenderer<T
     }
 
     private void renderGroup(TileEntityArcaneReconstructor te, IBakedModel model) {
+        Tessellator t = Tessellator.getInstance();
+        BufferBuilder wr = t.getBuffer();
         try {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
-            Tessellator t = Tessellator.getInstance();
-            BufferBuilder wr = t.getBuffer();
+            // renderModel adds the block's world position to every vertex. Cancelling it with the
+            // buffer's translation happens in double precision, so the model stays exact far from
+            // spawn; a GL translate would leave float rounding that mangles and shakes the model.
+            wr.setTranslation(-te.getPos().getX(), -te.getPos().getY(), -te.getPos().getZ());
             wr.begin(7, DefaultVertexFormats.BLOCK);
             World world = te.getWorld();
             if (world == null)
@@ -150,9 +152,10 @@ public class TileArcaneReconstructorRenderer extends TileEntitySpecialRenderer<T
                 state = AMBlocks.arcane_reconstructor.getDefaultState();
             Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelRenderer().renderModel(world, model, state, te.getPos(), wr, false);
             t.draw();
-            GlStateManager.popMatrix();
         } catch (Throwable trowable) {
             ArsMagica.LOGGER.error("ArcaneReconstructorRenderer.renderGroup exception caught: ", trowable);
+        } finally {
+            wr.setTranslation(0, 0, 0);
         }
     }
 
