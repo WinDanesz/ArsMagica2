@@ -58,6 +58,7 @@ public class AMSpells {
     public static final SpellPart gravity = placeholder();
     public static final SpellPart bounce = placeholder();
     public static final SpellPart homing = placeholder();
+    public static final SpellPart barrage = placeholder();
     public static final SpellPart fire_damage = placeholder();
     public static final SpellPart lightning_damage = placeholder();
     public static final SpellPart ignition = placeholder();
@@ -226,6 +227,7 @@ public class AMSpells {
         SpellRegistryHelper.registerSpellModifier(registry, "gravity", getModifierTexture("Gravity"), SkillPoint.BLUE_SKILL_POINT, new Gravity(), SkillTrees.TREE_OFFENSE, 255, 70, "arsmagica2:projectile");
         SpellRegistryHelper.registerSpellModifier(registry, "bounce", getModifierTexture("Bounce"), SkillPoint.BLUE_SKILL_POINT, new Bounce(), SkillTrees.TREE_OFFENSE, 345, 70, "arsmagica2:projectile");
         SpellRegistryHelper.registerSpellModifier(registry, "homing", getModifierTexture("homing"), SkillPoint.GREEN_SKILL_POINT, new Homing(), SkillTrees.TREE_OFFENSE, 390, 70, "arsmagica2:bounce");
+        SpellRegistryHelper.registerSpellModifier(registry, "barrage", getModifierTexture("barrage"), SkillPoint.RED_SKILL_POINT, new Barrage(), SkillTrees.TREE_OFFENSE, 435, 70, "arsmagica2:homing");
         SpellRegistryHelper.registerSpellComponent(registry, "fire_damage", getComponentTexture("FireDamage"), SkillPoint.BLUE_SKILL_POINT, new FireDamage(), SkillTrees.TREE_OFFENSE, 210, 135, "arsmagica2:physical_damage");
         SpellRegistryHelper.registerSpellComponent(registry, "lightning_damage", getComponentTexture("LightningDamage"), SkillPoint.BLUE_SKILL_POINT, new LightningDamage(), SkillTrees.TREE_OFFENSE, 255, 135, "arsmagica2:fire_damage");
         SpellRegistryHelper.registerSpellComponent(registry, "ignition", getComponentTexture("Ignition"), SkillPoint.GREEN_SKILL_POINT, new Ignition(), SkillTrees.TREE_OFFENSE, 165, 135, "arsmagica2:fire_damage");

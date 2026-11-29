@@ -713,6 +713,11 @@
       <desc>Your projectiles have learned to hunt. A Projectile with Homing locks on to the nearest creature ahead of it, within 12 blocks and in plain sight, and curves toward it. It never chases you, your summons or your pets. Each extra Homing modifier makes it turn more sharply. Craft with Air Essence, an Eye of Ender and an Arrow.</desc>
       <modifies>HOMING</modifies>
     </modifier>
+    <modifier id="barrage">
+      <name>Barrage</name>
+      <desc>Why fire one projectile when you could fire a handful? A Projectile with Barrage fires a fan of smaller projectiles, two more for each Barrage modifier: three, five, or seven at most. Each creature can only be hit once per volley, and every Barrage modifier lowers the spell's damage by about a third, so a barrage is for crowds, not for a single foe. With Homing, the projectiles spread out over different targets. A volley ends the spell: no shapes can come after a Barrage. Craft with Air Essence, a Dispenser and an Arrow.</desc>
+      <modifies>BARRAGE</modifies>
+    </modifier>
     <modifier id="tether">
       <name>Tether</name>
       <desc>Your zones no longer stay where you cast them. A Zone with Tether follows you wherever you go, and its harmful effects never touch you, while heals and buffs still do. If you die or leave the dimension, the zone stays where it was. Gravity has no effect on a tethered zone. Craft with Ender Essence, a Lead and an Ender Pearl.</desc>

@@ -42,7 +42,9 @@ public class RenderSpellProjectile extends Render<EntitySpellProjectile> {
         int renderColor = entity.getColor();
 
         GL11.glTranslated(d, d1, d2);
-        GL11.glScalef(0.5f, 0.5f, 0.5f);
+        // Barrage volleys fire smaller projectiles.
+        float scale = entity.isInVolley() ? 0.3f : 0.5f;
+        GL11.glScalef(scale, scale, scale);
         GL11.glRotatef(180F - renderManager.playerViewY, 0.0F, 1.0F, 0.0F);
         GL11.glRotatef(-renderManager.playerViewX, Minecraft.getMinecraft().gameSettings.thirdPersonView == 2 ? -1.0F : 1.0F, 0.0F, 0.0F);
 

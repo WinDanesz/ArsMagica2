@@ -42,6 +42,14 @@ public abstract class SpellModifier extends SpellPart {
     public abstract float getManaCostMultiplier();
 
     /**
+     * Factor applied to the spell's damage once for each copy of this modifier in the spell, on top of whatever
+     * {@link #getModifier} does. 1 leaves damage alone.
+     */
+    public float getDamageMultiplier() {
+        return 1;
+    }
+
+    /**
      * Returns the effective mana cost multiplier, checking config overrides first.
      */
     public float getEffectiveManaCostMultiplier() {

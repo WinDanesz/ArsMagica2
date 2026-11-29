@@ -46,6 +46,7 @@ public class AMSkills {
     public static final Skill gravity = placeholder();
     public static final Skill bounce = placeholder();
     public static final Skill homing = placeholder();
+    public static final Skill barrage = placeholder();
     public static final Skill fire_damage = placeholder();
     public static final Skill lightning_damage = placeholder();
     public static final Skill ignition = placeholder();
@@ -243,6 +244,7 @@ public class AMSkills {
         registry.register(new Skill("gravity", getModifierTexture("gravity"), SkillPoint.BLUE_SKILL_POINT, 255, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:projectile"));
         registry.register(new Skill("bounce", getModifierTexture("bounce"), SkillPoint.BLUE_SKILL_POINT, 345, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:projectile"));
         registry.register(new Skill("homing", getModifierTexture("homing"), SkillPoint.GREEN_SKILL_POINT, 390, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:bounce"));
+        registry.register(new Skill("barrage", getModifierTexture("barrage"), SkillPoint.RED_SKILL_POINT, 435, 70, SkillTrees.TREE_OFFENSE, "arsmagica2:homing"));
         registry.register(new Skill("fire_damage", getComponentTexture("fire_damage"), SkillPoint.BLUE_SKILL_POINT, 210, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:physical_damage"));
         registry.register(new Skill("lightning_damage", getComponentTexture("lightning_damage"), SkillPoint.BLUE_SKILL_POINT, 255, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:fire_damage"));
         registry.register(new Skill("ignition", getComponentTexture("ignition"), SkillPoint.GREEN_SKILL_POINT, 165, 135, SkillTrees.TREE_OFFENSE, "arsmagica2:fire_damage"));

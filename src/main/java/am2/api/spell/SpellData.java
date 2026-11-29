@@ -116,6 +116,8 @@ public class SpellData {
                     if (((SpellModifier) part).getAspectsModified().contains(mod)) {
                         outValue = operation.apply(outValue, (double) ((SpellModifier) part).getModifier(mod, caster, target, world, storedData));
                     }
+                    if (mod == SpellModifiers.DAMAGE)
+                        outValue *= ((SpellModifier) part).getDamageMultiplier();
                 }
             }
         }

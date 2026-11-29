@@ -6,6 +6,7 @@ import am2.api.spell.SpellModifier;
 import am2.api.spell.SpellPart;
 import am2.api.spell.SpellShape;
 import am2.common.spell.component.Summon;
+import am2.common.spell.modifier.Barrage;
 import net.minecraft.util.text.translation.I18n;
 
 import java.util.ArrayList;
@@ -86,6 +87,9 @@ public class SpellValidator {
                     return new ValidationResult(segmented.get(i).get(0), String.format("%s %s", SpellRegistryHelper.getSkillFromPart(segmented.get(i).get(0)).getName(), I18n.translateToLocal("am2.spell.validate.principum")));
                 }
             } else if (result == StageValidations.TERMINUS && i < segmented.size() - 1) {
+                SpellPart barrage = findBarrage(segmented.get(i));
+                if (barrage != null)
+                    return new ValidationResult(barrage, String.format("%s %s", SpellRegistryHelper.getSkillFromPart(barrage).getName(), I18n.translateToLocal("am2.spell.validate.barrage")));
                 if (i < segmented.size() && !segmented.get(i).isEmpty()) {
                     return new ValidationResult(segmented.get(i).get(0), String.format("%s %s", SpellRegistryHelper.getSkillFromPart(segmented.get(i).get(0)).getName(), I18n.translateToLocal("am2.spell.validate.terminus")));
                 }
@@ -113,6 +117,12 @@ public class SpellValidator {
         return null;
     }
 
+    private static SpellPart findBarrage(ArrayList<SpellPart> stage) {
+        for (SpellPart part : stage)
+            if (part instanceof Barrage) return part;
+        return null;
+    }
+
     private StageValidations validateStage(ArrayList<SpellPart> stageDefinition, boolean isFinalStage) {
         boolean terminus = false;
         boolean principum = false;
@@ -132,6 +142,9 @@ public class SpellValidator {
                 one_component = true;
                 continue;
             }
+            // A Barrage volley ends the spell, so its copies can't each set off the shapes after it.
+            if (part instanceof Barrage)
+                terminus = true;
         }
 
         if (principum)

@@ -44,11 +44,16 @@ public class EntitySpellProjectile extends Entity {
     private static final DataParameter<Boolean> DW_TARGETGRASS = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Integer> DW_HOMING = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
     private static final DataParameter<Integer> DW_HOMING_TARGET = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
+    /** Barrage volley id shared by the projectiles of one cast; 0 for a lone projectile. Not saved. */
+    private static final DataParameter<Integer> DW_VOLLEY = EntityDataManager.createKey(EntitySpellProjectile.class, DataSerializers.VARINT);
 
     /** How far, in blocks, a Homing projectile looks for and keeps a target. */
     private static final double HOMING_RANGE = 12.0;
 
     private int currentPierces;
+
+    /** Server side: where the projectile started and which way it was aimed, so homing prefers what the caster aimed at. */
+    private Vec3d aimOrigin, aimDir;
 
     public EntitySpellProjectile(World worldIn) {
         super(worldIn);
@@ -77,6 +82,20 @@ public class EntitySpellProjectile extends Entity {
         this.getDataManager().register(DW_TARGETGRASS, false);
         this.getDataManager().register(DW_HOMING, 0);
         this.getDataManager().register(DW_HOMING_TARGET, -1);
+        this.getDataManager().register(DW_VOLLEY, 0);
+    }
+
+    /** Joins this projectile to a Barrage volley (see {@link ProjectileVolley#newId()}). */
+    public void setVolley(int volleyId) {
+        this.getDataManager().set(DW_VOLLEY, volleyId);
+    }
+
+    public boolean isInVolley() {
+        return this.getDataManager().get(DW_VOLLEY) != 0;
+    }
+
+    private ProjectileVolley getVolley() {
+        return ProjectileVolley.get(world, this.getDataManager().get(DW_VOLLEY));
     }
 
     public void setShooter(EntityLivingBase living) {
@@ -113,6 +132,9 @@ public class EntitySpellProjectile extends Entity {
                 motionX = -motionX;
             }
         }
+        // After a bounce, homing aims along the new path and picks a target from there.
+        aimOrigin = aimDir = null;
+        if (!world.isRemote) this.getDataManager().set(DW_HOMING_TARGET, -1);
         decreaseBounces();
     }
 
@@ -191,11 +213,14 @@ public class EntitySpellProjectile extends Entity {
             // Expand search AABB symmetrically so negative motion directions are covered.
             Entity hitEntity = null;
             double closestEntityDist = Double.MAX_VALUE;
+            ProjectileVolley volley = getVolley();
             List<Entity> candidates = world.getEntitiesWithinAABBExcludingEntity(this,
                     getEntityBoundingBox().grow(Math.abs(motionX) + 1.0, Math.abs(motionY) + 1.0, Math.abs(motionZ) + 1.0));
             for (Entity candidate : candidates) {
                 if (!candidate.canBeCollidedWith()) continue;
                 if (candidate.equals(getShooter())) continue;
+                // A Barrage volley hits each creature once; the rest of the volley flies through it.
+                if (volley != null && candidate instanceof EntityLivingBase && volley.wasHit(candidate)) continue;
                 // Allied gusts pass through one another without applying either
                 // damage or the spell's separate knockback component.
                 if (isFriendlyAirElemental(candidate)) continue;
@@ -237,7 +262,8 @@ public class EntitySpellProjectile extends Entity {
                     if (getSpell() != null) {
                         SpellData spellCopy = getSpell().copy();
                         spellCopy.applyComponentsToGround(world, getShooter(), mop.getBlockPos(), mop.sideHit, mop.getBlockPos().getX(), mop.getBlockPos().getY(), mop.getBlockPos().getZ());
-                        spellCopy.execute(world, getShooter(), null, mop.getBlockPos().getX(), mop.getBlockPos().getY(), mop.getBlockPos().getZ(), mop.sideHit);
+                        if (!isInVolley())
+                            spellCopy.execute(world, getShooter(), null, mop.getBlockPos().getX(), mop.getBlockPos().getY(), mop.getBlockPos().getZ(), mop.sideHit);
                     }
                     if (this.getPierces() == 1 || !getSpell().isModifierPresent(SpellModifiers.PIERCING))
                         this.setDead();
@@ -248,9 +274,11 @@ public class EntitySpellProjectile extends Entity {
 
             // ── Process entity hit ────────────────────────────────────────────────────────
             if (hitEntity instanceof EntityLivingBase) {
+                if (volley != null) volley.claimHit(hitEntity);
                 applyGravitateImpact(hitEntity.posX, hitEntity.posY, hitEntity.posZ);
                 getSpell().applyComponentsToEntity(world, getShooter(), hitEntity);
-                if (getSpell() != null && getSpell().hasMoreStages()) {
+                // Barrage copies never run later stages (the Inscription Table refuses them too).
+                if (getSpell() != null && getSpell().hasMoreStages() && !isInVolley()) {
                     getSpell().execute(world, getShooter(), (EntityLivingBase) hitEntity, hitEntity.posX, hitEntity.posY, hitEntity.posZ, null);
                 }
                 if (this.getPierces() == 1 || !getSpell().isModifierPresent(SpellModifiers.PIERCING))
@@ -333,35 +361,60 @@ public class EntitySpellProjectile extends Entity {
     }
 
     /**
-     * Server side: picks the living entity ahead of the projectile (within a 60 degree cone and in line of sight) that is
-     * closest once the angle is weighed in, skipping the shooter and anything the shooter owns.
+     * Server side: among living entities ahead of the projectile (within a 60 degree cone and in line of sight), picks
+     * the one closest to the line the caster aimed along, so a creature under the crosshair beats a nearer one off to
+     * the side. Skips the shooter and anything the shooter owns. Keeps the current target unless another is clearly
+     * better aimed at, so the projectile doesn't flip between two creatures.
      */
     private void selectHomingTarget() {
         double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
-        if (speed < 1.0E-4) return;
+        if (speed < 1.0E-4 || aimDir == null) return;
         Vec3d heading = new Vec3d(motionX / speed, motionY / speed, motionZ / speed);
         Vec3d pos = new Vec3d(posX, posY, posZ);
         EntityLivingBase shooter = getShooter();
+        EntityLivingBase current = getHomingTarget();
         EntityLivingBase best = null;
         double bestScore = Double.MAX_VALUE;
+        if (current != null) {
+            bestScore = homingScore(current, pos, heading, shooter) - 1.0;
+            if (bestScore < Double.MAX_VALUE - 1.0) best = current;
+        }
         for (Entity entity : world.getEntitiesWithinAABBExcludingEntity(this, getEntityBoundingBox().grow(HOMING_RANGE))) {
-            if (!(entity instanceof EntityLivingBase) || !entity.isEntityAlive() || entity.equals(shooter)) continue;
-            EntityLivingBase living = (EntityLivingBase) entity;
-            if (isFriendlyAirElemental(living) || isOwnedBy(living, shooter)) continue;
-            Vec3d aim = new Vec3d(living.posX, living.posY + living.height * 0.5, living.posZ);
-            Vec3d offset = aim.subtract(pos);
-            double dist = offset.length();
-            if (dist > HOMING_RANGE || dist < 1.0E-4) continue;
-            double facing = heading.dotProduct(offset.scale(1 / dist));
-            if (facing < 0.5) continue;
-            if (world.rayTraceBlocks(pos, aim, false, true, false) != null) continue;
-            double score = dist * (2 - facing);
+            if (!(entity instanceof EntityLivingBase) || entity == current) continue;
+            double score = homingScore((EntityLivingBase) entity, pos, heading, shooter);
             if (score < bestScore) {
                 bestScore = score;
-                best = living;
+                best = (EntityLivingBase) entity;
             }
         }
         this.getDataManager().set(DW_HOMING_TARGET, best == null ? -1 : best.getEntityId());
+        ProjectileVolley volley = getVolley();
+        if (volley != null) volley.setChasing(this, best == null ? -1 : best.getEntityId());
+    }
+
+    /**
+     * How far, in blocks, the projectile would pass from {@code living} if it had flown straight along the caster's aim,
+     * plus a little for distance as a tie-breaker. {@link Double#MAX_VALUE} if it can't be a target.
+     */
+    private double homingScore(EntityLivingBase living, Vec3d pos, Vec3d heading, EntityLivingBase shooter) {
+        if (!living.isEntityAlive() || living.equals(shooter)) return Double.MAX_VALUE;
+        if (isFriendlyAirElemental(living) || isOwnedBy(living, shooter)) return Double.MAX_VALUE;
+        Vec3d centre = new Vec3d(living.posX, living.posY + living.height * 0.5, living.posZ);
+        Vec3d offset = centre.subtract(pos);
+        double dist = offset.length();
+        if (dist > HOMING_RANGE || dist < 1.0E-4) return Double.MAX_VALUE;
+        if (heading.dotProduct(offset.scale(1 / dist)) < 0.5) return Double.MAX_VALUE;
+        if (world.rayTraceBlocks(pos, centre, false, true, false) != null) return Double.MAX_VALUE;
+        Vec3d fromOrigin = centre.subtract(aimOrigin);
+        double along = Math.max(0, fromOrigin.dotProduct(aimDir));
+        double miss = fromOrigin.subtract(aimDir.scale(along)).length();
+        // Barrage: skip creatures the volley already hit, and prefer ones no other projectile of it is chasing.
+        ProjectileVolley volley = getVolley();
+        if (volley != null) {
+            if (volley.wasHit(living)) return Double.MAX_VALUE;
+            if (volley.chasedByOther(this, living)) miss += 3.0;
+        }
+        return miss + dist * 0.05;
     }
 
     private static boolean isOwnedBy(EntityLivingBase entity, EntityLivingBase shooter) {
@@ -378,9 +431,22 @@ public class EntitySpellProjectile extends Entity {
         int level = this.getDataManager().get(DW_HOMING);
         if (level <= 0 || ticksExisted < 2) return;
         EntityLivingBase target = getHomingTarget();
-        if (!world.isRemote && (target == null || !target.isEntityAlive() || getDistanceSq(target) > HOMING_RANGE * HOMING_RANGE)) {
-            if (target != null || ticksExisted % 5 == 0) selectHomingTarget();
-            target = getHomingTarget();
+        if (!world.isRemote) {
+            boolean fresh = aimDir == null;
+            if (fresh) {
+                double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
+                if (speed < 1.0E-4) return;
+                aimOrigin = new Vec3d(posX, posY, posZ);
+                aimDir = new Vec3d(motionX / speed, motionY / speed, motionZ / speed);
+            }
+            // Look again every 5 ticks, so a creature in the line of fire that comes into range takes over from one off
+            // to the side; drop a lost target at once.
+            boolean lost = target != null && (!target.isEntityAlive() || getDistanceSq(target) > HOMING_RANGE * HOMING_RANGE);
+            if (fresh || lost || ticksExisted % 5 == 0) {
+                if (lost) this.getDataManager().set(DW_HOMING_TARGET, -1);
+                selectHomingTarget();
+                target = getHomingTarget();
+            }
         }
         if (target == null || !target.isEntityAlive()) return;
         double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);

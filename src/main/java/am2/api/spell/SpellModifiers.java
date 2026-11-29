@@ -21,6 +21,7 @@ public enum SpellModifiers {
     BUFF_POWER(1),
     HOMING(0),
     GRAVITATE(0.35D),
+    BARRAGE(0),
     TETHER(0);
 
     public double defaultValue = 0D;
