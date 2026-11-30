@@ -29,6 +29,9 @@ uniform vec2 slabY;          // lowest floor and highest ceiling with mist, abso
 
 // Steps scale with the length of the ray inside the slab: about one per 1.5 blocks, so a pixel
 // looking at a trunk three blocks away does a handful, not the full count.
+// Share of the density left between banks; higher is more even, lower is patchier.
+const float HAZE = 0.35;
+
 const int MAX_STEPS = 40;
 const float MIN_STEPS = 6.0;
 const float STEP_BLOCKS = 1.5;
@@ -53,9 +56,9 @@ float mistAt(vec3 p) {
     vec3 w = p + noiseOffset;
     float banks = texture3D(noiseTex, vec3(w.x + time * 0.020, w.y * 2.0, w.z + time * 0.012) / 96.0).r;
     float detail = texture3D(noiseTex, vec3(w.x - time * 0.035, w.y * 1.5 + time * 0.01, w.z + time * 0.025) / 32.0).r;
-    float shape = smoothstep(0.38, 0.72, banks * 0.75 + detail * 0.25);
+    float shape = smoothstep(0.32, 0.78, banks * 0.75 + detail * 0.25);
 
-    return g.r * body * ceiling * (0.18 + 0.82 * shape) * density;
+    return g.r * body * ceiling * (HAZE + (1.0 - HAZE) * shape) * density;
 }
 
 void main() {
