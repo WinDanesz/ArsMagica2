@@ -1,6 +1,7 @@
 package am2.client.render;
 
 import am2.ArsMagica;
+import am2.common.compat.brume.BrumeCompat;
 import am2.common.world.BiomeWitchwoodForest;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.minecraft.block.material.Material;
@@ -139,6 +140,8 @@ public class WitchwoodFogRenderer {
     @SubscribeEvent
     public void onRenderWorldLast(RenderWorldLastEvent event) {
         if (broken || !ArsMagica.config.witchwoodFog()) return;
+        // Brume draws the Witchwood mist itself from the profile AM2 sends it.
+        if (BrumeCompat.isLoaded()) return;
 
         Minecraft mc = Minecraft.getMinecraft();
         World world = mc.world;
