@@ -3,9 +3,12 @@ package am2.client.models;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import org.lwjgl.opengl.GL11;
 
 public class ModelFireGuardianEars extends ModelBiped {
+    private static final float DEG_TO_RAD = (float) Math.PI / 180F;
+
     //fields
     ModelRenderer Head6;
     ModelRenderer Head4;
@@ -47,14 +50,20 @@ public class ModelFireGuardianEars extends ModelBiped {
         GL11.glPushMatrix();
 
         if (entity != null) {
-            super.setRotationAngles(f, f1, f2, f3, f4, f5, entity);
+            // The head angles are worked out here instead of through ModelBiped.setRotationAngles:
+            // coremods hook that method to pose the player's own model (Quark's emotes do), and
+            // running the hook from here, outside the player's own render, crashes the game when
+            // another mod has replaced that model.
+            boolean elytraFlying = entity instanceof EntityLivingBase && ((EntityLivingBase) entity).getTicksElytraFlying() > 4;
+            float headPitch = elytraFlying ? -((float) Math.PI / 4F) : f4 * DEG_TO_RAD;
+            float headYaw = f3 * DEG_TO_RAD;
 
             GL11.glTranslatef(0, -0.3f, 0);
 
-            setRotation(Head4, bipedHead.rotateAngleX, bipedHead.rotateAngleY, bipedHead.rotateAngleZ);
-            setRotation(Head5, bipedHead.rotateAngleX, bipedHead.rotateAngleY, bipedHead.rotateAngleZ);
-            setRotation(Head6, bipedHead.rotateAngleX, bipedHead.rotateAngleY, bipedHead.rotateAngleZ);
-            setRotation(Head7, bipedHead.rotateAngleX, bipedHead.rotateAngleY, bipedHead.rotateAngleZ);
+            setRotation(Head4, headPitch, headYaw, 0F);
+            setRotation(Head5, headPitch, headYaw, 0F);
+            setRotation(Head6, headPitch, headYaw, 0F);
+            setRotation(Head7, headPitch, headYaw, 0F);
         }
         Head6.render(f5);
         Head4.render(f5);
